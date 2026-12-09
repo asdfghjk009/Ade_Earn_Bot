@@ -1,1 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ade Earn Bot</title>
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.header{
+ text-align:center;
+ color:#f5c542;
+ font-size:27px;
+ font-weight:bold;
+ margin:20px 0;
+}
+.card{
+ background:#202020;
+ border:1px solid #b68b25;
+ border-radius:16px;
+ padding:22px;
+ margin:15px 0;
+ text-align:center;
+}
+.balance{
+ color:#f5c542;
+ font-size:35px;
+ font-weight:bold;
+ margin:15px;
+}
+button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(90deg,#d49a18,#ffdf65);
+ color:#171717;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:12px;
+}
+button:disabled{opacity:.5}
+.stats{
+ display:flex;
+ gap:10px;
+}
+.stats .card{flex:1}
+#status{color:#f5c542;margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<div class="header">💰 ADE EARN BOT</div>
+
+<div class="card">
+<h3>YOUR BALANCE</h3>
+<div class="balance">৳<span id="balance">0.00</span></div>
+<p>Earn money by watching rewarded ads</p>
+</div>
+
+<div class="stats">
+ <div class="card">
+  <h3>COMPLETED</h3>
+  <h2 id="completed">0</h2>
+ </div>
+ <div class="card">
+  <h3>REWARD</h3>
+  <h2>৳0.10</h2>
+ </div>
+</div>
+
+<div class="card">
+<h3>🎬 WATCH AD & EARN</h3>
+<p>Watch a rewarded advertisement completely.</p>
+<button id="watchBtn" onclick="watchAd()">
+▶ WATCH AD & EARN ৳0.10
+</button>
+<div id="status">Ready to start</div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const WIDGET_ID = "58a28a9d-41ae-4100-96ba-19f07d70c79e";
+const REWARD = 0.10;
+
+let balance = Number(localStorage.getItem("ade_balance") || 0);
+let completed = Number(localStorage.getItem("ade_completed") || 0);
+
+let adexiumAds;
+let pendingReward = false;
+let adReady = false;
+
+function updateUI(){
+ document.getElementById("balance").textContent = balance.toFixed(2);
+ document.getElementById("completed").textContent = completed;
+}
+
+updateUI();
+
+function status(message){
+ document.getElementById("status").textContent = message;
+}
+
+function setButton(disabled){
+ document.getElementById("watchBtn").disabled = disabled;
+}
+
+function watchAd(){
+ if(!adexiumAds){
+  status("Ad system is loading. Please wait.");
+  return;
+ }
+
+ if(pendingReward) return;
+
+ pendingReward = true;
+ adReady = false;
+ setButton(true);
+ status("Loading rewarded advertisement...");
+
+ adexiumAds.requestRewardedAd("interstitial")
+ .catch(error=>{
+  pendingReward = false;
+  setButton(false);
+  status("Ad request failed. Try again.");
+ });
+}
+
+function initAds(){
+ if(!window.AdexiumWidget){
+  status("Ad system not loaded. Refresh the app.");
+  return;
+ }
+
+ adexiumAds = new AdexiumWidget({
+  wid: WIDGET_ID,
+  adFormat:"interstitial",
+  debug:false,
+  isFullScreen:true
+ });
+
+ adexiumAds.on("adReceived",(ads)=>{
+  if(!pendingReward) return;
+
+  adReady = true;
+  status("Advertisement received. Please watch.");
+  adexiumAds.displayAd(ads);
+ });
+
+ adexiumAds.on("adPlaybackCompleted",()=>{
+  if(!pendingReward || !adReady) return;
+
+  balance += REWARD;
+  completed++;
+
+  localStorage.setItem("ade_balance",balance.toFixed(2));
+  localStorage.setItem("ade_completed",completed);
+
+  pendingReward = false;
+  adReady = false;
+
+  updateUI();
+  setButton(false);
+  status("Congratulations! ৳0.10 earned.");
+ });
+
+ adexiumAds.on("noAdFound",()=>{
+  pendingReward = false;
+  adReady = false;
+  setButton(false);
+  status("No advertisement available. Try later.");
+ });
+
+ adexiumAds.on("requestAdError",()=>{
+  pendingReward = false;
+  adReady = false;
+  setButton(false);
+  status("Ad error. Please try again.");
+ });
+}
+
+window.addEventListener("load",initAds);
+</script>
+
+</body>
+</html>
