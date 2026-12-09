@@ -1,312 +1,153 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADE EARN BOT</title>
+# ADE EARN BOT - ALL IN ONE
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
+# প্রথমে ইনস্টল:
+# pip install python-telegram-bot==21.10 requests
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#f1f7f5;color:#183b32;
- font-family:Arial,sans-serif;
-}
-.container{max-width:460px;margin:auto;padding:15px}
-.header{text-align:center;font-size:23px;font-weight:900;padding:12px}
-.wallet{
- background:linear-gradient(120deg,#005c46,#00a879);
- color:white;padding:25px;border-radius:25px;
- box-shadow:0 7px 20px #005c4625;
-}
-.balance{font-size:38px;font-weight:bold;color:#ffe36a;margin:8px 0 18px}
-.stats{display:flex;gap:10px}
-.stat{
- flex:1;background:#ffffff25;padding:15px 8px;
- border-radius:15px;text-align:center;font-size:12px;
-}
-.stat b{display:block;font-size:21px;margin-top:8px}
-.menu{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin:18px 0;
-}
-.menu button{
- background:white;border:0;border-radius:18px;
- padding:14px 3px;color:#183b32;font-weight:bold;
- box-shadow:0 3px 12px #00000008;
-}
-.menu span{display:block;font-size:25px;margin-bottom:7px}
-.card{
- background:white;padding:19px;border-radius:20px;
- margin:14px 0;box-shadow:0 3px 15px #00000008;
-}
-.card h3{margin:0 0 13px}
-button,input,select{font:inherit}
-.action{
- width:100%;padding:15px;border:0;border-radius:13px;
- background:linear-gradient(100deg,#006449,#00a878);
- color:white;font-weight:bold;font-size:16px;
-}
-button:disabled{opacity:.5}
-input,select{
- width:100%;padding:13px;border:1px solid #dce8e3;
- border-radius:11px;margin:7px 0;
-}
-.small{text-align:center;color:#71817a;font-size:13px}
-.footer{text-align:center;padding:20px;font-weight:bold}
-a{color:#008b65;text-decoration:none;font-weight:bold}
-</style>
-</head>
+import sqlite3
+import requests
+from datetime import date
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
-<body>
-<div class="container">
+BOT_TOKEN = "9137488687:AAExU7hovW2BTY0soVoi4Xov-cHFGkTN14I"
+WID = "bab95d13-1e40-4c70-b682-17121a8f6bb9"
 
-<div class="header">💚 ADE EARN BOT</div>
+ADMIN = "@httsdd1"
+CHANNEL = "https://t.me/Ade_Earn_official"
+DAILY_LIMIT = 100
+MIN_WITHDRAW = 100
 
-<div class="wallet">
- <div>YOUR BALANCE</div>
- <div class="balance">৳<span id="balance">0.00</span></div>
- <div class="stats">
-  <div class="stat">TOTAL EARNED<b>৳<span id="total">0.00</span></b></div>
-  <div class="stat">DAILY ADS<b><span id="ads">0</span>/100</b></div>
- </div>
-</div>
+db = sqlite3.connect("ade_earn.db", check_same_thread=False)
+db.execute("""
+CREATE TABLE IF NOT EXISTS users(
+ uid INTEGER PRIMARY KEY,
+ balance REAL DEFAULT 0,
+ ads INTEGER DEFAULT 0,
+ ad_date TEXT DEFAULT '',
+ referrals INTEGER DEFAULT 0
+)
+""")
+db.commit()
 
-<div class="menu">
- <button onclick="go('earn')"><span>▶️</span>EARN AD</button>
- <button onclick="go('web')"><span>🌐</span>WEB TASK</button>
- <button onclick="go('tasks')"><span>📩</span>TASKS</button>
- <button onclick="go('withdraw')"><span>💳</span>WITHDRAW</button>
- <button onclick="go('refer')"><span>🎁</span>REFER</button>
- <button onclick="go('profile')"><span>👤</span>PROFILE</button>
-</div>
+MENU = ReplyKeyboardMarkup([
+ ["🎬 WATCH AD", "💰 BALANCE"],
+ ["👤 PROFILE", "👥 REFERRAL"],
+ ["💳 WITHDRAW", "☎️ SUPPORT"]
+], resize_keyboard=True)
 
-<div class="card" id="earn">
- <h3>▶️ WATCH & EARN</h3>
- <p>প্রতি সফল বিজ্ঞাপনে: <b>৳0.04</b></p>
- <p id="status" class="small">বিজ্ঞাপন দেখতে নিচের বাটনে চাপ দিন।</p>
- <button class="action" id="adButton" onclick="watchAd()">WATCH AD ৳0.04</button>
- <p class="small">Daily Limit: 100 Ads</p>
-</div>
+def user_data(uid):
+    db.execute("INSERT OR IGNORE INTO users(uid) VALUES(?)", (uid,))
+    db.commit()
+    row = db.execute(
+        "SELECT balance,ads,ad_date,referrals FROM users WHERE uid=?",
+        (uid,)
+    ).fetchone()
+    if row[2] != str(date.today()):
+        db.execute(
+            "UPDATE users SET ads=0,ad_date=? WHERE uid=?",
+            (str(date.today()), uid)
+        )
+        db.commit()
+        row = db.execute(
+            "SELECT balance,ads,ad_date,referrals FROM users WHERE uid=?",
+            (uid,)
+        ).fetchone()
+    return row
 
-<div class="card" id="web">
- <h3>🌐 WEB TASK</h3>
- <p>নতুন Web Task শিগগিরই যোগ হবে।</p>
-</div>
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    uid = update.effective_user.id
+    user_data(uid)
+    if context.args:
+        try:
+            ref = int(context.args[0])
+            if ref != uid:
+                db.execute(
+                    "UPDATE users SET referrals=referrals+1 WHERE uid=?",
+                    (ref,)
+                )
+                db.commit()
+        except ValueError:
+            pass
+    await update.message.reply_text(
+        "🌟 ADE EARN BOT 🌟\n\nবিজ্ঞাপন দেখুন এবং আয় করুন!",
+        reply_markup=MENU
+    )
 
-<div class="card" id="tasks">
- <h3>📩 TASKS</h3>
- <p>নতুন Task শিগগিরই যোগ হবে।</p>
-</div>
+async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    uid = update.effective_user.id
+    row = user_data(uid)
+    msg = update.message.text
 
-<div class="card" id="withdraw">
- <h3>💳 WITHDRAW</h3>
- <p>Minimum Withdrawal: <b>৳100</b></p>
- <select id="method">
-  <option>bKash</option>
-  <option>Nagad</option>
- </select>
- <input id="number" type="tel" placeholder="১১ সংখ্যার মোবাইল নম্বর">
- <input id="amount" type="number" placeholder="টাকার পরিমাণ">
- <button class="action" onclick="withdraw()">SUBMIT REQUEST</button>
- <p id="withdrawStatus" class="small"></p>
-</div>
+    if msg == "🎬 WATCH AD":
+        if row[1] >= DAILY_LIMIT:
+            await update.message.reply_text("❌ আজকের ১০০টি বিজ্ঞাপন শেষ।")
+            return
+        try:
+            payload = {
+                "wid": WID,
+                "language": update.effective_user.language_code or "en",
+                "isPremium": False,
+                "firstName": update.effective_user.first_name,
+                "telegramId": uid
+            }
+            r = requests.post(
+                "https://bid.tgads.live/bot-request",
+                json=payload,
+                timeout=15
+            )
+            r.raise_for_status()
+            ads = r.json().get("ads", [])
+            if not ads:
+                await update.message.reply_text("এখন কোনো বিজ্ঞাপন নেই।")
+                return
+            ad = ads[0]
+            await update.message.reply_text(
+                f"📢 {ad.get('text','Sponsored Ad')}\n\n"
+                f"{ad.get('buttonText','Open Ad')}\n"
+                f"{ad.get('clickUrl','')}\n\n"
+                "বিজ্ঞাপন সম্পন্ন হওয়ার যাচাই না থাকায় "
+                "কোনো রিওয়ার্ড যোগ করা হয়নি।"
+            )
+        except Exception:
+            await update.message.reply_text("বিজ্ঞাপন লোড হয়নি। আবার চেষ্টা করুন।")
 
-<div class="card" id="refer">
- <h3>🎁 REFERRAL</h3>
- <p>বন্ধুদের আমন্ত্রণ জানান।</p>
- <p class="small">Referral সুবিধা চালু করতে Backend প্রয়োজন।</p>
-</div>
+    elif msg == "💰 BALANCE":
+        await update.message.reply_text(f"💰 ব্যালেন্স: ৳{row[0]:.2f}")
 
-<div class="card" id="profile">
- <h3>👤 PROFILE</h3>
- <p>Telegram ID: <b id="telegramId">Loading...</b></p>
- <p>Support: <a href="https://t.me/httsdd1">@httsdd1</a></p>
- <p>Official Channel: <a href="https://t.me/Ade_Earn_official">@Ade_Earn_official</a></p>
-</div>
+    elif msg == "👤 PROFILE":
+        await update.message.reply_text(
+            f"👤 PROFILE\nID: {uid}\n"
+            f"💰 Balance: ৳{row[0]:.2f}\n"
+            f"🎬 Ads: {row[1]}/{DAILY_LIMIT}\n"
+            f"👥 Referrals: {row[3]}"
+        )
 
-<div class="footer">ADE EARN BOT</div>
-</div>
+    elif msg == "👥 REFERRAL":
+        bot = await context.bot.get_me()
+        await update.message.reply_text(
+            f"👥 Referral Link:\nhttps://t.me/{bot.username}?start={uid}"
+        )
 
-<script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+    elif msg == "💳 WITHDRAW":
+        await update.message.reply_text(
+            f"💳 Minimum Withdrawal: ৳{MIN_WITHDRAW}\n"
+            f"Your Balance: ৳{row[0]:.2f}\n"
+            f"যোগাযোগ: {ADMIN}"
+        )
 
-const WID="58a28a9d-41ae-4100-96ba-19f07d70c79e";
-const REWARD=0.04;
-const LIMIT=100;
-const MIN_WITHDRAW=100;
+    elif msg == "☎️ SUPPORT":
+        await update.message.reply_text(
+            f"Support: {ADMIN}\nOfficial Channel: {CHANNEL}"
+        )
 
-const uid=String(tg?.initDataUnsafe?.user?.id||"BrowserUser");
-document.getElementById("telegramId").textContent=uid;
+def main():
+    if BOT_TOKEN == "PASTE_YOUR_NEW_BOT_TOKEN_HERE":
+        raise ValueError("নিজের নতুন Bot Token বসান")
+    app = Application.builder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle))
+    print("ADE EARN BOT RUNNING")
+    app.run_polling()
 
-const day=new Date().toISOString().slice(0,10);
-const key="ade_"+uid+"_";
-
-let balance=Number(localStorage.getItem(key+"balance")||0);
-let total=Number(localStorage.getItem(key+"total")||0);
-let ads=Number(localStorage.getItem(key+"day")===day?
- localStorage.getItem(key+"ads")||0:0);
-
-let adexium=null;
-let running=false;
-let completed=false;
-
-function save(){
- localStorage.setItem(key+"balance",balance.toFixed(2));
- localStorage.setItem(key+"total",total.toFixed(2));
- localStorage.setItem(key+"day",day);
- localStorage.setItem(key+"ads",ads);
- update();
-}
-
-function update(){
- document.getElementById("balance").textContent=balance.toFixed(2);
- document.getElementById("total").textContent=total.toFixed(2);
- document.getElementById("ads").textContent=ads;
-}
-
-function go(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-
-function unlock(){
- running=false;
- document.getElementById("adButton").disabled=false;
-}
-
-function watchAd(){
- if(running)return;
-
- if(ads>=LIMIT){
-  document.getElementById("status").textContent="আজকের ১০০টি বিজ্ঞাপন শেষ।";
-  return;
- }
-
- if(!adexium){
-  document.getElementById("status").textContent=
-   "Adexium SDK লোড হয়নি। পেজ রিফ্রেশ করুন।";
-  return;
- }
-
- running=true;
- completed=false;
- document.getElementById("adButton").disabled=true;
- document.getElementById("status").textContent="বিজ্ঞাপন লোড হচ্ছে...";
-
- try{
-  Promise.resolve(adexium.requestRewardedAd("interstitial"))
-   .catch(()=>{
-    document.getElementById("status").textContent=
-     "বিজ্ঞাপনের অনুরোধ ব্যর্থ হয়েছে। আবার চেষ্টা করুন।";
-    unlock();
-   });
- }catch(e){
-  document.getElementById("status").textContent=
-   "বিজ্ঞাপন চালু করা যায়নি।";
-  unlock();
- }
-}
-
-function initAdexium(){
- if(!window.AdexiumWidget){
-  document.getElementById("status").textContent=
-   "Adexium SDK পাওয়া যাচ্ছে না।";
-  return;
- }
-
- adexium=new AdexiumWidget({
-  wid:WID,
-  adFormat:"interstitial",
-  debug:false,
-  isFullScreen:false
- });
-
- adexium.on("adReceived",(adsList)=>{
-  if(running && adsList?.length){
-   adexium.displayAd(adsList);
-  }
- });
-
- adexium.on("noAdFound",()=>{
-  document.getElementById("status").textContent=
-   "No ad available. Try later.";
-  unlock();
- });
-
- adexium.on("requestAdError",()=>{
-  document.getElementById("status").textContent=
-   "Ad request failed. Try again.";
-  unlock();
- });
-
- adexium.on("adPlaybackCompleted",()=>{
-  if(!running || completed)return;
-
-  completed=true;
-  balance=Number((balance+REWARD).toFixed(2));
-  total=Number((total+REWARD).toFixed(2));
-  ads++;
-
-  save();
-
-  document.getElementById("status").textContent=
-   "সফল! ৳0.04 যোগ হয়েছে। পরের বিজ্ঞাপন দেখতে পারেন।";
-
-  unlock();
- });
-
- adexium.on("adClosed",()=>{
-  if(running && !completed){
-   document.getElementById("status").textContent=
-    "বিজ্ঞাপন সম্পূর্ণ হয়নি। কোনো টাকা যোগ হয়নি।";
-   unlock();
-  }
- });
-}
-
-function withdraw(){
- const method=document.getElementById("method").value;
- const number=document.getElementById("number").value.trim();
- const amount=Number(document.getElementById("amount").value);
- const status=document.getElementById("withdrawStatus");
-
- if(!/^[0-9]{11}$/.test(number)){
-  status.textContent="সঠিক ১১ সংখ্যার নম্বর দিন।";
-  return;
- }
-
- if(amount<MIN_WITHDRAW){
-  status.textContent="সর্বনিম্ন উত্তোলন ৳100।";
-  return;
- }
-
- if(amount>balance){
-  status.textContent="আপনার পর্যাপ্ত ব্যালেন্স নেই।";
-  return;
- }
-
- let history=JSON.parse(localStorage.getItem(key+"history")||"[]");
-
- history.unshift({
-  method,number,amount,
-  date:new Date().toLocaleString("bn-BD"),
-  status:"Pending"
- });
-
- localStorage.setItem(key+"history",JSON.stringify(history));
-
- status.textContent=
-  "ডেমো Request তৈরি হয়েছে। Admin payment নিশ্চিত হয়নি।";
-}
-
-update();
-
-window.addEventListener("load",()=>{
- initAdexium();
-});
-</script>
-</body>
-</html>
+if __name__ == "__main__":
+    main()
