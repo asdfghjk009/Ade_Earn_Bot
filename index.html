@@ -153,7 +153,6 @@ h3{margin-top:0}
 
 <main>
 
-<!-- HOME PAGE -->
 <section id="home" class="page active">
 
 <div class="wallet">
@@ -172,7 +171,7 @@ h3{margin-top:0}
   <span class="small">Per Successful Ad</span>
  </div>
  <div class="stat">
-  <strong id="count">0/100</strong>
+  <strong id="count">0/300</strong>
   <span class="small">Today's Ads</span>
  </div>
 </div>
@@ -228,8 +227,6 @@ h3{margin-top:0}
 
 </section>
 
-
-<!-- WITHDRAW PAGE -->
 <section id="withdraw" class="page">
 
 <div class="wallet">
@@ -238,7 +235,7 @@ h3{margin-top:0}
  </div>
  <div class="amount" id="withdrawBalance">৳0.00</div>
  <div class="small" style="color:#C8D6E5">
- Minimum Withdrawal ৳50
+ Minimum Withdrawal ৳150
  </div>
 </div>
 
@@ -257,7 +254,7 @@ h3{margin-top:0}
 
  <label>Withdrawal Amount (৳)</label>
  <input id="withdrawAmount" type="number"
- min="50" placeholder="Minimum 50">
+ min="150" placeholder="Minimum 150">
 
  <button onclick="requestWithdraw()">
  SUBMIT WITHDRAWAL
@@ -270,8 +267,6 @@ h3{margin-top:0}
 
 </section>
 
-
-<!-- VIDEO / TIKTOK PAGE -->
 <section id="video" class="page">
 
 <div class="card">
@@ -306,7 +301,6 @@ h3{margin-top:0}
 </button>
 
 </nav>
-
 
 <script>
 
@@ -362,7 +356,7 @@ function updateUI(){
  "৳"+data.balance.toFixed(2);
 
  document.getElementById("count").innerText=
- data.adCount+"/100";
+ data.adCount+"/300";
 
  renderTikTokTasks();
 }
@@ -406,9 +400,6 @@ function openTask(type){
   window.open(url,"_blank");
  }
 }
-
-
-// TIKTOK TASKS
 
 const tasks=[
  {
@@ -540,7 +531,6 @@ function renderTikTokTasks(){
 
 }
 
-
 // MONETAG AD
 
 document.getElementById("startAd").onclick=async function(){
@@ -553,7 +543,7 @@ document.getElementById("startAd").onclick=async function(){
   saveData();
  }
 
- if(data.adCount>=100){
+ if(data.adCount>=300){
   document.getElementById("adStatus").innerText=
   "Daily limit reached!";
   return;
@@ -599,7 +589,6 @@ document.getElementById("startAd").onclick=async function(){
 
 };
 
-
 // WITHDRAW
 
 function requestWithdraw(){
@@ -613,8 +602,8 @@ function requestWithdraw(){
   return;
  }
 
- if(!Number.isFinite(amount)||amount<50){
-  alert("সর্বনিম্ন উত্তোলন ৫০ টাকা");
+ if(!Number.isFinite(amount)||amount<150){
+  alert("সর্বনিম্ন উত্তোলন ১৫০ টাকা");
   return;
  }
 
