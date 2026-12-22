@@ -2,372 +2,738 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADE EARN BOT</title>
-
-<script src="https://telegram.org/js/telegram-web-app.js?56"></script>
-<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADE EARN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://libtl.com/sdk.js" data-zone="12544538" data-sdk="show_12544538"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090a0e;color:white;font-family:Arial,sans-serif}
-.app{max-width:440px;margin:auto;padding:17px}
-.header{background:linear-gradient(135deg,#30230a,#101116);border:1px solid #b99542;border-radius:18px;padding:22px;text-align:center}
-.logo{font-size:27px;font-weight:900;color:#f5ca61}
-.sub{font-size:11px;color:#c4a65c;margin-top:7px}
-.balance{margin-top:15px;padding:22px;background:linear-gradient(120deg,#30240d,#141414);border:1px solid #c29b3e;border-radius:16px;text-align:center}
-.balance small{color:#d7b65c}
-.amount{font-size:34px;font-weight:bold;color:#ffda70;margin:10px}
-.title{color:#edc45c;font-size:18px;margin:24px 0 13px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:#191a1f;border:1px solid #343434;border-radius:16px;padding:23px 7px;text-align:center;cursor:pointer}
-.item:active{background:#33270e}
-.emoji{font-size:29px}
-.item b{display:block;color:#f4cc68;margin-top:12px;font-size:14px}
-.panel{display:none;margin-top:20px;padding:20px;background:#191a1f;border:1px solid #907333;border-radius:17px}
-.panel h2{font-size:21px;color:#f4cc68;margin-top:0}
-.info{font-size:15px;line-height:1.9;color:#ddd}
-input,select{width:100%;padding:14px;margin:7px 0;background:#090b0f;color:white;border:1px solid #80652c;border-radius:9px}
-.btn{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#b48725,#f6d16b);color:#111;font-weight:bold;margin-top:10px;font-size:15px;cursor:pointer}
-.btn:disabled{opacity:.5}
-.secondary{background:#24262b;color:#f3cb63;border:1px solid #80652c}
-.status{margin-top:14px;padding:12px;background:#101116;border-radius:9px;color:#f5cc67;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
-.footer{text-align:center;color:#777;font-size:12px;margin:28px 0 10px;line-height:1.8}
-a{color:#f5cb62}
+body{
+ margin:0;background:#f5f8f5;color:#172b2b;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ background:linear-gradient(130deg,#092d25,#087b58);
+ padding:17px;border-radius:0 0 23px 23px;color:white
+}
+.brand{font-size:24px;font-weight:900;color:#ffca39}
+.user{
+ background:white;color:#172b2b;border-radius:18px;
+ padding:12px;margin-top:14px;display:flex;
+ justify-content:space-between;align-items:center
+}
+.small{font-size:12px;color:#168a67;margin-top:5px}
+.notice{
+ margin:13px 14px;padding:12px;
+ border-radius:13px;background:linear-gradient(110deg,#fff4cd,#fffdf5);
+ border-left:4px solid #e6ae19;
+ color:#76551a;font-size:12px;line-height:1.7;
+ box-shadow:0 4px 12px #b18b2310
+}
+.container{padding:12px}
+.hero{
+ background:linear-gradient(125deg,#092e26,#078c62);
+ color:white;border-radius:20px;padding:21px 17px;
+ margin-bottom:14px;box-shadow:0 7px 20px #006b4930
+}
+.hero h1{color:#ffcc3e;font-size:24px;margin:5px 0 10px}
+.hero small{color:#e0f4e9;line-height:1.6}
+.balance{font-size:38px;font-weight:900;color:#ffcc3e;margin:17px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+ background:#ffffff20;padding:13px 7px;
+ border-radius:13px;text-align:center;font-size:12px
+}
+.stat b{display:block;font-size:19px;margin-top:7px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.option{
+ background:white;border:1px solid #edf1eb;
+ border-radius:16px;padding:16px 5px;text-align:center;
+ box-shadow:0 4px 13px #173d2410;
+ cursor:pointer;min-height:91px;
+ transition:.2s
+}
+.option:active{transform:scale(.96)}
+.ico{font-size:25px;margin-bottom:8px}
+.option b{font-size:12px;color:#263c35}
+.section{display:none}
+.section.active{display:block}
+.card{
+ background:white;border-radius:17px;padding:15px;
+ margin-bottom:13px;box-shadow:0 4px 15px #002b1710
+}
+h3{font-size:16px;margin:5px 0 12px}
+button{
+ border:0;border-radius:11px;padding:10px 14px;
+ background:linear-gradient(110deg,#123b2d,#078b60);
+ color:white;font-weight:bold;font-size:12px;cursor:pointer
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{width:100%;padding:13px;font-size:14px}
+.gold{
+ background:linear-gradient(110deg,#b98612,#f0bd35);
+ color:#172b20
+}
+.row{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.label{font-size:12px;font-weight:bold;color:#65746b}
+input,select{
+ width:100%;padding:12px;border:1px solid #e3eae4;
+ border-radius:11px;margin:8px 0 14px;
+ font-size:14px;background:#f9fbf9;outline:none
+}
+.progress{height:9px;background:#e8eeeb;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar{height:100%;background:linear-gradient(90deg,#c99920,#078b60);width:0}
+.task{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:13px
+}
+.task p{margin:5px 0 0}
+.task-buttons{display:flex;flex-direction:column;gap:6px}
+.task-buttons button{min-width:72px;padding:9px 10px}
+.done{
+ background:#e4f7eb;color:#087c4f;
+ border:1px solid #b8e5c7;padding:7px 10px;
+ border-radius:10px;font-size:12px;font-weight:bold
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;background:white;
+ display:flex;justify-content:space-around;
+ padding:9px 2px 6px;box-shadow:0 -4px 15px #00000010;z-index:5
+}
+.nav{font-size:10px;color:#84918c;text-align:center;cursor:pointer;min-width:40px}
+.nav span{display:block;font-size:21px;margin-bottom:4px}
+.nav.active{color:#078b60;font-weight:bold}
+.noticebox{
+ position:fixed;inset:0;background:#0009;z-index:20;
+ display:flex;align-items:center;justify-content:center;padding:22px
+}
+.noticeinner{
+ background:white;border-radius:23px;padding:20px;
+ width:100%;max-width:340px;text-align:center
+}
+.noticeinner h2{font-size:21px;color:#123b2d}
+.noticeinner p{
+ background:#f5f8f3;padding:13px;border-radius:12px;
+ font-size:13px;line-height:1.8;color:#596a60
+}
+#status{
+ font-size:12px;text-align:center;color:#087e5e;
+ margin:12px;line-height:1.6
+}
+.goldline{height:3px;background:linear-gradient(90deg,#b88717,#ffdb69,#087b58);border-radius:10px}
+.footer-note{text-align:center;color:#84918c;font-size:11px;margin:15px}
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<div class="header">
- <div class="logo">👑 ADE EARN</div>
- <div class="sub">WATCH ADS 73675fc9-581e-4db8-bee8-5eeb9579660a• COMPLETE TASKS • EARN REWARDS</div>
-</div>
-
-<div class="balance">
- <small>YOUR TOTAL BALANCE</small>
- <9137488687 class="amount" id="balance">৳0.00</div>
- <small>ADE EARN WALLET</small>
-</div>
-
-<div class="title">✦ MAIN MENU</div>
-
-<div class="menu">
- <div class="item" onclick="show('ads')"><div class="emoji">🎬</div><b>WATCH AD</b></div>
- <div class="item" onclick="show('balancePanel')"><div class="emoji">💰</div><b>BALANCE</b></div>
- <div class="item" onclick="show('profile')"><div class="emoji">👤</div><b>PROFILE</b></div>
- <div class="item" onclick="show('referral')"><div class="emoji">👥</div><b>REFERRAL</b></div>
- <div class="item" onclick="show('withdraw')"><div class="emoji">💳</div><b>WITHDRAW</b></div>
- <div class="item" onclick="show('support')"><div class="emoji">☎️</div><b>SUPPORT</b></div>
-</div>
-
-<div class="panel" id="ads">
- <h2>🎬 WATCH 73675fc9-581e-4db8-bee8-5eeb9579660a</h2>
- <div class="info">
-  Network: ADE XIUM (Adexium)<br>
-  Daily Limit: 100 Ads<br>
-  Reward: ৳0.04 per verified ad
+<header>
+ <div class="brand">💰 ADE EARN</div>
+ <div class="user">
+  <div>
+   <b id="username">Welcome User</b>
+   <div class="small" id="topBalance">BDT 0.00</div>
+  </div>
+  <b style="color:#078b60">● ACTIVE</b>
  </div>
- <button class="btn" id="watchButton" onclick="watchAd()">▶ WATCH REAL AD</button>
- <div class="status" id="adStatus">বিজ্ঞাপন দেখতে বাটনে ক্লিক করুন।</div>
+</header>
+
+<div class="notice">
+ 📢 <b>WELCOME TO ADE EARN!</b><br>
+ প্রতিটি সফল বিজ্ঞাপন ও অনুমোদিত টাস্কের রিওয়ার্ড আপনার ওয়ালেটে যোগ হবে। সততার সঙ্গে কাজ করুন, প্রতিদিন নতুন সুযোগ উপভোগ করুন। ❤️
 </div>
 
-<div class="panel" id="balancePanel">
- <h2>💰 MY BALANCE</h2>
- <div class="info">
-  Balance: <b id="balance2">৳0.00</b><br>
-  Today's Ads: <span id="adsCount">0</span>/100<br>
-  Minimum Withdraw: ৳100
+<div class="container">
+
+<section id="home" class="section active">
+ <div class="hero">
+  <small>💎 YOUR PROFIT WALLET</small>
+  <div class="balance" id="mainBalance">৳0.00</div>
+  <div class="stats">
+   <div class="stat">TOTAL EARNED<b id="lifetime">৳0.00</b></div>
+   <div class="stat">TOTAL ADS<b id="totalAds">0</b></div>
+  </div>
+ </div>
+
+ <div class="menu">
+  <div class="option" onclick="showPage('earn')">
+   <div class="ico">▶️</div><b>EARN AD</b>
+  </div>
+  <div class="option" onclick="showPage('web')">
+   <div class="ico">🌐</div><b>WEB TASK</b>
+  </div>
+  <div class="option" onclick="showPage('tasks')">
+   <div class="ico">📋</div><b>TASKS</b>
+  </div>
+  <div class="option" onclick="showPage('wallet')">
+   <div class="ico">💳</div><b>WITHDRAW</b>
+  </div>
+  <div class="option" onclick="showPage('refer')">
+   <div class="ico">🎁</div><b>REFER FRIENDS</b>
+  </div>
+  <div class="option" onclick="showPage('profile')">
+   <div class="ico">👤</div><b>PROFILE</b>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:15px;text-align:center">
+  <h3>✨ Earn More Every Day</h3>
+  <p style="font-size:12px;color:#78867e;line-height:1.7">
+   Complete available activities and collect rewards in your wallet.
+  </p>
+ </div>
+</section>
+
+<section id="earn" class="section">
+ <div class="hero">
+  <h1>💰 ADS REWARD CENTER</h1>
+  <small>Watch genuine advertisements and earn rewards.</small>
+ </div>
+
+ <div class="stats">
+  <div class="card" style="text-align:center">
+   <small>💰 REWARD PER AD</small>
+   <h3 style="color:#078b60">৳0.05</h3>
+  </div>
+  <div class="card" style="text-align:center">
+   <small>⚡ DAILY LIMIT</small>
+   <h3>100 Ads</h3>
+  </div>
+  <div class="card" style="text-align:center">
+   <small>🎯 DAILY MISSION</small>
+   <h3>100</h3>
+  </div>
+  <div class="card" style="text-align:center">
+   <small>✅ COMPLETED</small>
+   <h3 id="completed">0</h3>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <b>Mission Progress</b>
+   <b id="progressText" style="color:#078b60">0 / 100</b>
+  </div>
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+ </div>
+
+ <div class="card" style="text-align:center">
+  <h3>🌟 Keep Earning, Keep Growing!</h3>
+  <p style="font-size:12px;color:#78867e">
+   প্রতিটি সফল বিজ্ঞাপনে পাবেন ৳০.০৫।
+  </p>
+  <button class="primary" id="watchBtn" onclick="watchAd()">
+   ▶ WATCH AD & EARN ৳0.05
+  </button>
+  <p id="adMessage" style="font-size:11px;color:#078b60">
+   প্রতিদিন সর্বোচ্চ ১০০টি সফল বিজ্ঞাপন।
+  </p>
+ </div>
+</section>
+
+<section id="web" class="section">
+ <div class="hero">
+  <h1>🌐 Web Task Center</h1>
+  <small>Discover new opportunities and complete available website activities.</small>
+ </div>
+ <div class="card" style="text-align:center">
+  <h3>Available Web Tasks</h3>
+  <p style="font-size:13px;color:#84918d">
+   নতুন কাজ শীঘ্রই যুক্ত হবে। আমাদের সঙ্গে থাকুন! ❤️
+  </p>
+ </div>
+</section>
+
+<section id="tasks" class="section">
+ <div class="hero">
+  <h1>🎯 Social Media Tasks</h1>
+  <small>Complete one-time activities and collect rewards.</small>
+ </div>
+
+ <div class="card task">
+  <div>
+   <b>▶️ YouTube Subscribe</b>
+   <p class="small">Reward ৳0.10 · One Time</p>
+  </div>
+  <div class="task-buttons">
+   <button class="gold" onclick="openTask('youtube')">OPEN</button>
+   <button id="ytVerify" onclick="claimTask('youtube')">VERIFY</button>
+  </div>
+ </div>
+
+ <div class="card task">
+  <div>
+   <b>👍 Facebook Follow</b>
+   <p class="small">Reward ৳0.10 · One Time</p>
+  </div>
+  <div class="task-buttons">
+   <button class="gold" onclick="openTask('facebook')">OPEN</button>
+   <button id="fbVerify" onclick="claimTask('facebook')">VERIFY</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>❤️ Complete Your Tasks</h3>
+  <p style="font-size:12px;color:#718078;line-height:1.7">
+   কাজ সম্পন্ন করার পর Verify চাপুন। প্রতিটি টাস্ক একবারই রিওয়ার্ড দেবে।
+  </p>
+ </div>
+</section>
+
+<section id="wallet" class="section">
+ <div class="hero">
+  <h1>💳 Withdrawal Center</h1>
+  <small>Your earnings, your payment destination.</small>
+ </div>
+
+ <div class="card">
+  <div class="notice" style="margin:0 0 15px">
+   🔐 সর্বনিম্ন উত্তোলন ৳৫০। সঠিক পেমেন্ট নম্বর প্রদান করুন।
+  </div>
+
+  <div class="label">WITHDRAWAL AMOUNT (BDT)</div>
+  <input id="withdrawAmount" type="number" min="50" placeholder="Enter amount">
+
+  <div class="label">bKash / Nagad NUMBER</div>
+  <input id="paymentNumber" type="tel" placeholder="01XXXXXXXXX">
+
+  <div class="label">PAYMENT METHOD</div>
+  <select id="paymentMethod">
+   <option value="bKash">bKash</option>
+   <option value="Nagad">Nagad</option>
+  </select>
+
+  <button class="primary" onclick="requestWithdraw()">
+   💳 SUBMIT WITHDRAWAL
+  </button>
+ </div>
+</section>
+
+<section id="refer" class="section">
+ <div class="hero">
+  <h1>🎁 Invite & Earn</h1>
+  <small>Share ADE EARN with your friends and invite them to join.</small>
+ </div>
+
+ <div class="card">
+  <h3>🔗 YOUR REFERRAL LINK</h3>
+  <input id="refLink" readonly>
+  <button class="primary gold" onclick="copyReferral()">COPY MY APP LINK</button>
+  <button class="primary" style="margin-top:9px" onclick="shareReferral()">
+   📲 SHARE WITH FRIENDS
+  </button>
+ </div>
+ <div class="card" style="text-align:center">
+  <h3>💚 Grow Together</h3>
+  <p style="font-size:12px;color:#78867e">
+   আপনার বন্ধুদের সঙ্গে ADE EARN শেয়ার করুন।
+  </p>
+ </div>
+</section>
+
+<section id="profile" class="section">
+ <div class="hero" style="text-align:center">
+  <div style="font-size:42px">👤</div>
+  <h1 id="profileName">Welcome User</h1>
+  <small>YOUR ADE EARN PROFILE</small>
+ </div>
+
+ <div class="stats">
+  <div class="card">MAIN BALANCE<h3 id="profileBalance">৳0.00</h3></div>
+  <div class="card">LIFETIME EARN<h3 id="profileLifetime">৳0.00</h3></div>
+  <div class="card">ADS VIEWED<h3 id="profileAds">0</h3></div>
+  <div class="card">TODAY EARN<h3 id="todayEarn">৳0.00</h3></div>
+ </div>
+
+ <div class="card">
+  <b>Account ID</b>
+  <p id="userId" style="font-size:12px;overflow-wrap:anywhere"></p>
+ </div>
+ <div class="footer-note">Thank you for being part of ADE EARN ❤️</div>
+</section>
+
+<div id="status"></div>
+</div>
+
+<nav class="bottom">
+ <div class="nav active" onclick="showPage('home',this)"><span>⌂</span>HOME</div>
+ <div class="nav" onclick="showPage('web',this)"><span>🌐</span>WEB</div>
+ <div class="nav" onclick="showPage('earn',this)"><span>▶</span>EARN</div>
+ <div class="nav" onclick="showPage('tasks',this)"><span>📋</span>TASKS</div>
+ <div class="nav" onclick="showPage('refer',this)"><span>🎁</span>REFER</div>
+ <div class="nav" onclick="showPage('wallet',this)"><span>▣</span>WALLET</div>
+ <div class="nav" onclick="showPage('profile',this)"><span>♟</span>PROFILE</div>
+</nav>
+
+<div class="noticebox" id="welcomeNotice">
+ <div class="noticeinner">
+  <div style="font-size:36px">📢</div>
+  <h2>Welcome to ADE EARN!</h2>
+  <div class="goldline"></div>
+  <p>
+   ❤️ আমাদের অ্যাপে স্বাগতম!<br>
+   সফল Monetag বিজ্ঞাপনে ৳০.০৫।<br>
+   YouTube Subscribe ৳০.১০।<br>
+   Facebook Follow ৳০.১০।<br>
+   সর্বনিম্ন উত্তোলন ৳৫০।<br>
+   কাজ সম্পন্ন করে আপনার রিওয়ার্ড সংগ্রহ করুন।
+  </p>
+  <button class="primary gold" onclick="closeNotice()">GOT IT ❤️</button>
  </div>
 </div>
 
-<div class="panel" id="profile">
- <h2>👤 MY PROFILE</h2>
- <div class="info">
-  Name: <span id="username">User</span><br>
-  Telegram ID: <span id="userid">Not connected</span><br>
-  Balance: <span id="balance3">৳0.00</span><br>
-  Today's Ads: <span id="adsCount2">0</span>/100
- </div>
-</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+ getAuth,signInAnonymously,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+ getFirestore,doc,getDoc,setDoc,runTransaction,increment,arrayUnion
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-<div class="panel" id="referral">
- <h2>👥 REFERRAL</h2>
- <div class="info">আপনার Referral Link বন্ধুদের পাঠান।</div>
- <input id="refLink" readonly>
- <button class="btn" onclick="copyReferral()">COPY LINK</button>
-</div>
+const firebaseConfig={
+ apiKey:"AIzaSyADbQAOL3MUpqMFmVxMKlXtjZnZ9NPrDDw",
+ authDomain:"ade-earn-2026.firebaseapp.com",
+ projectId:"ade-earn-2026",
+ storageBucket:"ade-earn-2026.firebasestorage.app",
+ messagingSenderId:"1010193788224",
+ appId:"1:1010193788224:web:240c70c23fbd6c5bf01ea5",
+ measurementId:"G-VG22H0EEWW"
+};
 
-<div class="panel" id="withdraw">
- <h2>💳 WITHDRAW</h2>
- <div class="info">Minimum Withdrawal: ৳100</div>
- <select id="method">
-  <option value="bKash">bKash</option>
-  <option value="Nagad">Nagad</option>
- </select>
- <input id="number" placeholder="bKash / Nagad Number">
- <input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
- <button class="btn" onclick="withdrawRequest()">SUBMIT REQUEST</button>
- <div class="status" id="withdrawStatus">Withdraw করার জন্য তথ্য দিন।</div>
-</div>
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const tg=window.Telegram?.WebApp;
 
-<div class="panel" id="support">
- <h2>☎️ SUPPORT</h2>
- <div class="info">
-  Support: @httsdd1<br>
-  Official Channel: @Ade_Earn_official
- </div>
- <button class="btn" onclick="openTelegram('https://t.me/httsdd1')">CONTACT SUPPORT</button>
- <button class="btn secondary" onclick="openTelegram('https://t.me/Ade_Earn_official')">OFFICIAL CHANNEL</button>
-</div>
+tg?.ready();
+tg?.expand();
 
-<div class="footer">
- © 2026 ADE EARN BOT<br>
- Powered by ADE EARN
-</div>
-</div>
+let uid=null;
+let busy=false;
+let cooldown=false;
 
-<script>
-// ======================================
-// TELEGRAM SETTINGS
-// ======================================
+const AD_REWARD=0.05;
+const TASK_REWARD=0.10;
+const DAILY_LIMIT=100;
 
-const tg = window.Telegram?.WebApp;
+const YOUTUBE_URL="https://youtube.com/channel/UCi7OesA-8AwUH0GPgmnbwAg?si=E-h_4egCn80kXfwX";
+const FACEBOOK_URL="https://www.facebook.com/share/1Cq7whuLFD/";
+const BOT_URL="https://t.me/AdsEarn99_bot";
 
-if(tg){
- tg.ready();
- tg.expand();
+const money=n=>"৳"+Number(n||0).toFixed(2);
+const today=()=>new Date().toLocaleDateString("en-CA");
+
+function msg(t){
+ document.getElementById("status").textContent=t;
 }
 
-const user = tg?.initDataUnsafe?.user || {};
+window.closeNotice=()=>{
+ document.getElementById("welcomeNotice").style.display="none";
+};
 
-document.getElementById("username").textContent =
- user.first_name || "Telegram User";
+window.showPage=(id,el)=>{
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 
-document.getElementById("userid").textContent =
- user.id || "Not connected";
+ document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
 
-document.getElementById("refLink").value =
- user.id
- ? "https://t.me/YOUR_BOT_USERNAME?start=" + user.id
- : "";
-
-// ======================================
-// ADEXIUM AD SETTINGS
-// ======================================
-
-const WID = "bab95d13-1e40-4c70-b682-17121a8f6bb9";
-
-let adexiumAds = null;
-let adBusy = false;
-let adCompleted = false;
-let adReadyToClaim = false;
-let adsToday = 0;
-
-const watchButton = document.getElementById("watchButton");
-const adStatus = document.getElementById("adStatus");
-
-function setStatus(message){
- adStatus.textContent = message;
-}
-
-function initializeAds(){
-
- if(typeof window.AdexiumWidget === "undefined"){
-  setStatus("ADE XIUM SDK লোড হয়নি।");
-  return;
- }
-
- try{
-
-  adexiumAds = new AdexiumWidget({
-   wid: WID,
-   adFormat: "interstitial",
-   debug: false
-  });
-
-  adexiumAds.on("adReceived", function(ads){
-   if(ads && ads.length){
-    adexiumAds.displayAd(ads);
-    setStatus("বিজ্ঞাপন লোড হয়েছে। দেখুন...");
-   }
-  });
-
-  adexiumAds.on("noAdFound", function(){
-   adBusy = false;
-   watchButton.disabled = false;
-   setStatus("এই মুহূর্তে কোনো বিজ্ঞাপন পাওয়া যায়নি। পরে আবার চেষ্টা করুন।");
-  });
-
-  adexiumAds.on("requestAdError", function(){
-   adBusy = false;
-   watchButton.disabled = false;
-   setStatus("বিজ্ঞাপন লোডে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
-  });
-
-  adexiumAds.on("adDisplayed", function(){
-   setStatus("বিজ্ঞাপন চলছে। সম্পূর্ণ দেখুন।");
-  });
-
-  adexiumAds.on("adPlaybackCompleted", function(){
-   adCompleted = true;
-   adReadyToClaim = true;
-   setStatus("বিজ্ঞাপন সম্পূর্ণ দেখা হয়েছে। যাচাই অপেক্ষমাণ।");
-  });
-
-  adexiumAds.on("adClosed", async function(){
-
-   adBusy = false;
-   watchButton.disabled = false;
-
-   if(adCompleted && adReadyToClaim){
-
-    adReadyToClaim = false;
-
-    setStatus(
-     "বিজ্ঞাপন সম্পূর্ণ হয়েছে। Reward পেতে সার্ভার যাচাই প্রয়োজন।"
-    );
-
-   }else{
-    setStatus("বিজ্ঞাপন সম্পূর্ণ দেখা হয়নি। Reward পাওয়া যাবে না।");
-   }
-
-   adCompleted = false;
-  });
-
-  setStatus("ADE XIUM SDK প্রস্তুত। WATCH AD চাপুন।");
-
- }catch(error){
-  console.error(error);
-  setStatus("ADE XIUM চালু করা যায়নি।");
- }
-}
-
-// ======================================
-// REQUEST REAL REWARDED AD
-// ======================================
-
-function watchAd(){
-
- if(!tg || !user.id){
-  setStatus("বিজ্ঞাপন দেখতে Telegram Mini App থেকে খুলুন।");
-  return;
- }
-
- if(!adexiumAds){
-  setStatus("Ad SDK প্রস্তুত নয়। পেজ Reload করুন।");
-  return;
- }
-
- if(adBusy) return;
-
- if(adsToday >= 100){
-  setStatus("আজকের ১০০টি বিজ্ঞাপন শেষ।");
-  return;
- }
-
- adBusy = true;
- adCompleted = false;
- adReadyToClaim = false;
- watchButton.disabled = true;
-
- setStatus("ADE XIUM থেকে বিজ্ঞাপন খোঁজা হচ্ছে...");
-
- try{
-  adexiumAds.requestRewardedAd("interstitial");
- }catch(error){
-  console.error(error);
-  adBusy = false;
-  watchButton.disabled = false;
-  setStatus("বিজ্ঞাপন Request করা যায়নি।");
- }
-}
-
-// ======================================
-// MENU
-// ======================================
-
-function show(id){
- document.querySelectorAll(".panel").forEach(p=>{
-  p.style.display="none";
- });
-
- document.getElementById(id).style.display="block";
-}
-
-// ======================================
-// REFERRAL
-// ======================================
-
-function copyReferral(){
-
- const input=document.getElementById("refLink");
-
- if(!input.value){
-  alert("Telegram Bot Username সেট করুন।");
-  return;
- }
-
- if(navigator.clipboard){
-  navigator.clipboard.writeText(input.value)
-   .then(()=>alert("Referral Link Copied!"))
-   .catch(()=>alert("লিংক কপি হয়নি।"));
+ if(el){
+  el.classList.add("active");
  }else{
-  input.select();
-  document.execCommand("copy");
-  alert("Copied!");
+  document.querySelectorAll(".nav").forEach(x=>{
+   const map={
+    home:"HOME",web:"WEB",earn:"EARN",
+    tasks:"TASKS",refer:"REFER",wallet:"WALLET",profile:"PROFILE"
+   };
+   if(x.textContent.includes(map[id]))x.classList.add("active");
+  });
+ }
+ window.scrollTo(0,0);
+};
+
+async function loadUser(){
+ const ref=doc(db,"users",uid);
+ const snap=await getDoc(ref);
+
+ if(!snap.exists()){
+  await setDoc(ref,{
+   balance:0,
+   lifetime:0,
+   completedAds:0,
+   dailyAds:0,
+   lastAdDate:today(),
+   todayEarn:0,
+   taskClaims:{youtube:false,facebook:false},
+   createdAt:new Date().toISOString()
+  });
+ }
+ await refresh();
+
+ document.getElementById("userId").textContent=uid;
+ document.getElementById("refLink").value=BOT_URL+"?start="+uid;
+}
+
+async function refresh(){
+ if(!uid)return;
+
+ const snap=await getDoc(doc(db,"users",uid));
+ if(!snap.exists())return;
+
+ const d=snap.data();
+ const daily=d.lastAdDate===today()?Number(d.dailyAds||0):0;
+ const balance=Number(d.balance||0);
+ const lifetime=Number(d.lifetime||0);
+ const count=Number(d.completedAds||0);
+ const earned=d.lastAdDate===today()?Number(d.todayEarn||0):0;
+
+ document.getElementById("mainBalance").textContent=money(balance);
+ document.getElementById("topBalance").textContent="BDT "+balance.toFixed(2);
+ document.getElementById("lifetime").textContent=money(lifetime);
+ document.getElementById("totalAds").textContent=count;
+
+ document.getElementById("completed").textContent=daily;
+ document.getElementById("progressText").textContent=daily+" / 100";
+ document.getElementById("progressBar").style.width=daily+"%";
+
+ document.getElementById("profileBalance").textContent=money(balance);
+ document.getElementById("profileLifetime").textContent=money(lifetime);
+ document.getElementById("profileAds").textContent=count;
+ document.getElementById("todayEarn").textContent=money(earned);
+
+ const name=tg?.initDataUnsafe?.user?.first_name||"ADE EARN USER";
+ document.getElementById("username").textContent=name;
+ document.getElementById("profileName").textContent=name;
+
+ const claims=d.taskClaims||{};
+ updateTaskButton("youtube",!!claims.youtube);
+ updateTaskButton("facebook",!!claims.facebook);
+
+ document.getElementById("watchBtn").disabled=daily>=DAILY_LIMIT||cooldown;
+}
+
+function updateTaskButton(type,done){
+ const id=type==="youtube"?"ytVerify":"fbVerify";
+ const btn=document.getElementById(id);
+
+ if(done){
+  btn.textContent="✓ COMPLETED";
+  btn.className="done";
+  btn.disabled=true;
+ }else{
+  btn.textContent="VERIFY";
+  btn.className="";
+  btn.disabled=false;
  }
 }
 
-// ======================================
-// SUPPORT
-// ======================================
+window.openTask=(type)=>{
+ const url=type==="youtube"?YOUTUBE_URL:FACEBOOK_URL;
+ window.open(url,"_blank");
+};
 
-function openTelegram(url){
- if(tg) tg.openTelegramLink(url);
- else window.open(url,"_blank");
-}
+window.claimTask=async(type)=>{
+ if(!uid)return;
 
-// ======================================
-// BACKEND PLACEHOLDER
-// ======================================
+ const btn=document.getElementById(type==="youtube"?"ytVerify":"fbVerify");
+ if(btn.disabled)return;
 
-// আসল Balance, Daily Limit, Referral এবং Withdraw
-// পরিচালনার জন্য নিরাপদ Backend লাগবে।
-// শুধু HTML দিয়ে টাকা জমা বা উত্তোলন করা নিরাপদ নয়।
+ const url=type==="youtube"?YOUTUBE_URL:FACEBOOK_URL;
 
-async function withdrawRequest(){
+ const ok=confirm(
+  "আপনি কি সত্যিই "+(type==="youtube"?"YouTube Subscribe":"Facebook Follow")+" সম্পন্ন করেছেন?"
+ );
 
- const method=document.getElementById("method").value;
- const number=document.getElementById("number").value.trim();
+ if(!ok)return;
+
+ try{
+  btn.disabled=true;
+
+  const ref=doc(db,"users",uid);
+
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   if(!snap.exists())throw Error("Account not found");
+
+   const d=snap.data();
+   const claims=d.taskClaims||{};
+
+   if(claims[type]===true){
+    throw Error("এই টাস্কের রিওয়ার্ড আগে নেওয়া হয়েছে।");
+   }
+
+   tx.update(ref,{
+    balance:increment(TASK_REWARD),
+    lifetime:increment(TASK_REWARD),
+    todayEarn:(d.lastAdDate===today()?Number(d.todayEarn||0):0)+TASK_REWARD,
+    taskClaims:{
+     ...claims,
+     [type]:true
+    }
+   });
+  });
+
+  await refresh();
+  msg("অভিনন্দন! ৳০.১০ রিওয়ার্ড যোগ হয়েছে ❤️");
+
+ }catch(e){
+  msg(e.message||"Task verification failed.");
+  await refresh();
+ }
+};
+
+window.watchAd=async()=>{
+ if(!uid||busy||cooldown)return;
+
+ busy=true;
+ const btn=document.getElementById("watchBtn");
+ btn.disabled=true;
+
+ try{
+  const ref=doc(db,"users",uid);
+  const snap=await getDoc(ref);
+  const data=snap.data();
+
+  const daily=data.lastAdDate===today()?Number(data.dailyAds||0):0;
+
+  if(daily>=DAILY_LIMIT)
+   throw Error("আজকের ১০০টি বিজ্ঞাপন সম্পন্ন হয়েছে।");
+
+  if(typeof window.show_12544538!=="function")
+   throw Error("Monetag SDK লোড হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।");
+
+  msg("বিজ্ঞাপন লোড হচ্ছে...");
+
+  const ymid=uid+"_"+Date.now();
+
+  const event=await window.show_12544538({
+   ymid,
+   requestVar:"earn_button"
+  });
+
+  if(event?.reward_event_type!=="valued"){
+   throw Error("বিজ্ঞাপন থেকে সফল রিওয়ার্ড নিশ্চিত হয়নি।");
+  }
+
+  await runTransaction(db,async tx=>{
+   const s=await tx.get(ref);
+   if(!s.exists())throw Error("User not found");
+
+   const d=s.data();
+   const n=d.lastAdDate===today()?Number(d.dailyAds||0):0;
+
+   if(n>=DAILY_LIMIT)throw Error("Daily limit reached");
+
+   tx.update(ref,{
+    balance:increment(AD_REWARD),
+    lifetime:increment(AD_REWARD),
+    completedAds:increment(1),
+    dailyAds:n+1,
+    lastAdDate:today(),
+    todayEarn:(d.lastAdDate===today()?Number(d.todayEarn||0):0)+AD_REWARD
+   });
+  });
+
+  msg("সফল! আপনার ওয়ালেটে ৳০.০৫ যোগ হয়েছে ❤️");
+  await refresh();
+
+ }catch(e){
+  msg(e.message||"বিজ্ঞাপন সম্পন্ন হয়নি।");
+ }finally{
+  busy=false;
+  const s=await getDoc(doc(db,"users",uid));
+  const d=s.exists()?s.data():{};
+  const daily=d.lastAdDate===today()?Number(d.dailyAds||0):0;
+  btn.disabled=daily>=DAILY_LIMIT;
+ }
+};
+
+window.requestWithdraw=async()=>{
+ if(!uid)return;
+
  const amount=Number(document.getElementById("withdrawAmount").value);
+ const number=document.getElementById("paymentNumber").value.trim();
+ const method=document.getElementById("paymentMethod").value;
 
- const status=document.getElementById("withdrawStatus");
+ if(!Number.isFinite(amount)||amount<50){
+  msg("সর্বনিম্ন উত্তোলন ৳৫০।");
+  return;
+ }
 
  if(!/^01[3-9]\d{8}$/.test(number)){
-  status.textContent="সঠিক বাংলাদেশি নম্বর দিন।";
+  msg("সঠিক বিকাশ/নগদ নম্বর দিন।");
   return;
  }
 
- if(!Number.isFinite(amount) || amount<100){
-  status.textContent="সর্বনিম্ন Withdraw ৳100।";
-  return;
+ try{
+  const ref=doc(db,"users",uid);
+
+  await runTransaction(db,async tx=>{
+   const s=await tx.get(ref);
+
+   if(!s.exists()||Number(s.data().balance||0)<amount){
+    throw Error("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
+   }
+
+   const d=s.data();
+
+   tx.update(ref,{
+    balance:increment(-amount),
+    withdrawRequests:arrayUnion({
+     amount,
+     number,
+     method,
+     status:"pending",
+     date:new Date().toISOString()
+    })
+   });
+  });
+
+  await refresh();
+  msg("আপনার উত্তোলনের আবেদন জমা হয়েছে। অনুমোদনের জন্য অপেক্ষা করুন। ❤️");
+
+ }catch(e){
+  msg(e.message||"Withdrawal request failed.");
  }
+};
 
- status.textContent =
-  "Withdraw Backend সংযুক্ত হয়নি। Support-এর সঙ্গে যোগাযোগ করুন।";
-}
+window.copyReferral=async()=>{
+ const v=document.getElementById("refLink").value;
 
-// ======================================
-// START ADEXIUM
-// ======================================
+ try{
+  await navigator.clipboard.writeText(v);
+  msg("আপনার অ্যাপ লিংক কপি হয়েছে! ❤️");
+ }catch(e){
+  msg("লিংক কপি করা যায়নি।");
+ }
+};
 
-if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",initializeAds);
-}else{
- initializeAds();
-}
+window.shareReferral=()=>{
+ const v=document.getElementById("refLink").value;
+ const text="Join ADE EARN! ❤️ "+v;
+ window.open(
+  "https://t.me/share/url?url="+encodeURIComponent(v)+
+  "&text="+encodeURIComponent("Join ADE EARN ❤️"),
+  "_blank"
+ );
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  uid=user.uid;
+  try{
+   await loadUser();
+  }catch(e){
+   msg("Firebase: "+e.message);
+  }
+ }else{
+  signInAnonymously(auth).catch(e=>{
+   msg("Login error: "+e.message);
+  });
+ }
+});
 </script>
 </body>
 </html>
