@@ -124,6 +124,23 @@ label{font-size:13px;font-weight:bold}
 footer{height:75px}
 h3{margin-top:0}
 .notice{font-size:13px;color:#718096;line-height:1.6}
+.tiktok{
+ border:1px solid #E4E8EF;
+ border-radius:12px;
+ padding:13px;
+ margin-top:12px;
+}
+.tiktok button{margin-top:9px}
+.claim{background:#15966B}
+.done{
+ background:#DCEFE7;
+ color:#147A54;
+ padding:11px;
+ border-radius:9px;
+ text-align:center;
+ font-weight:bold;
+ font-size:13px;
+}
 </style>
 </head>
 
@@ -162,7 +179,7 @@ h3{margin-top:0}
 
 <div class="card" style="margin-top:14px">
  <h3>MONETAG REWARDED ADS</h3>
- <p class="small">Watch the real advertisement and earn ৳0.05.</p>
+ <p class="small">Watch the advertisement and earn ৳0.05.</p>
  <button class="start" id="startAd">
  ▶ START
  </button>
@@ -192,32 +209,32 @@ h3{margin-top:0}
 
  <div class="task">
   <div>
-   <div class="taskinfo">Watch Video 1 Minute</div>
-   <span class="small">Reward ৳1.00</span>
+   <div class="taskinfo">TikTok Follow Tasks</div>
+   <span class="small">Go to Video section</span>
   </div>
-  <button onclick="showPage('video')">WATCH</button>
+  <button onclick="showPage('video')">OPEN</button>
  </div>
- <p class="notice">
- Task rewards require server-side verification before credit.
- </p>
 </div>
 
 <div class="card">
  <h3>OFFICIALS</h3>
- <p><a href="https://t.me/Abdullahvai1">
+ <p>
+ <a href="https://t.me/Abdullahvai1" target="_blank">
  Official Channel
- </a></p>
- <p class="notice">Notice: Official announcements will appear here.</p>
+ </a>
+ </p>
+ <p class="notice">Official announcements and notices.</p>
 </div>
 
 </section>
+
 
 <!-- WITHDRAW PAGE -->
 <section id="withdraw" class="page">
 
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">
- WITHDRAWAL BALANCE
+ AVAILABLE BALANCE
  </div>
  <div class="amount" id="withdrawBalance">৳0.00</div>
  <div class="small" style="color:#C8D6E5">
@@ -247,24 +264,27 @@ h3{margin-top:0}
  </button>
 
  <p class="notice" id="withdrawStatus">
- Withdrawal requests require a connected secure backend.
+ Withdrawal system requires admin backend.
  </p>
 </div>
 
 </section>
 
-<!-- VIDEO PAGE -->
+
+<!-- VIDEO / TIKTOK PAGE -->
 <section id="video" class="page">
+
 <div class="card">
- <h3>WATCH VIDEO</h3>
+ <h3>VIDEO TASKS</h3>
  <p class="notice">
- এখানে আপনার অনুমোদিত ১ মিনিটের ভিডিও যুক্ত করতে হবে।
+ TikTok প্রোফাইলে যান, Follow করুন এবং ফিরে এসে Claim চাপুন।
+ প্রতিটি টাস্কে একবারই Reward পাওয়া যাবে।
  </p>
- <p class="notice">
- ভিডিও ও দেখা সম্পন্ন হওয়ার সময় সার্ভারে যাচাই না করে টাকা যোগ করা হবে না।
- </p>
- <button onclick="showPage('home')">BACK HOME</button>
+
+ <div id="tiktokTasks"></div>
+
 </div>
+
 </section>
 
 </main>
@@ -272,16 +292,21 @@ h3{margin-top:0}
 <footer></footer>
 
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)">
+
+<button class="active" onclick="showPage('home',this)">
  🏠<br>HOME
- </button>
- <button onclick="showPage('withdraw',this)">
+</button>
+
+<button onclick="showPage('withdraw',this)">
  💳<br>WITHDRAW
- </button>
- <button onclick="showPage('video',this)">
+</button>
+
+<button onclick="showPage('video',this)">
  ▶<br>VIDEO
- </button>
+</button>
+
 </nav>
+
 
 <script>
 
@@ -289,9 +314,81 @@ const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-let balance=0;
-let count=0;
+const STORAGE_KEY="ade_earn_data_v1";
+
+const today=()=>{
+ return new Date().toLocaleDateString("en-CA");
+};
+
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved && typeof saved==="object"){
+   return {
+    balance:Number(saved.balance)||0,
+    adCount:saved.adDate===today()?(Number(saved.adCount)||0):0,
+    adDate:today(),
+    claimed:Array.isArray(saved.claimed)?saved.claimed:[],
+    opened:Array.isArray(saved.opened)?saved.opened:[]
+   };
+  }
+ }catch(e){}
+ return {
+  balance:0,
+  adCount:0,
+  adDate:today(),
+  claimed:[],
+  opened:[]
+ };
+}
+
+let data=loadData();
 let busy=false;
+
+function saveData(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ }catch(e){
+  console.error("Could not save data",e);
+ }
+}
+
+function updateUI(){
+
+ document.getElementById("balance").innerText=
+ "৳"+data.balance.toFixed(2);
+
+ document.getElementById("withdrawBalance").innerText=
+ "৳"+data.balance.toFixed(2);
+
+ document.getElementById("count").innerText=
+ data.adCount+"/100";
+
+ renderTikTokTasks();
+}
+
+function addReward(amount){
+ data.balance=Number((data.balance+amount).toFixed(2));
+ saveData();
+ updateUI();
+}
+
+function showPage(page,button){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(button)button.classList.add("active");
+
+ if(page==="video")renderTikTokTasks();
+}
 
 const youtubeLink=
 "https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
@@ -299,43 +396,164 @@ const youtubeLink=
 const facebookLink=
 "https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
 
-function updateUI(){
- document.getElementById("balance").innerText=
- "৳"+balance.toFixed(2);
-
- document.getElementById("withdrawBalance").innerText=
- "৳"+balance.toFixed(2);
-
- document.getElementById("count").innerText=
- count+"/100";
-}
-
-function showPage(page,button){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(page).classList.add("active");
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.remove("active");
- });
- if(button)button.classList.add("active");
-}
-
 function openTask(type){
- if(type==="youtube"){
-  window.open(youtubeLink,"_blank");
- }
- if(type==="facebook"){
-  window.open(facebookLink,"_blank");
+
+ const url=type==="youtube"?youtubeLink:facebookLink;
+
+ if(tg.openLink){
+  tg.openLink(url);
+ }else{
+  window.open(url,"_blank");
  }
 }
+
+
+// TIKTOK TASKS
+
+const tasks=[
+ {
+  id:"tt1",
+  name:"TikTok Follow 01",
+  username:"@naruto..j7",
+  url:"https://www.tiktok.com/@naruto..j7"
+ },
+ {
+  id:"tt2",
+  name:"TikTok Follow 02",
+  username:"@pxabdullah1",
+  url:"https://www.tiktok.com/@pxabdullah1"
+ },
+ {
+  id:"tt3",
+  name:"TikTok Follow 03",
+  username:"@pubg.top.1.bd",
+  url:"https://www.tiktok.com/@pubg.top.1.bd"
+ },
+ {
+  id:"tt4",
+  name:"TikTok Follow 04",
+  username:"@islamicvideooffi6",
+  url:"https://www.tiktok.com/@islamicvideooffi6"
+ }
+];
+
+function openTikTok(id){
+
+ const task=tasks.find(t=>t.id===id);
+ if(!task)return;
+
+ if(data.claimed.includes(id)){
+  alert("এই টাস্কের Reward আগে নেওয়া হয়েছে।");
+  return;
+ }
+
+ data.opened.push(id);
+ data.opened=[...new Set(data.opened)];
+ saveData();
+
+ if(tg.openLink){
+  tg.openLink(task.url);
+ }else{
+  window.open(task.url,"_blank");
+ }
+}
+
+function claimTikTok(id){
+
+ const task=tasks.find(t=>t.id===id);
+ if(!task)return;
+
+ if(data.claimed.includes(id)){
+  alert("এই Reward আগে নেওয়া হয়েছে।");
+  return;
+ }
+
+ if(!data.opened.includes(id)){
+  alert("আগে OPEN বাটনে চাপ দিয়ে TikTok প্রোফাইলে যান।");
+  return;
+ }
+
+ const confirmed=confirm(
+  "আপনি কি "+task.username+" Follow করেছেন?\nFollow করে থাকলে ৳0.10 Claim করুন।"
+ );
+
+ if(!confirmed)return;
+
+ data.claimed.push(id);
+
+ addReward(0.10);
+
+ alert("৳0.10 আপনার ব্যালেন্সে যোগ হয়েছে!");
+
+}
+
+function renderTikTokTasks(){
+
+ const container=document.getElementById("tiktokTasks");
+ if(!container)return;
+
+ container.innerHTML="";
+
+ tasks.forEach(task=>{
+
+  const claimed=data.claimed.includes(task.id);
+
+  const item=document.createElement("div");
+  item.className="tiktok";
+
+  const name=document.createElement("b");
+  name.textContent=task.name;
+
+  const username=document.createElement("p");
+  username.className="small";
+  username.textContent=task.username+" • Reward ৳0.10";
+
+  item.appendChild(name);
+  item.appendChild(username);
+
+  if(claimed){
+
+   const done=document.createElement("div");
+   done.className="done";
+   done.textContent="✓ REWARD CLAIMED";
+   item.appendChild(done);
+
+  }else{
+
+   const open=document.createElement("button");
+   open.textContent="OPEN TIKTOK PROFILE";
+   open.onclick=()=>openTikTok(task.id);
+
+   const claim=document.createElement("button");
+   claim.className="claim";
+   claim.style.marginTop="8px";
+   claim.textContent="CLAIM ৳0.10";
+   claim.onclick=()=>claimTikTok(task.id);
+
+   item.appendChild(open);
+   item.appendChild(claim);
+  }
+
+  container.appendChild(item);
+
+ });
+
+}
+
+
+// MONETAG AD
 
 document.getElementById("startAd").onclick=async function(){
 
  if(busy)return;
 
- if(count>=100){
+ if(data.adDate!==today()){
+  data.adDate=today();
+  data.adCount=0;
+  saveData();
+ }
+
+ if(data.adCount>=100){
   document.getElementById("adStatus").innerText=
   "Daily limit reached!";
   return;
@@ -348,6 +566,7 @@ document.getElementById("startAd").onclick=async function(){
  }
 
  busy=true;
+
  const btn=this;
  btn.disabled=true;
  btn.innerText="PLEASE WAIT...";
@@ -359,20 +578,16 @@ document.getElementById("startAd").onclick=async function(){
 
   await window.show_12544538();
 
-  // Demo-only reward. Production credit must
-  // be confirmed by a trusted server.
-  balance+=0.05;
-  count++;
-
-  updateUI();
+  data.adCount++;
+  addReward(0.05);
 
   document.getElementById("adStatus").innerText=
-  "Ad promise resolved. Demo reward: ৳0.05";
+  "Ad completed. ৳0.05 added.";
 
  }catch(error){
 
   document.getElementById("adStatus").innerText=
-  "Ad unavailable or not completed. No reward.";
+  "Ad unavailable or not completed. No reward added.";
 
  }finally{
 
@@ -384,13 +599,16 @@ document.getElementById("startAd").onclick=async function(){
 
 };
 
+
+// WITHDRAW
+
 function requestWithdraw(){
 
  const method=document.getElementById("method").value;
  const number=document.getElementById("number").value.trim();
  const amount=Number(document.getElementById("withdrawAmount").value);
 
- if(!number || number.length<11){
+ if(!number||number.length<11){
   alert("সঠিক মোবাইল নম্বর দিন");
   return;
  }
@@ -400,17 +618,18 @@ function requestWithdraw(){
   return;
  }
 
- if(amount>balance){
+ if(amount>data.balance){
   alert("আপনার ব্যালেন্স পর্যাপ্ত নয়");
   return;
  }
 
  document.getElementById("withdrawStatus").innerText=
- "Backend সংযুক্ত নেই। আপনার আবেদন এখনো জমা হয়নি।";
+ "Backend সংযুক্ত নেই। আবেদন জমা হয়নি। আপনার ব্যালেন্স পরিবর্তন হয়নি।";
 
 }
 
 updateUI();
+saveData();
 
 </script>
 </body>
