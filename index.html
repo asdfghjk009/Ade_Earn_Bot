@@ -84,7 +84,12 @@ input,select{width:100%;padding:12px;border:1px solid #e3eae4;border-radius:11px
   </div>
  </div>
  <div class="menu">
-  <div class="option" onclick="showPage('earn')"><div class="ico">▶️</div><b>EARN AD</b></div>
+  <div class="option" onclick="showPage show_12544538().then(() => {
+    // Successful ad completion
+    // Reward processing
+}).catch(error => {
+    console.log("Ad Error:", error);
+});
   <div class="option" onclick="showPage('web')"><div class="ico">🌐</div><b>WEB TASK</b></div>
   <div class="option" onclick="showPage('tasks')"><div class="ico">📋</div><b>TASKS</b></div>
   <div class="option" onclick="showPage('wallet')"><div class="ico">💳</div><b>WITHDRAW</b></div>
@@ -157,7 +162,7 @@ input,select{width:100%;padding:12px;border:1px solid #e3eae4;border-radius:11px
 <section id="refer" class="section">
  <div class="hero"><h1>🎁 Invite & Earn</h1><small>Share ADE EARN with friends.</small></div>
  <div class="card">
-  <h3>🔗 YOUR REFERRAL LINK</h3>
+  <h3>🔗 YOUR REFERRAL LINK https://t.me/DailyFree01_bot?start=ref_7823904008 </h3>
   <input id="refLink" readonly>
   <button class="primary gold" onclick="copyReferral()">COPY MY APP LINK</button>
   <button class="primary" style="margin-top:9px" onclick="shareReferral()">📲 SHARE WITH FRIENDS</button>
