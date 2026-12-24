@@ -6,7 +6,7 @@
 <title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="//libtl.com/sdk.js"
+<script src="https://libtl.com/sdk.js"
 data-zone="12544538"
 data-sdk="show_12544538"></script>
 
@@ -141,6 +141,82 @@ h3{margin-top:0}
  font-weight:bold;
  font-size:13px;
 }
+
+/* GOLD WELCOME NOTICE */
+.welcome-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(8,18,32,.72);
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+}
+.welcome-box{
+ width:100%;
+ max-width:340px;
+ background:linear-gradient(145deg,#fffdf5,#f8edce);
+ border:2px solid #D6AC45;
+ border-radius:17px;
+ padding:22px 19px;
+ text-align:center;
+ box-shadow:0 12px 40px #0005;
+ animation:welcomeShow .3s ease;
+}
+@keyframes welcomeShow{
+ from{transform:scale(.92);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.gold-icon{
+ width:48px;
+ height:48px;
+ margin:0 auto 10px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#F5D77D,#B88620);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:25px;
+}
+.welcome-box h3{
+ color:#795414;
+ margin:5px 0 10px;
+ font-size:19px;
+}
+.welcome-box p{
+ color:#66532C;
+ font-size:13px;
+ line-height:1.65;
+ margin:7px 0;
+}
+.gold-note{
+ background:#F5E8C2;
+ border-radius:10px;
+ padding:10px;
+ color:#765516!important;
+ font-weight:bold;
+}
+.welcome-box button{
+ background:linear-gradient(135deg,#D9AD45,#A87516);
+ color:white;
+ margin-top:10px;
+ padding:12px;
+}
+
+/* AD COMPLETION TICK */
+.ad-tick{
+ display:none;
+ background:#DCEFE7;
+ color:#147A54;
+ border-radius:9px;
+ padding:11px;
+ margin-top:12px;
+ text-align:center;
+ font-weight:bold;
+ font-size:14px;
+}
 </style>
 </head>
 
@@ -179,12 +255,18 @@ h3{margin-top:0}
 <div class="card" style="margin-top:14px">
  <h3>MONETAG REWARDED ADS</h3>
  <p class="small">Watch the advertisement and earn ৳0.05.</p>
+
  <button class="start" id="startAd">
- ▶ START
+  ▶ START
  </button>
+
  <p class="notice" id="adStatus" style="text-align:center">
- Ready to start
+  Ready to start
  </p>
+
+ <div class="ad-tick" id="adTick">
+  ✓ AD COMPLETED — ৳0.05 ADDED
+ </div>
 </div>
 
 <div class="card">
@@ -277,7 +359,6 @@ h3{margin-top:0}
  </p>
 
  <div id="tiktokTasks"></div>
-
 </div>
 
 </section>
@@ -302,11 +383,41 @@ h3{margin-top:0}
 
 </nav>
 
+<!-- GOLD WELCOME NOTICE -->
+
+<div class="welcome-overlay" id="welcomeNotice">
+ <div class="welcome-box">
+  <div class="gold-icon">★</div>
+  <h3>WELCOME TO ADE EARN</h3>
+
+  <p>
+   ADE EARN-এ আপনাকে স্বাগতম!
+   আমাদের সঙ্গে যুক্ত থাকার জন্য ধন্যবাদ।
+  </p>
+
+  <p class="gold-note">
+   প্রতিটি বৈধভাবে সম্পন্ন Rewarded Ad-এর জন্য ৳০.০৫ রিওয়ার্ড।
+  </p>
+
+  <p>
+   বিজ্ঞাপন সম্পূর্ণ হলে Monetag-এর যাচাই অনুযায়ী
+   আপনার ব্যালেন্সে রিওয়ার্ড যোগ হবে।
+  </p>
+
+  <button onclick="closeWelcome()">
+   CONTINUE
+  </button>
+ </div>
+</div>
+
 <script>
 
-const tg=window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const tg=window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+}
 
 const STORAGE_KEY="ade_earn_data_v1";
 
@@ -317,6 +428,7 @@ const today=()=>{
 function loadData(){
  try{
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+
   if(saved && typeof saved==="object"){
    return {
     balance:Number(saved.balance)||0,
@@ -327,6 +439,7 @@ function loadData(){
    };
   }
  }catch(e){}
+
  return {
   balance:0,
   adCount:0,
@@ -384,6 +497,10 @@ function showPage(page,button){
  if(page==="video")renderTikTokTasks();
 }
 
+function closeWelcome(){
+ document.getElementById("welcomeNotice").style.display="none";
+}
+
 const youtubeLink=
 "https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
 
@@ -394,7 +511,7 @@ function openTask(type){
 
  const url=type==="youtube"?youtubeLink:facebookLink;
 
- if(tg.openLink){
+ if(tg && tg.openLink){
   tg.openLink(url);
  }else{
   window.open(url,"_blank");
@@ -442,7 +559,7 @@ function openTikTok(id){
  data.opened=[...new Set(data.opened)];
  saveData();
 
- if(tg.openLink){
+ if(tg && tg.openLink){
   tg.openLink(task.url);
  }else{
   window.open(task.url,"_blank");
@@ -471,11 +588,9 @@ function claimTikTok(id){
  if(!confirmed)return;
 
  data.claimed.push(id);
-
  addReward(0.10);
 
  alert("৳0.10 আপনার ব্যালেন্সে যোগ হয়েছে!");
-
 }
 
 function renderTikTokTasks(){
@@ -526,12 +641,14 @@ function renderTikTokTasks(){
   }
 
   container.appendChild(item);
-
  });
-
 }
 
-// MONETAG AD
+
+// MONETAG REWARDED INTERSTITIAL
+
+const AD_REWARD=0.05;
+const DAILY_LIMIT=300;
 
 document.getElementById("startAd").onclick=async function(){
 
@@ -543,7 +660,7 @@ document.getElementById("startAd").onclick=async function(){
   saveData();
  }
 
- if(data.adCount>=300){
+ if(data.adCount>=DAILY_LIMIT){
   document.getElementById("adStatus").innerText=
   "Daily limit reached!";
   return;
@@ -558,26 +675,47 @@ document.getElementById("startAd").onclick=async function(){
  busy=true;
 
  const btn=this;
+ const status=document.getElementById("adStatus");
+ const tick=document.getElementById("adTick");
+
  btn.disabled=true;
  btn.innerText="PLEASE WAIT...";
+ tick.style.display="none";
 
- document.getElementById("adStatus").innerText=
- "Loading Monetag advertisement...";
+ status.innerText="Loading Monetag advertisement...";
 
  try{
 
-  await window.show_12544538();
+  const result=await window.show_12544538({
+   type:"end",
+   requestVar:"ade_earn_reward"
+  });
 
-  data.adCount++;
-  addReward(0.05);
+  // Only grant reward when Monetag confirms valued event.
 
-  document.getElementById("adStatus").innerText=
-  "Ad completed. ৳0.05 added.";
+  if(result && result.reward_event_type==="valued"){
+
+   data.adCount++;
+   addReward(AD_REWARD);
+
+   status.innerText="Advertisement successfully completed!";
+
+   tick.innerText="✓ AD COMPLETED — ৳0.05 ADDED";
+   tick.style.display="block";
+
+  }else{
+
+   status.innerText=
+   "Ad not fully qualified. No reward added.";
+
+  }
 
  }catch(error){
 
-  document.getElementById("adStatus").innerText=
-  "Ad unavailable or not completed. No reward added.";
+  console.error("Monetag error:",error);
+
+  status.innerText=
+  "Ad unavailable or verification failed. No reward added.";
 
  }finally{
 
@@ -586,8 +724,38 @@ document.getElementById("startAd").onclick=async function(){
   btn.innerText="▶ START";
 
  }
-
 };
+
+
+// AUTOMATIC IN-APP INTERSTITIAL
+
+function startAutoAds(){
+
+ if(typeof window.show_12544538!=="function"){
+  console.log("Monetag SDK not ready");
+  return;
+ }
+
+ try{
+
+  window.show_12544538({
+   type:"inApp",
+   inAppSettings:{
+    frequency:2,
+    capping:0.1,
+    interval:30,
+    timeout:5,
+    everyPage:false
+   }
+  });
+
+ }catch(error){
+
+  console.error("In-App error:",error);
+
+ }
+}
+
 
 // WITHDRAW
 
@@ -617,8 +785,19 @@ function requestWithdraw(){
 
 }
 
+
+// APP START
+
 updateUI();
 saveData();
+
+window.addEventListener("load",()=>{
+
+ document.getElementById("welcomeNotice").style.display="flex";
+
+ setTimeout(startAutoAds,1500);
+
+});
 
 </script>
 </body>
