@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADE EARN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#142943">
+<title>ADE EARN - International</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://libtl.com/sdk.js"
@@ -13,209 +14,113 @@ data-sdk="show_12544538"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#E9EDF4;
- color:#15243B;
+ margin:0;background:#E9EDF4;color:#15243B;
  font-family:Arial,sans-serif;
 }
 header{
- background:#142943;
- color:white;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- font-size:22px;
- font-weight:bold;
+ background:#142943;color:white;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;font-size:22px;font-weight:bold;
 }
 .status{font-size:11px;color:#8DDBA8}
 main{padding:15px;max-width:550px;margin:auto}
 .page{display:none}
 .page.active{display:block}
 .card{
- background:white;
- border-radius:15px;
- padding:17px;
- margin-bottom:13px;
- box-shadow:0 3px 12px #14294312;
+ background:white;border-radius:15px;padding:17px;
+ margin-bottom:13px;box-shadow:0 3px 12px #14294312;
 }
 .wallet{
  background:linear-gradient(135deg,#142943,#315477);
- color:white;
- border-radius:17px;
- padding:22px;
- margin-bottom:14px;
+ color:white;border-radius:17px;padding:22px;margin-bottom:14px;
 }
 .small{font-size:12px;color:#8492A5}
 .amount{font-size:32px;font-weight:bold;margin:12px 0}
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.stat{
- background:white;
- padding:16px;
- border-radius:14px;
-}
-.stat strong{
- display:block;
- font-size:23px;
- margin-bottom:5px;
-}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:white;padding:16px;border-radius:14px}
+.stat strong{display:block;font-size:23px;margin-bottom:5px}
 button{
- border:0;
- padding:14px;
- border-radius:10px;
- width:100%;
- background:#2365B5;
- color:white;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
+ border:0;padding:14px;border-radius:10px;width:100%;
+ background:#2365B5;color:white;font-size:15px;
+ font-weight:bold;cursor:pointer;
 }
 button:disabled{opacity:.5}
 .start{
  background:linear-gradient(135deg,#2365B5,#142943);
- padding:17px;
- font-size:18px;
+ padding:17px;font-size:18px;
 }
 .task{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:13px 0;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;padding:13px 0;
  border-bottom:1px solid #E8ECF1;
 }
 .task:last-child{border:0}
 .task button{width:auto;padding:10px 13px}
 .taskinfo{font-size:14px;font-weight:bold}
 input,select{
- width:100%;
- padding:14px;
- border:1px solid #D5DCE5;
- border-radius:9px;
- margin:8px 0 15px;
- font-size:15px;
- background:white;
+ width:100%;padding:14px;border:1px solid #D5DCE5;
+ border-radius:9px;margin:8px 0 15px;
+ font-size:15px;background:white;
 }
 label{font-size:13px;font-weight:bold}
 .nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:white;
- display:flex;
- justify-content:space-around;
- padding:12px 2px;
- box-shadow:0 -3px 15px #00000012;
- z-index:5;
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;justify-content:space-around;
+ padding:12px 2px;box-shadow:0 -3px 15px #00000012;z-index:5;
 }
 .nav button{
- background:white;
- color:#52647A;
- width:auto;
- padding:7px 9px;
- font-size:11px;
+ background:white;color:#52647A;width:auto;
+ padding:7px 9px;font-size:11px;
 }
 .nav button.active{color:#2365B5}
 footer{height:75px}
 h3{margin-top:0}
 .notice{font-size:13px;color:#718096;line-height:1.6}
 .tiktok{
- border:1px solid #E4E8EF;
- border-radius:12px;
- padding:13px;
- margin-top:12px;
+ border:1px solid #E4E8EF;border-radius:12px;
+ padding:13px;margin-top:12px;
 }
 .tiktok button{margin-top:9px}
 .claim{background:#15966B}
 .done{
- background:#DCEFE7;
- color:#147A54;
- padding:11px;
- border-radius:9px;
- text-align:center;
- font-weight:bold;
- font-size:13px;
+ background:#DCEFE7;color:#147A54;padding:11px;
+ border-radius:9px;text-align:center;font-weight:bold;font-size:13px;
 }
-
-/* GOLD WELCOME NOTICE */
 .welcome-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:rgba(8,18,32,.72);
- z-index:100;
- align-items:center;
- justify-content:center;
- padding:22px;
+ display:none;position:fixed;inset:0;
+ background:rgba(8,18,32,.72);z-index:100;
+ align-items:center;justify-content:center;padding:22px;
 }
 .welcome-box{
- width:100%;
- max-width:340px;
+ width:100%;max-width:340px;
  background:linear-gradient(145deg,#fffdf5,#f8edce);
- border:2px solid #D6AC45;
- border-radius:17px;
- padding:22px 19px;
- text-align:center;
- box-shadow:0 12px 40px #0005;
- animation:welcomeShow .3s ease;
-}
-@keyframes welcomeShow{
- from{transform:scale(.92);opacity:0}
- to{transform:scale(1);opacity:1}
+ border:2px solid #D6AC45;border-radius:17px;
+ padding:22px 19px;text-align:center;box-shadow:0 12px 40px #0005;
 }
 .gold-icon{
- width:48px;
- height:48px;
- margin:0 auto 10px;
- border-radius:50%;
- background:linear-gradient(135deg,#F5D77D,#B88620);
- color:white;
- display:flex;
- align-items:center;
- justify-content:center;
+ width:48px;height:48px;margin:0 auto 10px;
+ border-radius:50%;background:linear-gradient(135deg,#F5D77D,#B88620);
+ color:white;display:flex;align-items:center;justify-content:center;
  font-size:25px;
 }
-.welcome-box h3{
- color:#795414;
- margin:5px 0 10px;
- font-size:19px;
-}
-.welcome-box p{
- color:#66532C;
- font-size:13px;
- line-height:1.65;
- margin:7px 0;
-}
+.welcome-box h3{color:#795414;margin:5px 0 10px;font-size:19px}
+.welcome-box p{color:#66532C;font-size:13px;line-height:1.65}
 .gold-note{
- background:#F5E8C2;
- border-radius:10px;
- padding:10px;
- color:#765516!important;
- font-weight:bold;
+ background:#F5E8C2;border-radius:10px;padding:10px;
+ color:#765516!important;font-weight:bold;
 }
 .welcome-box button{
  background:linear-gradient(135deg,#D9AD45,#A87516);
- color:white;
  margin-top:10px;
- padding:12px;
 }
-
-/* AD COMPLETION TICK */
 .ad-tick{
- display:none;
- background:#DCEFE7;
- color:#147A54;
- border-radius:9px;
- padding:11px;
- margin-top:12px;
- text-align:center;
- font-weight:bold;
- font-size:14px;
+ display:none;background:#DCEFE7;color:#147A54;
+ border-radius:9px;padding:11px;margin-top:12px;
+ text-align:center;font-weight:bold;font-size:14px;
+}
+.payment-note{
+ background:#EEF4FC;border-radius:10px;padding:12px;
+ font-size:12px;color:#52647A;line-height:1.6;
 }
 </style>
 </head>
@@ -229,22 +134,20 @@ h3{margin-top:0}
 
 <main>
 
+<!-- HOME -->
+
 <section id="home" class="page active">
 
 <div class="wallet">
- <div class="small" style="color:#C8D6E5">
- AVAILABLE BALANCE
- </div>
- <div class="amount" id="balance">৳0.00</div>
- <div class="small" style="color:#C8D6E5">
- ADE DIGITAL WALLET
- </div>
+ <div class="small" style="color:#C8D6E5">AVAILABLE BALANCE</div>
+ <div class="amount" id="balance">$0.00000</div>
+ <div class="small" style="color:#C8D6E5">ADE DIGITAL USD WALLET</div>
 </div>
 
 <div class="stats">
  <div class="stat">
-  <strong>৳0.05</strong>
-  <span class="small">Per Successful Ad</span>
+  <strong id="perAd">$0.00555556</strong>
+  <span class="small">Reward Per Ad</span>
  </div>
  <div class="stat">
   <strong id="count">0/300</strong>
@@ -254,19 +157,10 @@ h3{margin-top:0}
 
 <div class="card" style="margin-top:14px">
  <h3>MONETAG REWARDED ADS</h3>
- <p class="small">Watch the advertisement and earn ৳0.05.</p>
-
- <button class="start" id="startAd">
-  ▶ START
- </button>
-
- <p class="notice" id="adStatus" style="text-align:center">
-  Ready to start
- </p>
-
- <div class="ad-tick" id="adTick">
-  ✓ AD COMPLETED — ৳0.05 ADDED
- </div>
+ <p class="small">Complete a qualifying advertisement to earn USD rewards.</p>
+ <button class="start" id="startAd">▶ START EARNING</button>
+ <p class="notice" id="adStatus" style="text-align:center">Ready to start</p>
+ <div class="ad-tick" id="adTick">✓ AD COMPLETED — REWARD ADDED</div>
 </div>
 
 <div class="card">
@@ -275,7 +169,7 @@ h3{margin-top:0}
  <div class="task">
   <div>
    <div class="taskinfo">YouTube Subscribe</div>
-   <span class="small">Reward ৳1.00</span>
+   <span class="small">Reward $1.00</span>
   </div>
   <button onclick="openTask('youtube')">OPEN</button>
  </div>
@@ -283,7 +177,7 @@ h3{margin-top:0}
  <div class="task">
   <div>
    <div class="taskinfo">Facebook Follow</div>
-   <span class="small">Reward ৳1.00</span>
+   <span class="small">Reward $1.00</span>
   </div>
   <button onclick="openTask('facebook')">OPEN</button>
  </div>
@@ -291,76 +185,83 @@ h3{margin-top:0}
  <div class="task">
   <div>
    <div class="taskinfo">TikTok Follow Tasks</div>
-   <span class="small">Go to Video section</span>
+   <span class="small">Visit the Video section</span>
   </div>
   <button onclick="showPage('video')">OPEN</button>
  </div>
 </div>
 
 <div class="card">
- <h3>OFFICIALS</h3>
- <p>
- <a href="https://t.me/Abdullahvai1" target="_blank">
- Official Channel
- </a>
- </p>
- <p class="notice">Official announcements and notices.</p>
+ <h3>OFFICIAL CHANNEL</h3>
+ <p><a href="https://t.me/Abdullahvai1" target="_blank">Official Telegram Channel</a></p>
+ <p class="notice">Official announcements and updates.</p>
 </div>
 
 </section>
+
+<!-- WITHDRAW -->
 
 <section id="withdraw" class="page">
 
 <div class="wallet">
- <div class="small" style="color:#C8D6E5">
- AVAILABLE BALANCE
- </div>
- <div class="amount" id="withdrawBalance">৳0.00</div>
- <div class="small" style="color:#C8D6E5">
- Minimum Withdrawal ৳150
- </div>
+ <div class="small" style="color:#C8D6E5">AVAILABLE BALANCE</div>
+ <div class="amount" id="withdrawBalance">$0.00000</div>
+ <div class="small" style="color:#C8D6E5">Minimum Withdrawal: $20.00</div>
 </div>
 
 <div class="card">
- <h3>WITHDRAW MONEY</h3>
+ <h3>INTERNATIONAL WITHDRAWAL</h3>
 
- <label>Payment Method</label>
+ <label>Select Country / Payment Method</label>
  <select id="method">
-  <option value="bKash">bKash</option>
-  <option value="Nagad">Nagad</option>
+  <option value="Bangladesh - bKash">Bangladesh - bKash</option>
+  <option value="Vietnam - MoMo">Vietnam - MoMo</option>
+  <option value="Japan - PayPay">Japan - PayPay</option>
+  <option value="Taiwan - LINE Pay">Taiwan - LINE Pay</option>
+  <option value="Philippines - GCash">Philippines - GCash</option>
+  <option value="Indonesia - DANA">Indonesia - DANA</option>
+  <option value="India - UPI">India - UPI</option>
+  <option value="Pakistan - Easypaisa">Pakistan - Easypaisa</option>
+  <option value="Thailand - PromptPay">Thailand - PromptPay</option>
+  <option value="United States - PayPal">United States - PayPal</option>
+  <option value="Binance Pay">Binance Pay</option>
  </select>
 
- <label>Account Number</label>
- <input id="number" type="tel"
- placeholder="আপনার মোবাইল নম্বর">
+ <label>Account Name</label>
+ <input id="accountName" type="text" placeholder="Enter your account name">
 
- <label>Withdrawal Amount (৳)</label>
- <input id="withdrawAmount" type="number"
- min="150" placeholder="Minimum 150">
+ <label>Payment Account / Wallet ID</label>
+ <input id="number" type="text" placeholder="Enter your payment account or Binance Pay ID">
 
- <button onclick="requestWithdraw()">
- SUBMIT WITHDRAWAL
- </button>
+ <label>Withdrawal Amount (USD)</label>
+ <input id="withdrawAmount" type="number" min="20" step="0.01" placeholder="Minimum $20.00">
+
+ <button onclick="requestWithdraw()">SUBMIT WITHDRAWAL</button>
 
  <p class="notice" id="withdrawStatus">
- Withdrawal system requires admin backend.
+  Withdrawal requests require a secure payment backend.
  </p>
+
+ <div class="payment-note">
+  <b>Important:</b> Select the payment method supported in your country.
+  Binance Pay withdrawals require a valid Binance Pay ID.
+  Payment availability depends on the provider and your region.
+ </div>
 </div>
 
 </section>
 
+<!-- VIDEO TASKS -->
+
 <section id="video" class="page">
-
 <div class="card">
- <h3>VIDEO TASKS</h3>
+ <h3>TIKTOK VIDEO TASKS</h3>
  <p class="notice">
- TikTok প্রোফাইলে যান, Follow করুন এবং ফিরে এসে Claim চাপুন।
- প্রতিটি টাস্কে একবারই Reward পাওয়া যাবে।
+ Visit the TikTok profile, follow the account and return to claim your reward.
+ Each task can only be claimed once on this device.
  </p>
-
  <div id="tiktokTasks"></div>
 </div>
-
 </section>
 
 </main>
@@ -368,58 +269,34 @@ h3{margin-top:0}
 <footer></footer>
 
 <nav class="nav">
-
-<button class="active" onclick="showPage('home',this)">
- 🏠<br>HOME
-</button>
-
-<button onclick="showPage('withdraw',this)">
- 💳<br>WITHDRAW
-</button>
-
-<button onclick="showPage('video',this)">
- ▶<br>VIDEO
-</button>
-
+ <button class="active" onclick="showPage('home',this)">🏠<br>HOME</button>
+ <button onclick="showPage('withdraw',this)">💳<br>WITHDRAW</button>
+ <button onclick="showPage('video',this)">▶<br>VIDEO</button>
 </nav>
 
-<!-- GOLD WELCOME NOTICE -->
+<!-- WELCOME POPUP -->
 
 <div class="welcome-overlay" id="welcomeNotice">
  <div class="welcome-box">
   <div class="gold-icon">★</div>
   <h3>WELCOME TO ADE EARN</h3>
-
-  <p>
-   ADE EARN-এ আপনাকে স্বাগতম!
-   আমাদের সঙ্গে যুক্ত থাকার জন্য ধন্যবাদ।
-  </p>
-
-  <p class="gold-note">
-   প্রতিটি বৈধভাবে সম্পন্ন Rewarded Ad-এর জন্য ৳০.০৫ রিওয়ার্ড।
-  </p>
-
-  <p>
-   বিজ্ঞাপন সম্পূর্ণ হলে Monetag-এর যাচাই অনুযায়ী
-   আপনার ব্যালেন্সে রিওয়ার্ড যোগ হবে।
-  </p>
-
-  <button onclick="closeWelcome()">
-   CONTINUE
-  </button>
+  <p>Welcome to ADE EARN! Thank you for joining our platform.</p>
+  <p class="gold-note">Earn approximately $0.00555556 for each qualifying rewarded advertisement.</p>
+  <p>Rewards are added only after the advertising provider confirms a qualifying event.</p>
+  <button onclick="closeWelcome()">CONTINUE</button>
  </div>
 </div>
 
 <script>
-
 const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
 
-if(tg){
- tg.ready();
- tg.expand();
-}
+const STORAGE_KEY="ade_earn_data_v2";
 
-const STORAGE_KEY="ade_earn_data_v1";
+// $20 / (300 ads x 12 days)
+const AD_REWARD=20/3600;
+const DAILY_LIMIT=300;
+const MIN_WITHDRAW=20;
 
 const today=()=>{
  return new Date().toLocaleDateString("en-CA");
@@ -428,7 +305,6 @@ const today=()=>{
 function loadData(){
  try{
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-
   if(saved && typeof saved==="object"){
    return {
     balance:Number(saved.balance)||0,
@@ -439,13 +315,9 @@ function loadData(){
    };
   }
  }catch(e){}
-
  return {
-  balance:0,
-  adCount:0,
-  adDate:today(),
-  claimed:[],
-  opened:[]
+  balance:0,adCount:0,adDate:today(),
+  claimed:[],opened:[]
  };
 }
 
@@ -455,45 +327,38 @@ let busy=false;
 function saveData(){
  try{
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
- }catch(e){
-  console.error("Could not save data",e);
- }
+ }catch(e){console.error(e);}
+}
+
+function money(value){
+ return "$"+Number(value).toFixed(5);
 }
 
 function updateUI(){
-
- document.getElementById("balance").innerText=
- "৳"+data.balance.toFixed(2);
-
- document.getElementById("withdrawBalance").innerText=
- "৳"+data.balance.toFixed(2);
-
- document.getElementById("count").innerText=
- data.adCount+"/300";
-
+ document.getElementById("balance").innerText=money(data.balance);
+ document.getElementById("withdrawBalance").innerText=money(data.balance);
+ document.getElementById("count").innerText=data.adCount+"/"+DAILY_LIMIT;
  renderTikTokTasks();
 }
 
 function addReward(amount){
- data.balance=Number((data.balance+amount).toFixed(2));
+ data.balance=Number((data.balance+amount).toFixed(8));
  saveData();
  updateUI();
 }
 
 function showPage(page,button){
-
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(page).classList.add("active");
 
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
-
+ else{
+  const navButton=document.querySelector(
+   '.nav button[onclick*="'+page+'"]'
+  );
+  if(navButton)navButton.classList.add("active");
+ }
  if(page==="video")renderTikTokTasks();
 }
 
@@ -501,57 +366,28 @@ function closeWelcome(){
  document.getElementById("welcomeNotice").style.display="none";
 }
 
-const youtubeLink=
-"https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
-
-const facebookLink=
-"https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
+const youtubeLink="https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
+const facebookLink="https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
 
 function openTask(type){
-
  const url=type==="youtube"?youtubeLink:facebookLink;
-
- if(tg && tg.openLink){
-  tg.openLink(url);
- }else{
-  window.open(url,"_blank");
- }
+ if(tg&&tg.openLink)tg.openLink(url);
+ else window.open(url,"_blank");
 }
 
 const tasks=[
- {
-  id:"tt1",
-  name:"TikTok Follow 01",
-  username:"@naruto..j7",
-  url:"https://www.tiktok.com/@naruto..j7"
- },
- {
-  id:"tt2",
-  name:"TikTok Follow 02",
-  username:"@pxabdullah1",
-  url:"https://www.tiktok.com/@pxabdullah1"
- },
- {
-  id:"tt3",
-  name:"TikTok Follow 03",
-  username:"@pubg.top.1.bd",
-  url:"https://www.tiktok.com/@pubg.top.1.bd"
- },
- {
-  id:"tt4",
-  name:"TikTok Follow 04",
-  username:"@islamicvideooffi6",
-  url:"https://www.tiktok.com/@islamicvideooffi6"
- }
+ {id:"tt1",name:"TikTok Follow 01",username:"@naruto..j7",url:"https://www.tiktok.com/@naruto..j7"},
+ {id:"tt2",name:"TikTok Follow 02",username:"@pxabdullah1",url:"https://www.tiktok.com/@pxabdullah1"},
+ {id:"tt3",name:"TikTok Follow 03",username:"@pubg.top.1.bd",url:"https://www.tiktok.com/@pubg.top.1.bd"},
+ {id:"tt4",name:"TikTok Follow 04",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"}
 ];
 
 function openTikTok(id){
-
  const task=tasks.find(t=>t.id===id);
  if(!task)return;
 
  if(data.claimed.includes(id)){
-  alert("এই টাস্কের Reward আগে নেওয়া হয়েছে।");
+  alert("This task reward has already been claimed.");
   return;
  }
 
@@ -559,51 +395,41 @@ function openTikTok(id){
  data.opened=[...new Set(data.opened)];
  saveData();
 
- if(tg && tg.openLink){
-  tg.openLink(task.url);
- }else{
-  window.open(task.url,"_blank");
- }
+ if(tg&&tg.openLink)tg.openLink(task.url);
+ else window.open(task.url,"_blank");
 }
 
 function claimTikTok(id){
-
  const task=tasks.find(t=>t.id===id);
  if(!task)return;
 
  if(data.claimed.includes(id)){
-  alert("এই Reward আগে নেওয়া হয়েছে।");
+  alert("This reward has already been claimed.");
   return;
  }
-
  if(!data.opened.includes(id)){
-  alert("আগে OPEN বাটনে চাপ দিয়ে TikTok প্রোফাইলে যান।");
+  alert("Please open the TikTok profile first.");
   return;
  }
 
  const confirmed=confirm(
-  "আপনি কি "+task.username+" Follow করেছেন?\nFollow করে থাকলে ৳0.10 Claim করুন।"
+  "Have you followed "+task.username+"? Confirm to claim $0.10."
  );
-
  if(!confirmed)return;
 
  data.claimed.push(id);
  addReward(0.10);
-
- alert("৳0.10 আপনার ব্যালেন্সে যোগ হয়েছে!");
+ alert("$0.10 reward added!");
 }
 
 function renderTikTokTasks(){
-
  const container=document.getElementById("tiktokTasks");
  if(!container)return;
 
  container.innerHTML="";
 
  tasks.forEach(task=>{
-
   const claimed=data.claimed.includes(task.id);
-
   const item=document.createElement("div");
   item.className="tiktok";
 
@@ -612,20 +438,17 @@ function renderTikTokTasks(){
 
   const username=document.createElement("p");
   username.className="small";
-  username.textContent=task.username+" • Reward ৳0.10";
+  username.textContent=task.username+" • Reward $0.10";
 
   item.appendChild(name);
   item.appendChild(username);
 
   if(claimed){
-
    const done=document.createElement("div");
    done.className="done";
    done.textContent="✓ REWARD CLAIMED";
    item.appendChild(done);
-
   }else{
-
    const open=document.createElement("button");
    open.textContent="OPEN TIKTOK PROFILE";
    open.onclick=()=>openTikTok(task.id);
@@ -633,7 +456,7 @@ function renderTikTokTasks(){
    const claim=document.createElement("button");
    claim.className="claim";
    claim.style.marginTop="8px";
-   claim.textContent="CLAIM ৳0.10";
+   claim.textContent="CLAIM $0.10";
    claim.onclick=()=>claimTikTok(task.id);
 
    item.appendChild(open);
@@ -644,36 +467,30 @@ function renderTikTokTasks(){
  });
 }
 
-
-// MONETAG REWARDED INTERSTITIAL
-
-const AD_REWARD=0.05;
-const DAILY_LIMIT=300;
+// MONETAG REWARDED ADS
 
 document.getElementById("startAd").onclick=async function(){
-
  if(busy)return;
 
  if(data.adDate!==today()){
   data.adDate=today();
   data.adCount=0;
   saveData();
+  updateUI();
  }
 
  if(data.adCount>=DAILY_LIMIT){
-  document.getElementById("adStatus").innerText=
-  "Daily limit reached!";
+  document.getElementById("adStatus").innerText="Daily ad limit reached!";
   return;
  }
 
  if(typeof window.show_12544538!=="function"){
   document.getElementById("adStatus").innerText=
-  "Monetag SDK not loaded. Check internet and try again.";
+  "Monetag SDK not loaded. Please check your internet connection.";
   return;
  }
 
  busy=true;
-
  const btn=this;
  const status=document.getElementById("adStatus");
  const tick=document.getElementById("adTick");
@@ -681,63 +498,40 @@ document.getElementById("startAd").onclick=async function(){
  btn.disabled=true;
  btn.innerText="PLEASE WAIT...";
  tick.style.display="none";
-
- status.innerText="Loading Monetag advertisement...";
+ status.innerText="Loading advertisement...";
 
  try{
-
   const result=await window.show_12544538({
    type:"end",
    requestVar:"ade_earn_reward"
   });
 
-  // Only grant reward when Monetag confirms valued event.
-
-  if(result && result.reward_event_type==="valued"){
-
+  if(result&&result.reward_event_type==="valued"){
    data.adCount++;
    addReward(AD_REWARD);
 
-   status.innerText="Advertisement successfully completed!";
-
-   tick.innerText="✓ AD COMPLETED — ৳0.05 ADDED";
+   status.innerText="Advertisement completed successfully!";
+   tick.innerText="✓ AD COMPLETED — "+money(AD_REWARD)+" ADDED";
    tick.style.display="block";
-
   }else{
-
-   status.innerText=
-   "Ad not fully qualified. No reward added.";
-
+   status.innerText="Advertisement not qualified. No reward added.";
   }
-
  }catch(error){
-
   console.error("Monetag error:",error);
-
-  status.innerText=
-  "Ad unavailable or verification failed. No reward added.";
-
+  status.innerText="Advertisement unavailable. Please try again.";
  }finally{
-
   busy=false;
   btn.disabled=false;
-  btn.innerText="▶ START";
-
+  btn.innerText="▶ START EARNING";
  }
 };
 
-
-// AUTOMATIC IN-APP INTERSTITIAL
+// AUTOMATIC IN-APP ADS
 
 function startAutoAds(){
-
- if(typeof window.show_12544538!=="function"){
-  console.log("Monetag SDK not ready");
-  return;
- }
+ if(typeof window.show_12544538!=="function")return;
 
  try{
-
   window.show_12544538({
    type:"inApp",
    inAppSettings:{
@@ -748,43 +542,44 @@ function startAutoAds(){
     everyPage:false
    }
   });
-
  }catch(error){
-
   console.error("In-App error:",error);
-
  }
 }
 
-
-// WITHDRAW
+// WITHDRAWAL FORM
 
 function requestWithdraw(){
-
  const method=document.getElementById("method").value;
+ const accountName=document.getElementById("accountName").value.trim();
  const number=document.getElementById("number").value.trim();
  const amount=Number(document.getElementById("withdrawAmount").value);
 
- if(!number||number.length<11){
-  alert("সঠিক মোবাইল নম্বর দিন");
+ if(!accountName){
+  alert("Please enter your account name.");
   return;
  }
 
- if(!Number.isFinite(amount)||amount<150){
-  alert("সর্বনিম্ন উত্তোলন ১৫০ টাকা");
+ if(!number||number.length<4){
+  alert("Please enter a valid payment account or wallet ID.");
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
+  alert("Minimum withdrawal amount is $20.00.");
   return;
  }
 
  if(amount>data.balance){
-  alert("আপনার ব্যালেন্স পর্যাপ্ত নয়");
+  alert("Insufficient balance.");
   return;
  }
 
  document.getElementById("withdrawStatus").innerText=
- "Backend সংযুক্ত নেই। আবেদন জমা হয়নি। আপনার ব্যালেন্স পরিবর্তন হয়নি।";
+ "Backend is not connected. Your withdrawal request has NOT been submitted. Your balance has not changed.";
 
+ alert("Withdrawal backend is not connected. No payment request was sent.");
 }
-
 
 // APP START
 
@@ -792,13 +587,9 @@ updateUI();
 saveData();
 
 window.addEventListener("load",()=>{
-
  document.getElementById("welcomeNotice").style.display="flex";
-
  setTimeout(startAutoAds,1500);
-
 });
-
 </script>
 </body>
 </html>
