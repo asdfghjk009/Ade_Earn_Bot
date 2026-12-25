@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#142943">
-<title>ADE EARN - International</title>
+<title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://libtl.com/sdk.js"
@@ -129,137 +129,126 @@ h3{margin-top:0}
 
 <header>
  ADE EARN
- <span class="status">● ONLINE</span>
+ <span class="status">● অনলাইন</span>
 </header>
 
 <main>
 
-<!-- HOME -->
+<!-- হোম -->
 
 <section id="home" class="page active">
 
 <div class="wallet">
- <div class="small" style="color:#C8D6E5">AVAILABLE BALANCE</div>
- <div class="amount" id="balance">$0.00000</div>
- <div class="small" style="color:#C8D6E5">ADE DIGITAL USD WALLET</div>
+ <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
+ <div class="amount" id="balance">৳০.০০</div>
+ <div class="small" style="color:#C8D6E5">আপনার আয়ের ওয়ালেট</div>
 </div>
 
 <div class="stats">
  <div class="stat">
-  <strong id="perAd">$0.00555556</strong>
-  <span class="small">Reward Per Ad</span>
+  <strong id="perAd">৳০.০৫</strong>
+  <span class="small">প্রতি বিজ্ঞাপনের আয়</span>
  </div>
  <div class="stat">
-  <strong id="count">0/300</strong>
-  <span class="small">Today's Ads</span>
+  <strong id="count">০/৫০০</strong>
+  <span class="small">আজকের বিজ্ঞাপন</span>
  </div>
 </div>
 
 <div class="card" style="margin-top:14px">
- <h3>MONETAG REWARDED ADS</h3>
- <p class="small">Complete a qualifying advertisement to earn USD rewards.</p>
- <button class="start" id="startAd">▶ START EARNING</button>
- <p class="notice" id="adStatus" style="text-align:center">Ready to start</p>
- <div class="ad-tick" id="adTick">✓ AD COMPLETED — REWARD ADDED</div>
+ <h3>মনিট্যাগ বিজ্ঞাপন</h3>
+ <p class="small">বিজ্ঞাপন সম্পন্ন করে আয় করুন।</p>
+ <button class="start" id="startAd">▶ আয় শুরু করুন</button>
+ <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
+ <div class="ad-tick" id="adTick">✓ বিজ্ঞাপন সম্পন্ন — টাকা যোগ হয়েছে</div>
 </div>
 
 <div class="card">
- <h3>EARNING TASKS</h3>
+ <h3>আয়ের কাজ</h3>
 
  <div class="task">
   <div>
-   <div class="taskinfo">YouTube Subscribe</div>
-   <span class="small">Reward $1.00</span>
+   <div class="taskinfo">ইউটিউব সাবস্ক্রাইব</div>
+   <span class="small">পুরস্কার ৳১.০০</span>
   </div>
-  <button onclick="openTask('youtube')">OPEN</button>
+  <button onclick="openTask('youtube')">খুলুন</button>
  </div>
 
  <div class="task">
   <div>
-   <div class="taskinfo">Facebook Follow</div>
-   <span class="small">Reward $1.00</span>
+   <div class="taskinfo">ফেসবুক ফলো</div>
+   <span class="small">পুরস্কার ৳১.০০</span>
   </div>
-  <button onclick="openTask('facebook')">OPEN</button>
+  <button onclick="openTask('facebook')">খুলুন</button>
  </div>
 
  <div class="task">
   <div>
-   <div class="taskinfo">TikTok Follow Tasks</div>
-   <span class="small">Visit the Video section</span>
+   <div class="taskinfo">টিকটক ফলো টাস্ক</div>
+   <span class="small">ভিডিও বিভাগে দেখুন</span>
   </div>
-  <button onclick="showPage('video')">OPEN</button>
+  <button onclick="showPage('video')">খুলুন</button>
  </div>
 </div>
 
 <div class="card">
- <h3>OFFICIAL CHANNEL</h3>
- <p><a href="https://t.me/Abdullahvai1" target="_blank">Official Telegram Channel</a></p>
- <p class="notice">Official announcements and updates.</p>
+ <h3>অফিশিয়াল চ্যানেল</h3>
+ <p><a href="https://t.me/Abdullahvai1" target="_blank">অফিশিয়াল টেলিগ্রাম চ্যানেল</a></p>
+ <p class="notice">সকল ঘোষণা ও আপডেট এখানে পাবেন।</p>
 </div>
 
 </section>
 
-<!-- WITHDRAW -->
+<!-- উত্তোলন -->
 
 <section id="withdraw" class="page">
 
 <div class="wallet">
- <div class="small" style="color:#C8D6E5">AVAILABLE BALANCE</div>
- <div class="amount" id="withdrawBalance">$0.00000</div>
- <div class="small" style="color:#C8D6E5">Minimum Withdrawal: $20.00</div>
+ <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
+ <div class="amount" id="withdrawBalance">৳০.০০</div>
+ <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳২৫০</div>
 </div>
 
 <div class="card">
- <h3>INTERNATIONAL WITHDRAWAL</h3>
+ <h3>টাকা উত্তোলন</h3>
 
- <label>Select Country / Payment Method</label>
+ <label>পেমেন্ট মাধ্যম নির্বাচন করুন</label>
  <select id="method">
-  <option value="Bangladesh - bKash">Bangladesh - bKash</option>
-  <option value="Saudi Arabia - STC Pay">Saudi Arabia - STC Pay</option>
-  <option value="Vietnam - MoMo">Vietnam - MoMo</option>
-  <option value="Japan - PayPay">Japan - PayPay</option>
-  <option value="Taiwan - LINE Pay">Taiwan - LINE Pay</option>
-  <option value="Philippines - GCash">Philippines - GCash</option>
-  <option value="Indonesia - DANA">Indonesia - DANA</option>
-  <option value="India - UPI">India - UPI</option>
-  <option value="Pakistan - Easypaisa">Pakistan - Easypaisa</option>
-  <option value="Thailand - PromptPay">Thailand - PromptPay</option>
-  <option value="United States - PayPal">United States - PayPal</option>
-  <option value="Binance Pay">Binance Pay</option>
+  <option value="বিকাশ">বিকাশ</option>
+  <option value="নগদ">নগদ</option>
  </select>
 
- <label>Account Name</label>
- <input id="accountName" type="text" placeholder="Enter your account name">
+ <label>অ্যাকাউন্টের নাম</label>
+ <input id="accountName" type="text" placeholder="আপনার নাম লিখুন">
 
- <label>Payment Account / Wallet ID</label>
- <input id="number" type="text" placeholder="Enter your payment account or Binance Pay ID">
+ <label>বিকাশ / নগদ নম্বর</label>
+ <input id="number" type="tel" placeholder="আপনার মোবাইল নম্বর লিখুন">
 
- <label>Withdrawal Amount (USD)</label>
- <input id="withdrawAmount" type="number" min="20" step="0.01" placeholder="Minimum $20.00">
+ <label>উত্তোলনের পরিমাণ (টাকা)</label>
+ <input id="withdrawAmount" type="number" min="250" step="0.01" placeholder="সর্বনিম্ন ২৫০ টাকা">
 
- <button onclick="requestWithdraw()">SUBMIT WITHDRAWAL</button>
+ <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
 
  <p class="notice" id="withdrawStatus">
-  Withdrawal requests require a secure payment backend.
+  উত্তোলনের আবেদন জমা দিতে পেমেন্ট সার্ভার প্রয়োজন।
  </p>
 
  <div class="payment-note">
-  <b>Important:</b> Select the payment method supported in your country.
-  Binance Pay withdrawals require a valid Binance Pay ID.
-  Payment availability depends on the provider and your region.
+  <b>গুরুত্বপূর্ণ:</b> সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।
+  সর্বনিম্ন উত্তোলন ২৫০ টাকা।
  </div>
 </div>
 
 </section>
 
-<!-- VIDEO TASKS -->
+<!-- ভিডিও টাস্ক -->
 
 <section id="video" class="page">
 <div class="card">
- <h3>TIKTOK & YOUTUBE VIDEO TASKS</h3>
+ <h3>টিকটক ও ইউটিউব ভিডিও টাস্ক</h3>
  <p class="notice">
- Visit the profile or video, complete the task and return to claim your reward.
- Each task can only be claimed once on this device.
+ প্রোফাইল অথবা ভিডিও ভিজিট করুন। কাজ সম্পন্ন করে ফিরে এসে পুরস্কার দাবি করুন।
+ প্রতিটি টাস্ক একবার দাবি করা যাবে।
  </p>
  <div id="tiktokTasks"></div>
 </div>
@@ -270,21 +259,21 @@ h3{margin-top:0}
 <footer></footer>
 
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)">🏠<br>HOME</button>
- <button onclick="showPage('withdraw',this)">💳<br>WITHDRAW</button>
- <button onclick="showPage('video',this)">▶<br>VIDEO</button>
+ <button class="active" onclick="showPage('home',this)">🏠<br>হোম</button>
+ <button onclick="showPage('withdraw',this)">💳<br>উত্তোলন</button>
+ <button onclick="showPage('video',this)">▶<br>ভিডিও</button>
 </nav>
 
-<!-- WELCOME POPUP -->
+<!-- স্বাগতম পপআপ -->
 
 <div class="welcome-overlay" id="welcomeNotice">
  <div class="welcome-box">
   <div class="gold-icon">★</div>
-  <h3>WELCOME TO ADE EARN</h3>
-  <p>Welcome to ADE EARN! Thank you for joining our platform.</p>
-  <p class="gold-note">Earn approximately $0.00555556 for each qualifying rewarded advertisement.</p>
-  <p>Rewards are added only after the advertising provider confirms a qualifying event.</p>
-  <button onclick="closeWelcome()">CONTINUE</button>
+  <h3>ADE EARN-এ স্বাগতম</h3>
+  <p>ADE EARN-এ যোগ দেওয়ার জন্য আপনাকে ধন্যবাদ।</p>
+  <p class="gold-note">প্রতিটি সফল বিজ্ঞাপনে আয় ৳০.০৫।</p>
+  <p>বিজ্ঞাপন প্রদানকারী সফলভাবে নিশ্চিত করলেই আপনার অ্যাকাউন্টে টাকা যোগ হবে।</p>
+  <button onclick="closeWelcome()">চালিয়ে যান</button>
  </div>
 </div>
 
@@ -292,12 +281,13 @@ h3{margin-top:0}
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-const STORAGE_KEY="ade_earn_data_v2";
+// নতুন ডাটা সংরক্ষণের নাম
+const STORAGE_KEY="ade_earn_data_v3";
 
-// $20 / (300 ads x 12 days)
-const AD_REWARD=20/3600;
-const DAILY_LIMIT=300;
-const MIN_WITHDRAW=20;
+// আয়ের নিয়ম
+const AD_REWARD=0.05;
+const DAILY_LIMIT=500;
+const MIN_WITHDRAW=250;
 
 const today=()=>{
  return new Date().toLocaleDateString("en-CA");
@@ -316,6 +306,7 @@ function loadData(){
    };
   }
  }catch(e){}
+
  return {
   balance:0,adCount:0,adDate:today(),
   claimed:[],opened:[]
@@ -332,7 +323,7 @@ function saveData(){
 }
 
 function money(value){
- return "$"+Number(value).toFixed(5);
+ return "৳"+Number(value).toFixed(2);
 }
 
 function updateUI(){
@@ -353,6 +344,7 @@ function showPage(page,button){
  document.getElementById(page).classList.add("active");
 
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
  if(button)button.classList.add("active");
  else{
   const navButton=document.querySelector(
@@ -360,6 +352,7 @@ function showPage(page,button){
   );
   if(navButton)navButton.classList.add("active");
  }
+
  if(page==="video")renderTikTokTasks();
 }
 
@@ -377,17 +370,17 @@ function openTask(type){
 }
 
 const tasks=[
- {id:"tt1",name:"TikTok Follow 01",username:"@naruto..j7",url:"https://www.tiktok.com/@naruto..j7"},
- {id:"tt2",name:"TikTok Follow 02",username:"@pxabdullah1",url:"https://www.tiktok.com/@pxabdullah1"},
- {id:"tt3",name:"TikTok Follow 03",username:"@pubg.top.1.bd",url:"https://www.tiktok.com/@pubg.top.1.bd"},
- {id:"tt4",name:"TikTok Follow 04",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"},
+ {id:"tt1",name:"টিকটক ফলো ০১",username:"@naruto..j7",url:"https://www.tiktok.com/@naruto..j7"},
+ {id:"tt2",name:"টিকটক ফলো ০২",username:"@pxabdullah1",url:"https://www.tiktok.com/@pxabdullah1"},
+ {id:"tt3",name:"টিকটক ফলো ০৩",username:"@pubg.top.1.bd",url:"https://www.tiktok.com/@pubg.top.1.bd"},
+ {id:"tt4",name:"টিকটক ফলো ০৪",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"},
 
- {id:"yt05",name:"05 YouTube Subscribe",username:"YouTube Channel 05",url:"https://youtube.com/@pubg-top-1-bd?si=SDkHSlzfy_tsUZq4",action:"subscribe"},
- {id:"yt06",name:"06 YouTube Subscribe",username:"YouTube Channel 06",url:"https://youtube.com/@daily_earn_officials?si=jY8rrOnYb6sUid1q",action:"subscribe"},
- {id:"yt07",name:"07 YouTube Subscribe",username:"YouTube Channel 07",url:"https://youtube.com/channel/UClg6LrFlt73N9vgvNu8GZJQ?si=Bz-t0JK1zAO_Me4t",action:"subscribe"},
- {id:"yt08",name:"08 YouTube Subscribe",username:"YouTube Channel 08",url:"https://youtube.com/@abdullah-n5g4e?si=s7NORrY88wQg6uYq",action:"subscribe"},
- {id:"yt09",name:"09 YouTube Video",username:"YouTube Video 09",url:"https://youtu.be/kXrYR3qCeYs?si=bbeTvirDgBzGVbmN",action:"video"},
- {id:"yt10",name:"10 YouTube Video",username:"YouTube Video 10",url:"https://youtu.be/pnbkEN_XjhU?si=tVLji1FA6vhqPdxe",action:"video"}
+ {id:"yt05",name:"ইউটিউব সাবস্ক্রাইব ০৫",username:"ইউটিউব চ্যানেল ০৫",url:"https://youtube.com/@pubg-top-1-bd?si=SDkHSlzfy_tsUZq4",action:"subscribe"},
+ {id:"yt06",name:"ইউটিউব সাবস্ক্রাইব ০৬",username:"ইউটিউব চ্যানেল ০৬",url:"https://youtube.com/@daily_earn_officials?si=jY8rrOnYb6sUid1q",action:"subscribe"},
+ {id:"yt07",name:"ইউটিউব সাবস্ক্রাইব ০৭",username:"ইউটিউব চ্যানেল ০৭",url:"https://youtube.com/channel/UClg6LrFlt73N9vgvNu8GZJQ?si=Bz-t0JK1zAO_Me4t",action:"subscribe"},
+ {id:"yt08",name:"ইউটিউব সাবস্ক্রাইব ০৮",username:"ইউটিউব চ্যানেল ০৮",url:"https://youtube.com/@abdullah-n5g4e?si=s7NORrY88wQg6uYq",action:"subscribe"},
+ {id:"yt09",name:"ইউটিউব ভিডিও ০৯",username:"ইউটিউব ভিডিও ০৯",url:"https://youtu.be/kXrYR3qCeYs?si=bbeTvirDgBzGVbmN",action:"video"},
+ {id:"yt10",name:"ইউটিউব ভিডিও ১০",username:"ইউটিউব ভিডিও ১০",url:"https://youtu.be/pnbkEN_XjhU?si=tVLji1FA6vhqPdxe",action:"video"}
 ];
 
 function openTikTok(id){
@@ -395,7 +388,7 @@ function openTikTok(id){
  if(!task)return;
 
  if(data.claimed.includes(id)){
-  alert("This task reward has already been claimed.");
+  alert("এই টাস্কের টাকা আগেই নেওয়া হয়েছে।");
   return;
  }
 
@@ -412,22 +405,23 @@ function claimTikTok(id){
  if(!task)return;
 
  if(data.claimed.includes(id)){
-  alert("This reward has already been claimed.");
+  alert("এই পুরস্কার আগেই নেওয়া হয়েছে।");
   return;
  }
+
  if(!data.opened.includes(id)){
-  alert("Please open the task first.");
+  alert("প্রথমে টাস্কটি খুলুন।");
   return;
  }
 
  let message;
 
  if(task.action==="subscribe"){
-  message="Have you subscribed to "+task.username+"? Confirm to claim $0.10.";
+  message="আপনি কি "+task.username+" সাবস্ক্রাইব করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
  }else if(task.action==="video"){
-  message="Have you watched "+task.username+"? Confirm to claim $0.10.";
+  message="আপনি কি "+task.username+" ভিডিও দেখেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
  }else{
-  message="Have you followed "+task.username+"? Confirm to claim $0.10.";
+  message="আপনি কি "+task.username+" ফলো করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
  }
 
  const confirmed=confirm(message);
@@ -435,7 +429,7 @@ function claimTikTok(id){
 
  data.claimed.push(id);
  addReward(0.10);
- alert("$0.10 reward added!");
+ alert("৳০.১০ আপনার ব্যালেন্সে যোগ হয়েছে!");
 }
 
 function renderTikTokTasks(){
@@ -454,7 +448,7 @@ function renderTikTokTasks(){
 
   const username=document.createElement("p");
   username.className="small";
-  username.textContent=task.username+" • Reward $0.10";
+  username.textContent=task.username+" • পুরস্কার ৳০.১০";
 
   item.appendChild(name);
   item.appendChild(username);
@@ -462,18 +456,18 @@ function renderTikTokTasks(){
   if(claimed){
    const done=document.createElement("div");
    done.className="done";
-   done.textContent="✓ REWARD CLAIMED";
+   done.textContent="✓ পুরস্কার নেওয়া হয়েছে";
    item.appendChild(done);
   }else{
    const open=document.createElement("button");
-   open.textContent=task.action==="video"?"WATCH YOUTUBE VIDEO":
-    task.action==="subscribe"?"SUBSCRIBE ON YOUTUBE":"OPEN TIKTOK PROFILE";
+   open.textContent=task.action==="video"?"ইউটিউব ভিডিও দেখুন":
+    task.action==="subscribe"?"ইউটিউবে সাবস্ক্রাইব করুন":"টিকটক প্রোফাইল খুলুন";
    open.onclick=()=>openTikTok(task.id);
 
    const claim=document.createElement("button");
    claim.className="claim";
    claim.style.marginTop="8px";
-   claim.textContent="CLAIM $0.10";
+   claim.textContent="৳০.১০ গ্রহণ করুন";
    claim.onclick=()=>claimTikTok(task.id);
 
    item.appendChild(open);
@@ -484,7 +478,7 @@ function renderTikTokTasks(){
  });
 }
 
-// MONETAG REWARDED ADS
+// মনিট্যাগ বিজ্ঞাপন
 
 document.getElementById("startAd").onclick=async function(){
  if(busy)return;
@@ -497,13 +491,14 @@ document.getElementById("startAd").onclick=async function(){
  }
 
  if(data.adCount>=DAILY_LIMIT){
-  document.getElementById("adStatus").innerText="Daily ad limit reached!";
+  document.getElementById("adStatus").innerText=
+   "আজকের ৫০০টি বিজ্ঞাপনের সীমা পূর্ণ হয়েছে!";
   return;
  }
 
  if(typeof window.show_12544538!=="function"){
   document.getElementById("adStatus").innerText=
-  "Monetag SDK not loaded. Please check your internet connection.";
+   "বিজ্ঞাপন লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
   return;
  }
 
@@ -513,9 +508,9 @@ document.getElementById("startAd").onclick=async function(){
  const tick=document.getElementById("adTick");
 
  btn.disabled=true;
- btn.innerText="PLEASE WAIT...";
+ btn.innerText="অপেক্ষা করুন...";
  tick.style.display="none";
- status.innerText="Loading advertisement...";
+ status.innerText="বিজ্ঞাপন লোড হচ্ছে...";
 
  try{
   const result=await window.show_12544538({
@@ -527,23 +522,23 @@ document.getElementById("startAd").onclick=async function(){
    data.adCount++;
    addReward(AD_REWARD);
 
-   status.innerText="Advertisement completed successfully!";
-   tick.innerText="✓ AD COMPLETED — "+money(AD_REWARD)+" ADDED";
+   status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
+   tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — "+money(AD_REWARD)+" যোগ হয়েছে";
    tick.style.display="block";
   }else{
-   status.innerText="Advertisement not qualified. No reward added.";
+   status.innerText="বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
   }
  }catch(error){
   console.error("Monetag error:",error);
-  status.innerText="Advertisement unavailable. Please try again.";
+  status.innerText="এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
  }finally{
   busy=false;
   btn.disabled=false;
-  btn.innerText="▶ START EARNING";
+  btn.innerText="▶ আয় শুরু করুন";
  }
 };
 
-// AUTOMATIC IN-APP ADS
+// স্বয়ংক্রিয় ইন-অ্যাপ বিজ্ঞাপন
 
 function startAutoAds(){
  if(typeof window.show_12544538!=="function")return;
@@ -564,7 +559,7 @@ function startAutoAds(){
  }
 }
 
-// WITHDRAWAL FORM
+// টাকা উত্তোলন
 
 function requestWithdraw(){
  const method=document.getElementById("method").value;
@@ -573,32 +568,32 @@ function requestWithdraw(){
  const amount=Number(document.getElementById("withdrawAmount").value);
 
  if(!accountName){
-  alert("Please enter your account name.");
+  alert("আপনার অ্যাকাউন্টের নাম লিখুন।");
   return;
  }
 
- if(!number||number.length<4){
-  alert("Please enter a valid payment account or wallet ID.");
+ if(!number||number.length<11){
+  alert("সঠিক মোবাইল নম্বর লিখুন।");
   return;
  }
 
  if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
-  alert("Minimum withdrawal amount is $20.00.");
+  alert("সর্বনিম্ন উত্তোলন ২৫০ টাকা।");
   return;
  }
 
  if(amount>data.balance){
-  alert("Insufficient balance.");
+  alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
   return;
  }
 
  document.getElementById("withdrawStatus").innerText=
- "Backend is not connected. Your withdrawal request has NOT been submitted. Your balance has not changed.";
+ "পেমেন্ট সার্ভার সংযুক্ত নেই। আপনার আবেদন জমা হয়নি এবং ব্যালেন্স অপরিবর্তিত রয়েছে।";
 
- alert("Withdrawal backend is not connected. No payment request was sent.");
+ alert("উত্তোলন সার্ভার এখনো সংযুক্ত করা হয়নি। কোনো আবেদন পাঠানো হয়নি।");
 }
 
-// APP START
+// অ্যাপ চালু
 
 updateUI();
 saveData();
