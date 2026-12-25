@@ -215,6 +215,7 @@ h3{margin-top:0}
  <label>Select Country / Payment Method</label>
  <select id="method">
   <option value="Bangladesh - bKash">Bangladesh - bKash</option>
+  <option value="Saudi Arabia - STC Pay">Saudi Arabia - STC Pay</option>
   <option value="Vietnam - MoMo">Vietnam - MoMo</option>
   <option value="Japan - PayPay">Japan - PayPay</option>
   <option value="Taiwan - LINE Pay">Taiwan - LINE Pay</option>
@@ -255,9 +256,9 @@ h3{margin-top:0}
 
 <section id="video" class="page">
 <div class="card">
- <h3>TIKTOK VIDEO TASKS</h3>
+ <h3>TIKTOK & YOUTUBE VIDEO TASKS</h3>
  <p class="notice">
- Visit the TikTok profile, follow the account and return to claim your reward.
+ Visit the profile or video, complete the task and return to claim your reward.
  Each task can only be claimed once on this device.
  </p>
  <div id="tiktokTasks"></div>
@@ -379,7 +380,14 @@ const tasks=[
  {id:"tt1",name:"TikTok Follow 01",username:"@naruto..j7",url:"https://www.tiktok.com/@naruto..j7"},
  {id:"tt2",name:"TikTok Follow 02",username:"@pxabdullah1",url:"https://www.tiktok.com/@pxabdullah1"},
  {id:"tt3",name:"TikTok Follow 03",username:"@pubg.top.1.bd",url:"https://www.tiktok.com/@pubg.top.1.bd"},
- {id:"tt4",name:"TikTok Follow 04",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"}
+ {id:"tt4",name:"TikTok Follow 04",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"},
+
+ {id:"yt05",name:"05 YouTube Subscribe",username:"YouTube Channel 05",url:"https://youtube.com/@pubg-top-1-bd?si=SDkHSlzfy_tsUZq4",action:"subscribe"},
+ {id:"yt06",name:"06 YouTube Subscribe",username:"YouTube Channel 06",url:"https://youtube.com/@daily_earn_officials?si=jY8rrOnYb6sUid1q",action:"subscribe"},
+ {id:"yt07",name:"07 YouTube Subscribe",username:"YouTube Channel 07",url:"https://youtube.com/channel/UClg6LrFlt73N9vgvNu8GZJQ?si=Bz-t0JK1zAO_Me4t",action:"subscribe"},
+ {id:"yt08",name:"08 YouTube Subscribe",username:"YouTube Channel 08",url:"https://youtube.com/@abdullah-n5g4e?si=s7NORrY88wQg6uYq",action:"subscribe"},
+ {id:"yt09",name:"09 YouTube Video",username:"YouTube Video 09",url:"https://youtu.be/kXrYR3qCeYs?si=bbeTvirDgBzGVbmN",action:"video"},
+ {id:"yt10",name:"10 YouTube Video",username:"YouTube Video 10",url:"https://youtu.be/pnbkEN_XjhU?si=tVLji1FA6vhqPdxe",action:"video"}
 ];
 
 function openTikTok(id){
@@ -408,13 +416,21 @@ function claimTikTok(id){
   return;
  }
  if(!data.opened.includes(id)){
-  alert("Please open the TikTok profile first.");
+  alert("Please open the task first.");
   return;
  }
 
- const confirmed=confirm(
-  "Have you followed "+task.username+"? Confirm to claim $0.10."
- );
+ let message;
+
+ if(task.action==="subscribe"){
+  message="Have you subscribed to "+task.username+"? Confirm to claim $0.10.";
+ }else if(task.action==="video"){
+  message="Have you watched "+task.username+"? Confirm to claim $0.10.";
+ }else{
+  message="Have you followed "+task.username+"? Confirm to claim $0.10.";
+ }
+
+ const confirmed=confirm(message);
  if(!confirmed)return;
 
  data.claimed.push(id);
@@ -450,7 +466,8 @@ function renderTikTokTasks(){
    item.appendChild(done);
   }else{
    const open=document.createElement("button");
-   open.textContent="OPEN TIKTOK PROFILE";
+   open.textContent=task.action==="video"?"WATCH YOUTUBE VIDEO":
+    task.action==="subscribe"?"SUBSCRIBE ON YOUTUBE":"OPEN TIKTOK PROFILE";
    open.onclick=()=>openTikTok(task.id);
 
    const claim=document.createElement("button");
