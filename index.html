@@ -159,8 +159,12 @@ h3{margin-top:0}
  <h3>মনিট্যাগ বিজ্ঞাপন</h3>
  <p class="small">বিজ্ঞাপন সম্পন্ন করে আয় করুন।</p>
  <button class="start" id="startAd">▶ আয় শুরু করুন</button>
- <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
- <div class="ad-tick" id="adTick">✓ বিজ্ঞাপন সম্পন্ন — টাকা যোগ হয়েছে</div>
+ <p class="notice" id="adStatus" style="text-align:center">
+ বিজ্ঞাপন দেখার জন্য প্রস্তুত
+ </p>
+ <div class="ad-tick" id="adTick">
+ ✓ বিজ্ঞাপন সম্পন্ন — টাকা যোগ হয়েছে
+ </div>
 </div>
 
 <div class="card">
@@ -193,7 +197,9 @@ h3{margin-top:0}
 
 <div class="card">
  <h3>অফিশিয়াল চ্যানেল</h3>
- <p><a href="https://t.me/Abdullahvai1" target="_blank">অফিশিয়াল টেলিগ্রাম চ্যানেল</a></p>
+ <p><a href="https://t.me/Abdullahvai1" target="_blank">
+ অফিশিয়াল টেলিগ্রাম চ্যানেল
+ </a></p>
  <p class="notice">সকল ঘোষণা ও আপডেট এখানে পাবেন।</p>
 </div>
 
@@ -225,12 +231,13 @@ h3{margin-top:0}
  <input id="number" type="tel" placeholder="আপনার মোবাইল নম্বর লিখুন">
 
  <label>উত্তোলনের পরিমাণ (টাকা)</label>
- <input id="withdrawAmount" type="number" min="250" step="0.01" placeholder="সর্বনিম্ন ২৫০ টাকা">
+ <input id="withdrawAmount" type="number" min="250"
+ step="0.01" placeholder="সর্বনিম্ন ২৫০ টাকা">
 
  <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
 
  <p class="notice" id="withdrawStatus">
-  উত্তোলনের আবেদন জমা দিতে পেমেন্ট সার্ভার প্রয়োজন।
+ উত্তোলনের আবেদন জমা দিতে পেমেন্ট সার্ভার প্রয়োজন।
  </p>
 
  <div class="payment-note">
@@ -278,114 +285,284 @@ h3{margin-top:0}
 </div>
 
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
 
-// নতুন ডাটা সংরক্ষণের নাম
-const STORAGE_KEY="ade_earn_data_v3";
+const tg = window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+// Telegram ইউজারের আলাদা ID
+
+const telegramUserId = String(
+ tg?.initDataUnsafe?.user?.id || ""
+);
+
+// প্রত্যেক Telegram ইউজারের আলাদা Local Storage
+
+const STORAGE_KEY = telegramUserId
+ ? "ade_earn_user_" + telegramUserId
+ : "ade_earn_guest";
 
 // আয়ের নিয়ম
-const AD_REWARD=0.05;
-const DAILY_LIMIT=500;
-const MIN_WITHDRAW=250;
 
-const today=()=>{
+const AD_REWARD = 0.05;
+const DAILY_LIMIT = 500;
+const MIN_WITHDRAW = 250;
+
+const today = () => {
  return new Date().toLocaleDateString("en-CA");
 };
 
+// ডাটা লোড
+
 function loadData(){
+
  try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(saved && typeof saved==="object"){
+
+  const saved = JSON.parse(
+   localStorage.getItem(STORAGE_KEY)
+  );
+
+  if(saved && typeof saved === "object"){
+
    return {
-    balance:Number(saved.balance)||0,
-    adCount:saved.adDate===today()?(Number(saved.adCount)||0):0,
-    adDate:today(),
-    claimed:Array.isArray(saved.claimed)?saved.claimed:[],
-    opened:Array.isArray(saved.opened)?saved.opened:[]
+    balance: Math.max(0,Number(saved.balance)||0),
+
+    adCount:
+     saved.adDate === today()
+     ? Math.max(0,Number(saved.adCount)||0)
+     : 0,
+
+    adDate: today(),
+
+    claimed:
+     Array.isArray(saved.claimed)
+     ? saved.claimed : [],
+
+    opened:
+     Array.isArray(saved.opened)
+     ? saved.opened : []
    };
   }
- }catch(e){}
+
+ }catch(e){
+  console.error(e);
+ }
 
  return {
-  balance:0,adCount:0,adDate:today(),
-  claimed:[],opened:[]
+  balance:0,
+  adCount:0,
+  adDate:today(),
+  claimed:[],
+  opened:[]
  };
 }
 
-let data=loadData();
-let busy=false;
+let data = loadData();
+let busy = false;
+
+// ডাটা সেভ
 
 function saveData(){
+
  try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
- }catch(e){console.error(e);}
+
+  localStorage.setItem(
+   STORAGE_KEY,
+   JSON.stringify(data)
+  );
+
+ }catch(e){
+
+  console.error(e);
+
+ }
 }
+
+// টাকা দেখানো
 
 function money(value){
  return "৳"+Number(value).toFixed(2);
 }
 
+// UI আপডেট
+
 function updateUI(){
- document.getElementById("balance").innerText=money(data.balance);
- document.getElementById("withdrawBalance").innerText=money(data.balance);
- document.getElementById("count").innerText=data.adCount+"/"+DAILY_LIMIT;
+
+ document.getElementById("balance").innerText =
+  money(data.balance);
+
+ document.getElementById("withdrawBalance").innerText =
+  money(data.balance);
+
+ document.getElementById("count").innerText =
+  data.adCount+"/"+DAILY_LIMIT;
+
  renderTikTokTasks();
 }
 
+// টাকা যোগ
+
 function addReward(amount){
- data.balance=Number((data.balance+amount).toFixed(8));
+
+ data.balance = Number(
+  (data.balance + amount).toFixed(2)
+ );
+
  saveData();
  updateUI();
 }
 
+// পেজ পরিবর্তন
+
 function showPage(page,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
  document.getElementById(page).classList.add("active");
 
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
 
- if(button)button.classList.add("active");
- else{
-  const navButton=document.querySelector(
+ if(button){
+
+  button.classList.add("active");
+
+ }else{
+
+  const navButton = document.querySelector(
    '.nav button[onclick*="'+page+'"]'
   );
-  if(navButton)navButton.classList.add("active");
+
+  if(navButton) navButton.classList.add("active");
+
  }
 
- if(page==="video")renderTikTokTasks();
+ if(page === "video"){
+  renderTikTokTasks();
+ }
 }
+
+// পপআপ বন্ধ
 
 function closeWelcome(){
  document.getElementById("welcomeNotice").style.display="none";
 }
 
-const youtubeLink="https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
-const facebookLink="https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
+// ইউটিউব ও ফেসবুক
+
+const youtubeLink =
+ "https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
+
+const facebookLink =
+ "https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
 
 function openTask(type){
- const url=type==="youtube"?youtubeLink:facebookLink;
- if(tg&&tg.openLink)tg.openLink(url);
- else window.open(url,"_blank");
+
+ const url =
+  type === "youtube" ? youtubeLink : facebookLink;
+
+ if(tg && tg.openLink){
+  tg.openLink(url);
+ }else{
+  window.open(url,"_blank");
+ }
 }
 
-const tasks=[
- {id:"tt1",name:"টিকটক ফলো ০১",username:"@naruto..j7",url:"https://www.tiktok.com/@naruto..j7"},
- {id:"tt2",name:"টিকটক ফলো ০২",username:"@pxabdullah1",url:"https://www.tiktok.com/@pxabdullah1"},
- {id:"tt3",name:"টিকটক ফলো ০৩",username:"@pubg.top.1.bd",url:"https://www.tiktok.com/@pubg.top.1.bd"},
- {id:"tt4",name:"টিকটক ফলো ০৪",username:"@islamicvideooffi6",url:"https://www.tiktok.com/@islamicvideooffi6"},
+// ভিডিও টাস্ক
 
- {id:"yt05",name:"ইউটিউব সাবস্ক্রাইব ০৫",username:"ইউটিউব চ্যানেল ০৫",url:"https://youtube.com/@pubg-top-1-bd?si=SDkHSlzfy_tsUZq4",action:"subscribe"},
- {id:"yt06",name:"ইউটিউব সাবস্ক্রাইব ০৬",username:"ইউটিউব চ্যানেল ০৬",url:"https://youtube.com/@daily_earn_officials?si=jY8rrOnYb6sUid1q",action:"subscribe"},
- {id:"yt07",name:"ইউটিউব সাবস্ক্রাইব ০৭",username:"ইউটিউব চ্যানেল ০৭",url:"https://youtube.com/channel/UClg6LrFlt73N9vgvNu8GZJQ?si=Bz-t0JK1zAO_Me4t",action:"subscribe"},
- {id:"yt08",name:"ইউটিউব সাবস্ক্রাইব ০৮",username:"ইউটিউব চ্যানেল ০৮",url:"https://youtube.com/@abdullah-n5g4e?si=s7NORrY88wQg6uYq",action:"subscribe"},
- {id:"yt09",name:"ইউটিউব ভিডিও ০৯",username:"ইউটিউব ভিডিও ০৯",url:"https://youtu.be/kXrYR3qCeYs?si=bbeTvirDgBzGVbmN",action:"video"},
- {id:"yt10",name:"ইউটিউব ভিডিও ১০",username:"ইউটিউব ভিডিও ১০",url:"https://youtu.be/pnbkEN_XjhU?si=tVLji1FA6vhqPdxe",action:"video"}
+const tasks = [
+
+ {
+  id:"tt1",
+  name:"টিকটক ফলো ০১",
+  username:"@naruto..j7",
+  url:"https://www.tiktok.com/@naruto..j7"
+ },
+
+ {
+  id:"tt2",
+  name:"টিকটক ফলো ০২",
+  username:"@pxabdullah1",
+  url:"https://www.tiktok.com/@pxabdullah1"
+ },
+
+ {
+  id:"tt3",
+  name:"টিকটক ফলো ০৩",
+  username:"@pubg.top.1.bd",
+  url:"https://www.tiktok.com/@pubg.top.1.bd"
+ },
+
+ {
+  id:"tt4",
+  name:"টিকটক ফলো ০৪",
+  username:"@islamicvideooffi6",
+  url:"https://www.tiktok.com/@islamicvideooffi6"
+ },
+
+ {
+  id:"yt05",
+  name:"ইউটিউব সাবস্ক্রাইব ০৫",
+  username:"ইউটিউব চ্যানেল ০৫",
+  url:"https://youtube.com/@pubg-top-1-bd?si=SDkHSlzfy_tsUZq4",
+  action:"subscribe"
+ },
+
+ {
+  id:"yt06",
+  name:"ইউটিউব সাবস্ক্রাইব ০৬",
+  username:"ইউটিউব চ্যানেল ০৬",
+  url:"https://youtube.com/@daily_earn_officials?si=jY8rrOnYb6sUid1q",
+  action:"subscribe"
+ },
+
+ {
+  id:"yt07",
+  name:"ইউটিউব সাবস্ক্রাইব ০৭",
+  username:"ইউটিউব চ্যানেল ০৭",
+  url:"https://youtube.com/channel/UClg6LrFlt73N9vgvNu8GZJQ?si=Bz-t0JK1zAO_Me4t",
+  action:"subscribe"
+ },
+
+ {
+  id:"yt08",
+  name:"ইউটিউব সাবস্ক্রাইব ০৮",
+  username:"ইউটিউব চ্যানেল ০৮",
+  url:"https://youtube.com/@abdullah-n5g4e?si=s7NORrY88wQg6uYq",
+  action:"subscribe"
+ },
+
+ {
+  id:"yt09",
+  name:"ইউটিউব ভিডিও ০৯",
+  username:"ইউটিউব ভিডিও ০৯",
+  url:"https://youtu.be/kXrYR3qCeYs?si=bbeTvirDgBzGVbmN",
+  action:"video"
+ },
+
+ {
+  id:"yt10",
+  name:"ইউটিউব ভিডিও ১০",
+  username:"ইউটিউব ভিডিও ১০",
+  url:"https://youtu.be/pnbkEN_XjhU?si=tVLji1FA6vhqPdxe",
+  action:"video"
+ }
+
 ];
 
+// টাস্ক ওপেন
+
 function openTikTok(id){
- const task=tasks.find(t=>t.id===id);
- if(!task)return;
+
+ const task = tasks.find(t=>t.id===id);
+
+ if(!task) return;
 
  if(data.claimed.includes(id)){
   alert("এই টাস্কের টাকা আগেই নেওয়া হয়েছে।");
@@ -393,16 +570,25 @@ function openTikTok(id){
  }
 
  data.opened.push(id);
- data.opened=[...new Set(data.opened)];
+
+ data.opened = [...new Set(data.opened)];
+
  saveData();
 
- if(tg&&tg.openLink)tg.openLink(task.url);
- else window.open(task.url,"_blank");
+ if(tg && tg.openLink){
+  tg.openLink(task.url);
+ }else{
+  window.open(task.url,"_blank");
+ }
 }
 
+// টাস্ক পুরস্কার
+
 function claimTikTok(id){
- const task=tasks.find(t=>t.id===id);
- if(!task)return;
+
+ const task = tasks.find(t=>t.id===id);
+
+ if(!task) return;
 
  if(data.claimed.includes(id)){
   alert("এই পুরস্কার আগেই নেওয়া হয়েছে।");
@@ -416,192 +602,269 @@ function claimTikTok(id){
 
  let message;
 
- if(task.action==="subscribe"){
-  message="আপনি কি "+task.username+" সাবস্ক্রাইব করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
- }else if(task.action==="video"){
-  message="আপনি কি "+task.username+" ভিডিও দেখেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
+ if(task.action === "subscribe"){
+
+  message =
+   "আপনি কি "+task.username+
+   " সাবস্ক্রাইব করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
+
+ }else if(task.action === "video"){
+
+  message =
+   "আপনি কি "+task.username+
+   " ভিডিও দেখেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
+
  }else{
-  message="আপনি কি "+task.username+" ফলো করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
+
+  message =
+   "আপনি কি "+task.username+
+   " ফলো করেছেন? ৳০.১০ নিতে নিশ্চিত করুন।";
+
  }
 
- const confirmed=confirm(message);
- if(!confirmed)return;
+ const confirmed = confirm(message);
+
+ if(!confirmed) return;
 
  data.claimed.push(id);
+
  addReward(0.10);
+
  alert("৳০.১০ আপনার ব্যালেন্সে যোগ হয়েছে!");
 }
 
-function renderTikTokTasks(){
- const container=document.getElementById("tiktokTasks");
- if(!container)return;
+// ভিডিও টাস্ক দেখানো
 
- container.innerHTML="";
+function renderTikTokTasks(){
+
+ const container =
+  document.getElementById("tiktokTasks");
+
+ if(!container) return;
+
+ container.innerHTML = "";
 
  tasks.forEach(task=>{
-  const claimed=data.claimed.includes(task.id);
-  const item=document.createElement("div");
-  item.className="tiktok";
 
-  const name=document.createElement("b");
-  name.textContent=task.name;
+  const claimed = data.claimed.includes(task.id);
 
-  const username=document.createElement("p");
-  username.className="small";
-  username.textContent=task.username+" • পুরস্কার ৳০.১০";
+  const item = document.createElement("div");
+  item.className = "tiktok";
+
+  const name = document.createElement("b");
+  name.textContent = task.name;
+
+  const username = document.createElement("p");
+  username.className = "small";
+  username.textContent =
+   task.username+" • পুরস্কার ৳০.১০";
 
   item.appendChild(name);
   item.appendChild(username);
 
   if(claimed){
-   const done=document.createElement("div");
-   done.className="done";
-   done.textContent="✓ পুরস্কার নেওয়া হয়েছে";
-   item.appendChild(done);
-  }else{
-   const open=document.createElement("button");
-   open.textContent=task.action==="video"?"ইউটিউব ভিডিও দেখুন":
-    task.action==="subscribe"?"ইউটিউবে সাবস্ক্রাইব করুন":"টিকটক প্রোফাইল খুলুন";
-   open.onclick=()=>openTikTok(task.id);
 
-   const claim=document.createElement("button");
-   claim.className="claim";
-   claim.style.marginTop="8px";
-   claim.textContent="৳০.১০ গ্রহণ করুন";
-   claim.onclick=()=>claimTikTok(task.id);
+   const done = document.createElement("div");
+   done.className = "done";
+   done.textContent = "✓ পুরস্কার নেওয়া হয়েছে";
+
+   item.appendChild(done);
+
+  }else{
+
+   const open = document.createElement("button");
+
+   open.textContent =
+    task.action === "video"
+    ? "ইউটিউব ভিডিও দেখুন"
+    : task.action === "subscribe"
+    ? "ইউটিউবে সাবস্ক্রাইব করুন"
+    : "টিকটক প্রোফাইল খুলুন";
+
+   open.onclick = ()=>openTikTok(task.id);
+
+   const claim = document.createElement("button");
+
+   claim.className = "claim";
+   claim.style.marginTop = "8px";
+   claim.textContent = "৳০.১০ গ্রহণ করুন";
+   claim.onclick = ()=>claimTikTok(task.id);
 
    item.appendChild(open);
    item.appendChild(claim);
+
   }
 
   container.appendChild(item);
+
  });
 }
 
-// মনিট্যাগ বিজ্ঞাপন
+// Monetag Rewarded বিজ্ঞাপন
 
-document.getElementById("startAd").onclick=async function(){
- if(busy)return;
+document.getElementById("startAd").onclick =
+async function(){
 
- if(data.adDate!==today()){
-  data.adDate=today();
-  data.adCount=0;
+ if(busy) return;
+
+ if(!telegramUserId){
+
+  document.getElementById("adStatus").innerText =
+   "Telegram থেকে অ্যাপটি খুলুন।";
+
+  return;
+ }
+
+ if(data.adDate !== today()){
+
+  data.adDate = today();
+  data.adCount = 0;
+
   saveData();
   updateUI();
+
  }
 
- if(data.adCount>=DAILY_LIMIT){
-  document.getElementById("adStatus").innerText=
+ if(data.adCount >= DAILY_LIMIT){
+
+  document.getElementById("adStatus").innerText =
    "আজকের ৫০০টি বিজ্ঞাপনের সীমা পূর্ণ হয়েছে!";
+
   return;
  }
 
- if(typeof window.show_12544538!=="function"){
-  document.getElementById("adStatus").innerText=
-   "বিজ্ঞাপন লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+ if(typeof window.show_12544538 !== "function"){
+
+  document.getElementById("adStatus").innerText =
+   "Monetag বিজ্ঞাপন লোড হয়নি। আবার চেষ্টা করুন।";
+
   return;
  }
 
- busy=true;
- const btn=this;
- const status=document.getElementById("adStatus");
- const tick=document.getElementById("adTick");
+ busy = true;
 
- btn.disabled=true;
- btn.innerText="অপেক্ষা করুন...";
- tick.style.display="none";
- status.innerText="বিজ্ঞাপন লোড হচ্ছে...";
+ const btn = this;
+
+ const status =
+  document.getElementById("adStatus");
+
+ const tick =
+  document.getElementById("adTick");
+
+ btn.disabled = true;
+ btn.innerText = "অপেক্ষা করুন...";
+
+ tick.style.display = "none";
+
+ status.innerText = "Monetag বিজ্ঞাপন লোড হচ্ছে...";
 
  try{
-  const result=await window.show_12544538({
+
+  const result = await window.show_12544538({
    type:"end",
    requestVar:"ade_earn_reward"
   });
 
-  if(result&&result.reward_event_type==="valued"){
+  console.log("Monetag result:",result);
+
+  if(result && result.reward_event_type === "valued"){
+
    data.adCount++;
+
    addReward(AD_REWARD);
 
-   status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
-   tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — "+money(AD_REWARD)+" যোগ হয়েছে";
-   tick.style.display="block";
+   status.innerText =
+    "বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
+
+   tick.innerText =
+    "✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৫ যোগ হয়েছে";
+
+   tick.style.display = "block";
+
   }else{
-   status.innerText="বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
+
+   status.innerText =
+    "বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
+
   }
+
  }catch(error){
+
   console.error("Monetag error:",error);
-  status.innerText="এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
+
+  status.innerText =
+   "এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
+
  }finally{
-  busy=false;
-  btn.disabled=false;
-  btn.innerText="▶ আয় শুরু করুন";
+
+  busy = false;
+
+  btn.disabled = false;
+
+  btn.innerText = "▶ আয় শুরু করুন";
+
  }
+
 };
-
-// স্বয়ংক্রিয় ইন-অ্যাপ বিজ্ঞাপন
-
-function startAutoAds(){
- if(typeof window.show_12544538!=="function")return;
-
- try{
-  window.show_12544538({
-   type:"inApp",
-   inAppSettings:{
-    frequency:2,
-    capping:0.1,
-    interval:30,
-    timeout:5,
-    everyPage:false
-   }
-  });
- }catch(error){
-  console.error("In-App error:",error);
- }
-}
 
 // টাকা উত্তোলন
 
 function requestWithdraw(){
- const method=document.getElementById("method").value;
- const accountName=document.getElementById("accountName").value.trim();
- const number=document.getElementById("number").value.trim();
- const amount=Number(document.getElementById("withdrawAmount").value);
+
+ const method =
+  document.getElementById("method").value;
+
+ const accountName =
+  document.getElementById("accountName").value.trim();
+
+ const number =
+  document.getElementById("number").value.trim();
+
+ const amount =
+  Number(document.getElementById("withdrawAmount").value);
 
  if(!accountName){
   alert("আপনার অ্যাকাউন্টের নাম লিখুন।");
   return;
  }
 
- if(!number||number.length<11){
+ if(!number || number.length < 11){
   alert("সঠিক মোবাইল নম্বর লিখুন।");
   return;
  }
 
- if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
+ if(!Number.isFinite(amount) || amount < MIN_WITHDRAW){
   alert("সর্বনিম্ন উত্তোলন ২৫০ টাকা।");
   return;
  }
 
- if(amount>data.balance){
+ if(amount > data.balance){
   alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
   return;
  }
 
- document.getElementById("withdrawStatus").innerText=
- "পেমেন্ট সার্ভার সংযুক্ত নেই। আপনার আবেদন জমা হয়নি এবং ব্যালেন্স অপরিবর্তিত রয়েছে।";
+ document.getElementById("withdrawStatus").innerText =
+  "পেমেন্ট সার্ভার সংযুক্ত নেই। আপনার আবেদন জমা হয়নি এবং ব্যালেন্স অপরিবর্তিত রয়েছে।";
 
- alert("উত্তোলন সার্ভার এখনো সংযুক্ত করা হয়নি। কোনো আবেদন পাঠানো হয়নি।");
+ alert(
+  "উত্তোলন সার্ভার এখনো সংযুক্ত করা হয়নি। কোনো আবেদন পাঠানো হয়নি।"
+ );
+
 }
 
 // অ্যাপ চালু
 
 updateUI();
+
 saveData();
 
 window.addEventListener("load",()=>{
- document.getElementById("welcomeNotice").style.display="flex";
- setTimeout(startAutoAds,1500);
+
+ document.getElementById("welcomeNotice").style.display = "flex";
+
 });
+
 </script>
+
 </body>
 </html>
