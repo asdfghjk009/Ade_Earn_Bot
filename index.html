@@ -164,8 +164,6 @@ h3{margin-top:0}
 </div>
 </section>
 
-<!-- PROFILE -->
-
 <section id="profile" class="page">
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">আপনার প্রোফাইল</div>
@@ -241,10 +239,10 @@ const STORAGE_KEY = telegramUserId
  ? "ade_earn_user_" + telegramUserId
  : "ade_earn_guest";
 
-// বিজ্ঞাপনের নিয়ম
 const AD_REWARD = 0.05;
 const DAILY_LIMIT = Infinity;
 const MIN_WITHDRAW = 250;
+const AD_WAIT_SECONDS = 15;
 
 const today = () => new Date().toLocaleDateString("en-CA");
 
@@ -279,7 +277,6 @@ function loadData(){
 let data = loadData();
 let busy = false;
 
-// পুরোনো ব্যালেন্স একবার শূন্য করা
 const RESET_KEY = STORAGE_KEY + "_balance_reset_v2";
 
 if(!localStorage.getItem(RESET_KEY)){
@@ -495,14 +492,16 @@ function renderTikTokTasks(){
  });
 }
 
-// Monetag বিজ্ঞাপন
+// Monetag আসল বিজ্ঞাপন
+// ১৫ সেকেন্ডের আগে Reward Event এলেও পুরস্কার দেওয়া হবে না।
 
 document.getElementById("startAd").onclick = async function(){
 
  if(busy) return;
 
  if(!telegramUserId){
-  document.getElementById("adStatus").innerText = "Telegram থেকে অ্যাপটি খুলুন।";
+  document.getElementById("adStatus").innerText =
+   "Telegram থেকে অ্যাপটি খুলুন।";
   return;
  }
 
@@ -525,8 +524,10 @@ document.getElementById("startAd").onclick = async function(){
  const status = document.getElementById("adStatus");
  const tick = document.getElementById("adTick");
 
+ const startedAt = Date.now();
+
  btn.disabled = true;
- btn.innerText = "অপেক্ষা করুন...";
+ btn.innerText = "বিজ্ঞাপন চলছে...";
  tick.style.display = "none";
  status.innerText = "Monetag বিজ্ঞাপন লোড হচ্ছে...";
 
@@ -537,26 +538,41 @@ document.getElementById("startAd").onclick = async function(){
    requestVar:"ade_earn_reward"
   });
 
-  console.log("Monetag result:",result);
+  const elapsed = (Date.now() - startedAt) / 1000;
 
-  if(result && result.reward_event_type === "valued"){
+  console.log("Monetag result:",result);
+  console.log("Elapsed seconds:",elapsed);
+
+  if(
+   result &&
+   result.reward_event_type === "valued" &&
+   elapsed >= AD_WAIT_SECONDS
+  ){
 
    data.adCount++;
    addReward(AD_REWARD);
 
-   status.innerText = "বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
-   tick.innerText = "✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৫ যোগ হয়েছে";
+   status.innerText =
+    "বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
+
+   tick.innerText =
+    "✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৫ যোগ হয়েছে";
+
    tick.style.display = "block";
 
   }else{
 
-   status.innerText = "বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
+   status.innerText =
+    "বিজ্ঞাপন সম্পূর্ণ হয়নি অথবা ১৫ সেকেন্ড অপেক্ষা হয়নি। টাকা যোগ হয়নি।";
+
   }
 
  }catch(error){
 
   console.error("Monetag error:",error);
-  status.innerText = "এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
+
+  status.innerText =
+   "এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
 
  }finally{
 
