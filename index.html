@@ -77,7 +77,7 @@ h3{margin-top:0}
 
 <div class="stats">
  <div class="stat">
-  <strong>৳০.০৬</strong>
+  <strong>৳০.০৪</strong>
   <span class="small">প্রতি বিজ্ঞাপনের আয়</span>
  </div>
  <div class="stat">
@@ -120,7 +120,7 @@ h3{margin-top:0}
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
  <div class="amount" id="withdrawBalance">৳০.০০</div>
- <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳১২৫</div>
+ <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৩০</div>
 </div>
 
 <div class="card">
@@ -138,14 +138,14 @@ h3{margin-top:0}
  <input id="number" type="tel" placeholder="আপনার মোবাইল নম্বর লিখুন">
 
  <label>উত্তোলনের পরিমাণ (টাকা)</label>
- <input id="withdrawAmount" type="number" min="125" step="0.01" placeholder="সর্বনিম্ন ১২৫ টাকা">
+ <input id="withdrawAmount" type="number" min="30" step="0.01" placeholder="সর্বনিম্ন ৩০ টাকা">
 
  <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
  <p class="notice" id="withdrawStatus">উত্তোলনের আবেদন জমা দিতে পেমেন্ট সার্ভার প্রয়োজন।</p>
 
  <div class="payment-note">
   <b>গুরুত্বপূর্ণ:</b> সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।
-  সর্বনিম্ন উত্তোলন ১২৫ টাকা।
+  সর্বনিম্ন উত্তোলন ৩০ টাকা।
  </div>
 </div>
 </section>
@@ -217,10 +217,10 @@ h3{margin-top:0}
   <div class="gold-icon">★</div>
   <h3>🎉 ADE EARN-এ স্বাগতম!</h3>
   <p>আপনার অনলাইন আয়ের যাত্রা শুরু হোক আজ থেকেই!</p>
-  <p class="gold-note">💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৬</p>
+  <p class="gold-note">💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৪</p>
   <p>📺 বিজ্ঞাপন ও বিভিন্ন টাস্ক সম্পন্ন করে আয় করুন।</p>
   <p>👥 বন্ধুদের আমন্ত্রণ জানান, ২০টি কাজ সম্পন্ন হলে পান ৳১ রেফার বোনাস।</p>
-  <p>💳 সর্বনিম্ন উত্তোলন ৳১২৫</p>
+  <p>💳 সর্বনিম্ন উত্তোলন ৳৩০</p>
   <button onclick="closeWelcome()">🚀 আয় শুরু করুন</button>
  </div>
 </div>
@@ -237,9 +237,9 @@ const STORAGE_KEY=telegramUserId
  ?"ade_earn_user_"+telegramUserId
  :"ade_earn_guest";
 
-const AD_REWARD=0.06;
+const AD_REWARD=0.04;
 const DAILY_LIMIT=100;
-const MIN_WITHDRAW=125;
+const MIN_WITHDRAW=30;
 const AD_WAIT_SECONDS=15;
 const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
@@ -270,10 +270,12 @@ function loadData(){
 let data=loadData();
 let busy=false;
 
-const RESET_KEY=STORAGE_KEY+"_balance_reset_v2";
-if(!localStorage.getItem(RESET_KEY)){
- data.balance=0;
- localStorage.setItem(RESET_KEY,"done");
+// প্রত্যেক ব্যবহারকারীর ব্যালেন্স একবার ৩ টাকা সেট
+const BALANCE_UPDATE_KEY=STORAGE_KEY+"_balance_set_3_v1";
+
+if(!localStorage.getItem(BALANCE_UPDATE_KEY)){
+ data.balance=3;
+ localStorage.setItem(BALANCE_UPDATE_KEY,"done");
 }
 
 function saveData(){
@@ -541,7 +543,7 @@ document.getElementById("startAd").onclick=async function(){
     addReward(AD_REWARD);
     registerReferralTask();
     status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
-    tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৬ যোগ হয়েছে";
+    tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
     tick.style.display="block";
    }
   }else{
@@ -568,7 +570,7 @@ function requestWithdraw(){
  if(!accountName){alert("আপনার অ্যাকাউন্টের নাম লিখুন।");return;}
  if(!number||number.length<11){alert("সঠিক মোবাইল নম্বর লিখুন।");return;}
  if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
-  alert("সর্বনিম্ন উত্তোলন ১২৫ টাকা।");
+  alert("সর্বনিম্ন উত্তোলন ৩০ টাকা।");
   return;
  }
  if(amount>data.balance){alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");return;}
