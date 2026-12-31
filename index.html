@@ -246,6 +246,7 @@ const AD_REWARD=0.04;
 const DAILY_LIMIT=100;
 const MIN_WITHDRAW=30;
 const AD_WAIT_SECONDS=15;
+const AD_COOLDOWN_SECONDS=12;
 const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
 
@@ -274,6 +275,7 @@ function loadData(){
 
 let data=loadData();
 let busy=false;
+let cooldownTimer=null;
 
 const BALANCE_UPDATE_KEY=STORAGE_KEY+"_balance_set_3_v1";
 
@@ -462,11 +464,19 @@ function renderTikTokTasks(){
  });
 }
 
+// ======================================
 // Adexium In-App Interstitial
-// কোনো reward বা balance credit করা হবে না.
+// অ্যাপে প্রবেশের ১০-২০ সেকেন্ড পরে চালু
+// কোনো reward বা balance credit হবে না
+// ======================================
+
 let adexiumWidget=null;
+let adexiumStarted=false;
 
 function startAdexiumAds(){
+ if(adexiumStarted)return;
+ adexiumStarted=true;
+
  if(typeof window.AdexiumWidget!=="function"){
   console.log("Adexium SDK এখনো লোড হয়নি।");
   return;
@@ -479,18 +489,66 @@ function startAdexiumAds(){
   });
 
   adexiumWidget.autoMode();
+
+  console.log("Adexium In-App Interstitial চালু হয়েছে।");
+
  }catch(error){
   console.error("Adexium error:",error);
  }
 }
 
-if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",startAdexiumAds);
-}else{
- startAdexiumAds();
+// অ্যাপ চালু হওয়ার ১০-২০ সেকেন্ড পরে Adexium চালু
+function scheduleAdexiumAds(){
+ const delay=Math.floor(Math.random()*10001)+10000;
+
+ console.log("Adexium শুরু হবে "+(delay/1000)+" সেকেন্ড পরে।");
+
+ setTimeout(()=>{
+  startAdexiumAds();
+ },delay);
 }
 
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",scheduleAdexiumAds);
+}else{
+ scheduleAdexiumAds();
+}
+
+// ======================================
 // Monetag Rewarded Interstitial
+// ১৫ সেকেন্ড বিজ্ঞাপন + ১২ সেকেন্ড বিরতি
+// ======================================
+
+function startAdCooldown(seconds){
+ const btn=document.getElementById("startAd");
+ const status=document.getElementById("adStatus");
+
+ if(cooldownTimer){
+  clearInterval(cooldownTimer);
+  cooldownTimer=null;
+ }
+
+ let remaining=seconds;
+
+ btn.disabled=true;
+ btn.innerText="⏳ অপেক্ষা করুন "+remaining+" সেকেন্ড";
+ status.innerText="পরবর্তী বিজ্ঞাপনের জন্য "+remaining+" সেকেন্ড অপেক্ষা করুন।";
+
+ cooldownTimer=setInterval(()=>{
+  remaining--;
+
+  if(remaining>0){
+   btn.innerText="⏳ অপেক্ষা করুন "+remaining+" সেকেন্ড";
+   status.innerText="পরবর্তী বিজ্ঞাপনের জন্য "+remaining+" সেকেন্ড অপেক্ষা করুন।";
+  }else{
+   clearInterval(cooldownTimer);
+   cooldownTimer=null;
+   btn.disabled=false;
+   btn.innerText="▶ আয় শুরু করুন";
+   status.innerText="আবার বিজ্ঞাপন দেখতে পারবেন।";
+  }
+ },1000);
+}
 
 document.getElementById("startAd").onclick=async function(){
  if(busy)return;
@@ -551,17 +609,22 @@ document.getElementById("startAd").onclick=async function(){
   }else{
    status.innerText="বিজ্ঞাপন সম্পূর্ণ হয়নি অথবা ১৫ সেকেন্ড অপেক্ষা হয়নি। টাকা যোগ হয়নি।";
   }
+
  }catch(error){
   console.error("Monetag error:",error);
   status.innerText="এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
+
  }finally{
   busy=false;
-  btn.disabled=false;
-  btn.innerText="▶ আয় শুরু করুন";
+
+  // বিজ্ঞাপন শেষ হওয়ার পর ১২ সেকেন্ড অপেক্ষা
+  startAdCooldown(AD_COOLDOWN_SECONDS);
  }
 };
 
+// ======================================
 // উত্তোলন
+// ======================================
 
 function requestWithdraw(){
  const method=document.getElementById("method").value;
@@ -582,7 +645,9 @@ function requestWithdraw(){
  alert("উত্তোলন সার্ভার এখনো সংযুক্ত করা হয়নি। কোনো আবেদন পাঠানো হয়নি।");
 }
 
+// ======================================
 // অ্যাপ চালু
+// ======================================
 
 registerReferral();
 updateUI();
