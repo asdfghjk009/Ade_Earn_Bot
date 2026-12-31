@@ -81,7 +81,7 @@ h3{margin-top:0}
   <span class="small">প্রতি বিজ্ঞাপনের আয়</span>
  </div>
  <div class="stat">
-  <strong id="count">০/২৫০</strong>
+  <strong id="count">০/২০০</strong>
   <span class="small">আজকের বিজ্ঞাপন</span>
  </div>
 </div>
@@ -212,7 +212,6 @@ h3{margin-top:0}
  <button onclick="showPage('profile',this)">👤<br>প্রোফাইল</button>
 </nav>
 
-<!-- Welcome Notice -->
 <div class="welcome-overlay" id="welcomeNotice">
  <div class="welcome-box">
   <div class="gold-icon">★</div>
@@ -239,7 +238,7 @@ const STORAGE_KEY=telegramUserId
  :"ade_earn_guest";
 
 const AD_REWARD=0.05;
-const DAILY_LIMIT=250;
+const DAILY_LIMIT=200;
 const MIN_WITHDRAW=125;
 const AD_WAIT_SECONDS=15;
 const REF_REWARD=1;
@@ -505,7 +504,7 @@ document.getElementById("startAd").onclick=async function(){
  }
 
  if(data.adCount>=DAILY_LIMIT){
-  document.getElementById("adStatus").innerText="আজকের ২৫০টি বিজ্ঞাপনের সীমা শেষ হয়েছে।";
+  document.getElementById("adStatus").innerText="আজকের ২০০টি বিজ্ঞাপনের সীমা শেষ হয়েছে।";
   return;
  }
 
