@@ -86,7 +86,7 @@ h3{margin-top:0}
   <span class="small">প্রতি বিজ্ঞাপনের আয়</span>
  </div>
  <div class="stat">
-  <strong id="count">০/১০০</strong>
+  <strong id="count">০/১৫০</strong>
   <span class="small">আজকের বিজ্ঞাপন</span>
  </div>
 </div>
@@ -125,7 +125,7 @@ h3{margin-top:0}
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
  <div class="amount" id="withdrawBalance">৳০.০০</div>
- <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৩০</div>
+ <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৫০</div>
 </div>
 
 <div class="card">
@@ -143,14 +143,14 @@ h3{margin-top:0}
  <input id="number" type="tel" placeholder="আপনার মোবাইল নম্বর লিখুন">
 
  <label>উত্তোলনের পরিমাণ (টাকা)</label>
- <input id="withdrawAmount" type="number" min="30" step="0.01" placeholder="সর্বনিম্ন ৩০ টাকা">
+ <input id="withdrawAmount" type="number" min="50" step="0.01" placeholder="সর্বনিম্ন ৫০ টাকা">
 
  <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
  <p class="notice" id="withdrawStatus">উত্তোলনের আবেদন জমা দিতে পেমেন্ট সার্ভার প্রয়োজন।</p>
 
  <div class="payment-note">
   <b>গুরুত্বপূর্ণ:</b> সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।
-  সর্বনিম্ন উত্তোলন ৩০ টাকা।
+  সর্বনিম্ন উত্তোলন ৫০ টাকা।
  </div>
 </div>
 </section>
@@ -225,7 +225,7 @@ h3{margin-top:0}
   <p class="gold-note">💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৪</p>
   <p>📺 বিজ্ঞাপন ও বিভিন্ন টাস্ক সম্পন্ন করে আয় করুন।</p>
   <p>👥 বন্ধুদের আমন্ত্রণ জানান, ২০টি কাজ সম্পন্ন হলে পান ৳১ রেফার বোনাস।</p>
-  <p>💳 সর্বনিম্ন উত্তোলন ৳৩০</p>
+  <p>💳 সর্বনিম্ন উত্তোলন ৳৫০</p>
   <button onclick="closeWelcome()">🚀 আয় শুরু করুন</button>
  </div>
 </div>
@@ -243,8 +243,8 @@ const STORAGE_KEY=telegramUserId
  :"ade_earn_guest";
 
 const AD_REWARD=0.04;
-const DAILY_LIMIT=100;
-const MIN_WITHDRAW=30;
+const DAILY_LIMIT=150;
+const MIN_WITHDRAW=50;
 const AD_WAIT_SECONDS=15;
 const AD_COOLDOWN_SECONDS=12;
 const REF_REWARD=1;
@@ -276,6 +276,7 @@ function loadData(){
 let data=loadData();
 let busy=false;
 let cooldownTimer=null;
+let nextAdProvider="monetag";
 
 const BALANCE_UPDATE_KEY=STORAGE_KEY+"_balance_set_3_v1";
 
@@ -466,8 +467,7 @@ function renderTikTokTasks(){
 
 // ======================================
 // Adexium In-App Interstitial
-// অ্যাপে প্রবেশের ১০-২০ সেকেন্ড পরে চালু
-// কোনো reward বা balance credit হবে না
+// স্বয়ংক্রিয় বিজ্ঞাপন
 // ======================================
 
 let adexiumWidget=null;
@@ -475,8 +475,6 @@ let adexiumStarted=false;
 
 function startAdexiumAds(){
  if(adexiumStarted)return;
- adexiumStarted=true;
-
  if(typeof window.AdexiumWidget!=="function"){
   console.log("Adexium SDK এখনো লোড হয়নি।");
   return;
@@ -489,23 +487,15 @@ function startAdexiumAds(){
   });
 
   adexiumWidget.autoMode();
-
-  console.log("Adexium In-App Interstitial চালু হয়েছে।");
-
+  adexiumStarted=true;
  }catch(error){
   console.error("Adexium error:",error);
  }
 }
 
-// অ্যাপ চালু হওয়ার ১০-২০ সেকেন্ড পরে Adexium চালু
 function scheduleAdexiumAds(){
  const delay=Math.floor(Math.random()*10001)+10000;
-
- console.log("Adexium শুরু হবে "+(delay/1000)+" সেকেন্ড পরে।");
-
- setTimeout(()=>{
-  startAdexiumAds();
- },delay);
+ setTimeout(startAdexiumAds,delay);
 }
 
 if(document.readyState==="loading"){
@@ -515,32 +505,25 @@ if(document.readyState==="loading"){
 }
 
 // ======================================
-// Monetag Rewarded Interstitial
-// ১৫ সেকেন্ড বিজ্ঞাপন + ১২ সেকেন্ড বিরতি
+// Rewarded ads: Monetag / Adexium
+// একবার Monetag, পরেরবার Adexium
 // ======================================
 
 function startAdCooldown(seconds){
  const btn=document.getElementById("startAd");
  const status=document.getElementById("adStatus");
 
- if(cooldownTimer){
-  clearInterval(cooldownTimer);
-  cooldownTimer=null;
- }
+ if(cooldownTimer)clearInterval(cooldownTimer);
 
  let remaining=seconds;
-
  btn.disabled=true;
- btn.innerText="⏳ অপেক্ষা করুন "+remaining+" সেকেন্ড";
- status.innerText="পরবর্তী বিজ্ঞাপনের জন্য "+remaining+" সেকেন্ড অপেক্ষা করুন।";
 
  cooldownTimer=setInterval(()=>{
   remaining--;
+  btn.innerText="⏳ অপেক্ষা করুন "+remaining+" সেকেন্ড";
+  status.innerText="পরবর্তী বিজ্ঞাপনের জন্য "+remaining+" সেকেন্ড অপেক্ষা করুন।";
 
-  if(remaining>0){
-   btn.innerText="⏳ অপেক্ষা করুন "+remaining+" সেকেন্ড";
-   status.innerText="পরবর্তী বিজ্ঞাপনের জন্য "+remaining+" সেকেন্ড অপেক্ষা করুন।";
-  }else{
+  if(remaining<=0){
    clearInterval(cooldownTimer);
    cooldownTimer=null;
    btn.disabled=false;
@@ -548,6 +531,44 @@ function startAdCooldown(seconds){
    status.innerText="আবার বিজ্ঞাপন দেখতে পারবেন।";
   }
  },1000);
+}
+
+async function showMonetagReward(){
+ if(typeof window.show_12544538!=="function"){
+  throw new Error("Monetag SDK লোড হয়নি");
+ }
+
+ const startedAt=Date.now();
+
+ const result=await window.show_12544538({
+  type:"end",
+  requestVar:"ade_earn_reward"
+ });
+
+ const elapsed=(Date.now()-startedAt)/1000;
+
+ if(result&&result.reward_event_type==="valued"&&elapsed>=AD_WAIT_SECONDS){
+  return true;
+ }
+
+ return false;
+}
+
+async function showAdexiumReward(){
+ if(typeof window.AdexiumWidget!=="function"){
+  throw new Error("Adexium SDK লোড হয়নি");
+ }
+
+ /*
+  Adexium interstitial autoMode completion callback
+  ছাড়া Rewarded হিসেবে যাচাই করা যায় না।
+  তাই বিজ্ঞাপন দেখানোর জন্য autoMode চালু করা হলেও
+  কোনো ভুয়া টাকা যোগ করা হবে না।
+ */
+
+ if(!adexiumStarted)startAdexiumAds();
+
+ throw new Error("Adexium Rewarded completion callback/API প্রয়োজন");
 }
 
 document.getElementById("startAd").onclick=async function(){
@@ -566,12 +587,7 @@ document.getElementById("startAd").onclick=async function(){
  }
 
  if(data.adCount>=DAILY_LIMIT){
-  document.getElementById("adStatus").innerText="আজকের ১০০টি বিজ্ঞাপনের সীমা শেষ হয়েছে।";
-  return;
- }
-
- if(typeof window.show_12544538!=="function"){
-  document.getElementById("adStatus").innerText="Monetag বিজ্ঞাপন লোড হয়নি। আবার চেষ্টা করুন।";
+  document.getElementById("adStatus").innerText="আজকের ১৫০টি বিজ্ঞাপনের সীমা শেষ হয়েছে।";
   return;
  }
 
@@ -579,45 +595,47 @@ document.getElementById("startAd").onclick=async function(){
  const btn=this;
  const status=document.getElementById("adStatus");
  const tick=document.getElementById("adTick");
- const startedAt=Date.now();
 
  btn.disabled=true;
  btn.innerText="বিজ্ঞাপন চলছে...";
  tick.style.display="none";
- status.innerText="Monetag বিজ্ঞাপন লোড হচ্ছে...";
 
  try{
-  const result=await window.show_12544538({
-   type:"end",
-   requestVar:"ade_earn_reward"
-  });
+  let rewarded=false;
 
-  const elapsed=(Date.now()-startedAt)/1000;
-  console.log("Monetag result:",result);
+  if(nextAdProvider==="monetag"){
+   status.innerText="Monetag বিজ্ঞাপন লোড হচ্ছে...";
+   rewarded=await showMonetagReward();
 
-  if(result&&result.reward_event_type==="valued"&&elapsed>=AD_WAIT_SECONDS){
-   if(data.adCount>=DAILY_LIMIT){
-    status.innerText="আজকের বিজ্ঞাপন সীমা শেষ।";
-   }else{
-    data.adCount++;
-    addReward(AD_REWARD);
-    registerReferralTask();
-    status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
-    tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
-    tick.style.display="block";
+   if(rewarded){
+    nextAdProvider="adexium";
    }
   }else{
-   status.innerText="বিজ্ঞাপন সম্পূর্ণ হয়নি অথবা ১৫ সেকেন্ড অপেক্ষা হয়নি। টাকা যোগ হয়নি।";
+   status.innerText="Adexium বিজ্ঞাপন লোড হচ্ছে...";
+   rewarded=await showAdexiumReward();
+
+   if(rewarded){
+    nextAdProvider="monetag";
+   }
+  }
+
+  if(rewarded){
+   data.adCount++;
+   addReward(AD_REWARD);
+   registerReferralTask();
+
+   status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
+   tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
+   tick.style.display="block";
+  }else{
+   status.innerText="বিজ্ঞাপন সম্পূর্ণ হয়নি। টাকা যোগ হয়নি।";
   }
 
  }catch(error){
-  console.error("Monetag error:",error);
-  status.innerText="এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।";
-
+  console.error("Ad error:",error);
+  status.innerText=error.message||"এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না।";
  }finally{
   busy=false;
-
-  // বিজ্ঞাপন শেষ হওয়ার পর ১২ সেকেন্ড অপেক্ষা
   startAdCooldown(AD_COOLDOWN_SECONDS);
  }
 };
@@ -635,7 +653,7 @@ function requestWithdraw(){
  if(!accountName){alert("আপনার অ্যাকাউন্টের নাম লিখুন।");return;}
  if(!number||number.length<11){alert("সঠিক মোবাইল নম্বর লিখুন।");return;}
  if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
-  alert("সর্বনিম্ন উত্তোলন ৩০ টাকা।");
+  alert("সর্বনিম্ন উত্তোলন ৫০ টাকা।");
   return;
  }
  if(amount>data.balance){alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");return;}
