@@ -7,9 +7,14 @@
 <title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<!-- Monetag SDK -->
 <script src="https://libtl.com/sdk.js"
 data-zone="12544538"
 data-sdk="show_12544538"></script>
+
+<!-- Adexium SDK -->
+<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -270,7 +275,6 @@ function loadData(){
 let data=loadData();
 let busy=false;
 
-// প্রত্যেক ব্যবহারকারীর ব্যালেন্স একবার ৩ টাকা সেট
 const BALANCE_UPDATE_KEY=STORAGE_KEY+"_balance_set_3_v1";
 
 if(!localStorage.getItem(BALANCE_UPDATE_KEY)){
@@ -458,37 +462,35 @@ function renderTikTokTasks(){
  });
 }
 
-// Monetag In-App Interstitial
+// Adexium In-App Interstitial
+// কোনো reward বা balance credit করা হবে না.
+let adexiumWidget=null;
 
-function startInAppAds(){
- if(typeof window.show_12544538!=="function"){
-  console.log("Monetag SDK এখনো লোড হয়নি।");
+function startAdexiumAds(){
+ if(typeof window.AdexiumWidget!=="function"){
+  console.log("Adexium SDK এখনো লোড হয়নি।");
   return;
  }
 
  try{
-  window.show_12544538({
-   type:"inApp",
-   inAppSettings:{
-    frequency:2,
-    capping:0.1,
-    interval:30,
-    timeout:5,
-    everyPage:false
-   }
+  adexiumWidget=new window.AdexiumWidget({
+   wid:"04b5a5db-df65-41e8-b4ae-8a1eb3b117cf",
+   adFormat:"interstitial"
   });
+
+  adexiumWidget.autoMode();
  }catch(error){
-  console.error("In-App Interstitial error:",error);
+  console.error("Adexium error:",error);
  }
 }
 
 if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",startInAppAds);
+ document.addEventListener("DOMContentLoaded",startAdexiumAds);
 }else{
- startInAppAds();
+ startAdexiumAds();
 }
 
-// Monetag Rewarded Ad
+// Monetag Rewarded Interstitial
 
 document.getElementById("startAd").onclick=async function(){
  if(busy)return;
