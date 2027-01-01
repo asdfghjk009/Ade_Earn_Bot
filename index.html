@@ -7,10 +7,7 @@
 <title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-<script src="https://libtl.com/sdk.js"
-data-zone="12544538"
-data-sdk="show_12544538"></script>
+<script src="https://libtl.com/sdk.js" data-zone="12544538" data-sdk="show_12544538"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -48,14 +45,12 @@ footer{height:75px}
 .ad-tick{display:none;background:#DCEFE7;color:#147A54;border-radius:9px;padding:12px;margin-top:12px;text-align:center;font-weight:bold;font-size:14px}
 .payment-note{background:#EEF4FC;border-radius:10px;padding:12px;font-size:12px;color:#52647A;line-height:1.6}
 .ref-link{background:#EEF4FC;border:1px dashed #2365B5;padding:13px;border-radius:10px;overflow-wrap:anywhere;font-size:13px;margin:12px 0}
-
 .welcome-overlay{display:none;position:fixed;inset:0;background:#081220c7;z-index:100;align-items:center;justify-content:center;padding:22px}
 .welcome-box{width:100%;max-width:340px;background:linear-gradient(145deg,#fffdf5,#f8edce);border:2px solid #D6AC45;border-radius:20px;padding:22px 19px;text-align:center}
 .gold-icon{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#F5D77D,#B88620);color:white;display:flex;align-items:center;justify-content:center;font-size:27px}
 .welcome-box h3{color:#795414;margin:5px 0 8px}
 .welcome-box p{color:#66532C;font-size:13px;line-height:1.6}
 .welcome-box button{background:linear-gradient(135deg,#D9AD45,#A87516);margin-top:12px}
-
 .success-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:9999;align-items:center;justify-content:center;padding:20px}
 .success-box{background:white;width:100%;max-width:380px;border-radius:25px;padding:25px;position:relative;box-shadow:0 10px 35px #0003}
 .success-box h2{font-size:23px;margin:12px 0 20px;color:#222}
@@ -84,7 +79,7 @@ footer{height:75px}
 
 <div class="stats">
  <div class="stat">
-  <strong>৳০.০৬</strong>
+  <strong>৳০.০৪</strong>
   <span class="small">প্রতি সফল বিজ্ঞাপন প্যাকেজ</span>
  </div>
  <div class="stat">
@@ -101,17 +96,14 @@ footer{height:75px}
 
 <div class="card">
  <h3>আয়ের কাজ</h3>
-
  <div class="task">
   <div><div class="taskinfo">ইউটিউব সাবস্ক্রাইব</div><span class="small">পুরস্কার ৳১.০০</span></div>
   <button onclick="openTask('youtube')">খুলুন</button>
  </div>
-
  <div class="task">
   <div><div class="taskinfo">ফেসবুক ফলো</div><span class="small">পুরস্কার ৳১.০০</span></div>
   <button onclick="openTask('facebook')">খুলুন</button>
  </div>
-
  <div class="task">
   <div><div class="taskinfo">টিকটক ফলো টাস্ক</div><span class="small">ভিডিও বিভাগে দেখুন</span></div>
   <button onclick="showPage('video')">খুলুন</button>
@@ -127,38 +119,29 @@ footer{height:75px}
 </section>
 
 <section id="withdraw" class="page">
-
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
  <div class="amount" id="withdrawBalance">৳০.০০</div>
  <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৫০</div>
 </div>
-
 <div class="card">
  <h3>টাকা উত্তোলন</h3>
-
  <label>পেমেন্ট মাধ্যম নির্বাচন করুন</label>
  <select id="method">
   <option value="বিকাশ">বিকাশ</option>
   <option value="নগদ">নগদ</option>
   <option value="মোবাইল রিচার্জ">মোবাইল রিচার্জ</option>
  </select>
-
  <label>অ্যাকাউন্টের নাম</label>
  <input id="accountName" placeholder="আপনার নাম লিখুন">
-
  <label>মোবাইল নম্বর</label>
  <input id="number" type="tel" placeholder="01XXXXXXXXX">
-
  <label>উত্তোলনের পরিমাণ</label>
  <input id="withdrawAmount" type="number" min="50" placeholder="সর্বনিম্ন ৫০ টাকা">
-
  <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
  <p class="notice" id="withdrawStatus">সর্বনিম্ন উত্তোলন ৳৫০।</p>
-
  <div class="payment-note">সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।</div>
 </div>
-
 </section>
 
 <section id="video" class="page">
@@ -170,36 +153,29 @@ footer{height:75px}
 </section>
 
 <section id="referral" class="page">
-
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">রেফারেল আয়</div>
  <div class="amount">৳১.০০</div>
  <div class="small" style="color:#C8D6E5">প্রতি সফল রেফারেলে</div>
 </div>
-
 <div class="card">
  <h3>বন্ধুদের রেফার করুন</h3>
  <p class="notice">আপনার রেফারেল লিংক দিয়ে বন্ধুদের ADE EARN-এ যুক্ত করুন।</p>
-
  <label>আপনার রেফারেল লিংক</label>
  <div class="ref-link" id="refLink"></div>
  <button onclick="copyReferral()">রেফারেল লিংক কপি করুন</button>
-
  <div class="task"><span class="small">সফল রেফারেল</span><b id="refCount">০</b></div>
  <div class="task"><span class="small">রেফারেল আয়</span><b id="refBalance">৳০.০০</b></div>
  <div class="task"><span class="small">রেফারেল কোড</span><b id="myRefCode">---</b></div>
 </div>
-
 </section>
 
 <section id="profile" class="page">
-
 <div class="wallet">
  <div class="small" style="color:#C8D6E5">আপনার প্রোফাইল</div>
  <div class="amount" style="font-size:24px" id="profileName">ADE EARN USER</div>
  <div class="small" style="color:#C8D6E5">সদস্য অ্যাকাউন্ট</div>
 </div>
-
 <div class="card">
  <h3>প্রোফাইল তথ্য</h3>
  <div class="task"><span class="small">নাম</span><b id="profileFullName">User</b></div>
@@ -208,12 +184,10 @@ footer{height:75px}
  <div class="task"><span class="small">আজকের বিজ্ঞাপন</span><b id="profileAds">০</b></div>
  <div class="task"><span class="small">সম্পন্ন টাস্ক</span><b id="profileTasks">০</b></div>
 </div>
-
 <div class="card">
  <h3>অ্যাকাউন্ট</h3>
  <p class="notice">আপনার অ্যাকাউন্টের তথ্য এই ডিভাইসে সংরক্ষিত থাকে।</p>
 </div>
-
 </section>
 
 </main>
@@ -233,7 +207,7 @@ footer{height:75px}
   <div class="gold-icon">★</div>
   <h3>🎉 ADE EARN-এ স্বাগতম!</h3>
   <p>আপনার অনলাইন আয়ের যাত্রা শুরু হোক আজ থেকেই!</p>
-  <p>💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৬</p>
+  <p>💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৪</p>
   <p>📺 বিজ্ঞাপন ও বিভিন্ন টাস্ক সম্পন্ন করে আয় করুন।</p>
   <p>👥 বন্ধুদের আমন্ত্রণ জানান, ২০টি কাজ সম্পন্ন হলে পান ৳১ রেফার বোনাস।</p>
   <p>💳 সর্বনিম্ন উত্তোলন ৳৫০</p>
@@ -258,12 +232,11 @@ const user=tg?.initDataUnsafe?.user||{};
 const userId=String(user.id||"");
 const KEY=userId?"ade_earn_user_"+userId:"ade_earn_guest";
 
-const REWARD=0.06;
+const REWARD=0.04;
 const DAILY_LIMIT=100;
 const MIN_WITHDRAW=50;
 const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
-
 const today=()=>new Date().toLocaleDateString("en-CA");
 
 function loadData(){
@@ -284,7 +257,6 @@ function loadData(){
    };
   }
  }catch(e){console.error(e);}
-
  return {
   balance:0,adCount:0,adDate:today(),claimed:[],opened:[],
   referralCount:0,referralBalance:0,referralRewarded:[],
@@ -296,6 +268,9 @@ let data=loadData();
 let busy=false;
 let pendingReward=false;
 let cooldownTimer=null;
+let secondAdStartedAt=0;
+let secondAdFailed=false;
+let secondAdVisibilityHandler=null;
 
 function saveData(){
  localStorage.setItem(KEY,JSON.stringify(data));
@@ -308,24 +283,16 @@ function updateUI(){
  document.getElementById("balance").innerText=money(data.balance);
  document.getElementById("withdrawBalance").innerText=money(data.balance);
  document.getElementById("count").innerText=bn(data.adCount)+"/100";
-
  document.getElementById("profileName").innerText=user.first_name||"ADE EARN USER";
-
- document.getElementById("profileFullName").innerText=
- [user.first_name,user.last_name].filter(Boolean).join(" ")||"Guest";
-
+ document.getElementById("profileFullName").innerText=[user.first_name,user.last_name].filter(Boolean).join(" ")||"Guest";
  document.getElementById("profileId").innerText=userId||"Guest";
  document.getElementById("profileBalance").innerText=money(data.balance);
  document.getElementById("profileAds").innerText=bn(data.adCount);
  document.getElementById("profileTasks").innerText=data.claimed.length;
-
  document.getElementById("refCount").innerText=bn(data.referralCount);
  document.getElementById("refBalance").innerText=money(data.referralBalance);
  document.getElementById("myRefCode").innerText=userId||"Guest";
-
- document.getElementById("refLink").innerText=
- userId?"https://t.me/Ade_Earn_bot?start=ref_"+userId:"Telegram থেকে অ্যাপ খুলুন";
-
+ document.getElementById("refLink").innerText=userId?"https://t.me/Ade_Earn_bot?start=ref_"+userId:"Telegram থেকে অ্যাপ খুলুন";
  renderTasks();
 }
 
@@ -338,9 +305,7 @@ function addReward(amount){
 function showPage(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(page).classList.add("active");
-
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-
  if(button)button.classList.add("active");
  else{
   const b=document.querySelector('.nav button[onclick*="'+page+'"]');
@@ -354,12 +319,7 @@ function closeWelcome(){
 
 function copyReferral(){
  const link=document.getElementById("refLink").innerText;
-
- if(!userId){
-  alert("Telegram থেকে অ্যাপ খুলুন।");
-  return;
- }
-
+ if(!userId){alert("Telegram থেকে অ্যাপ খুলুন।");return;}
  if(navigator.clipboard){
   navigator.clipboard.writeText(link)
   .then(()=>alert("রেফারেল লিংক কপি হয়েছে।"))
@@ -370,51 +330,36 @@ function copyReferral(){
 function registerReferral(){
  const param=tg?.initDataUnsafe?.start_param||"";
  const match=param.match(/^ref_(\d+)$/);
-
  if(!match)return;
-
  const ref=match[1];
-
  if(!userId||ref===userId)return;
-
- if(!data.referredBy){
-  data.referredBy=ref;
-  saveData();
- }
+ if(!data.referredBy){data.referredBy=ref;saveData();}
 }
 
 function registerReferralTask(){
  if(!data.referredBy||data.referralTaskCount>=REF_REQUIRED_TASKS)return;
-
  data.referralTaskCount++;
-
  if(data.referralTaskCount>=REF_REQUIRED_TASKS&&!data.referralRewarded.includes(data.referredBy)){
   const key="ade_earn_user_"+data.referredBy;
-
   try{
    const r=JSON.parse(localStorage.getItem(key));
-
    if(r){
     r.balance=Number((Number(r.balance||0)+REF_REWARD).toFixed(2));
     r.referralBalance=Number((Number(r.referralBalance||0)+REF_REWARD).toFixed(2));
     r.referralCount=Number(r.referralCount||0)+1;
-
     localStorage.setItem(key,JSON.stringify(r));
     data.referralRewarded.push(data.referredBy);
    }
   }catch(e){console.error(e);}
  }
-
  saveData();
 }
 
 const youtubeLink="https://youtube.com/@daily_earn_officials?si=wGBYGb72gt-zA6Uf";
-
 const facebookLink="https://www.facebook.com/profile.php?id=61595329912494&mibextid=ZbWKwL";
 
 function openTask(type){
  const url=type==="youtube"?youtubeLink:facebookLink;
-
  if(tg?.openLink)tg.openLink(url);
  else window.open(url,"_blank");
 }
@@ -435,16 +380,10 @@ const tasks=[
 function openTikTok(id){
  const t=tasks.find(x=>x.id===id);
  if(!t)return;
-
- if(data.claimed.includes(id)){
-  alert("এই টাস্কের টাকা আগেই নেওয়া হয়েছে।");
-  return;
- }
-
+ if(data.claimed.includes(id)){alert("এই টাস্কের টাকা আগেই নেওয়া হয়েছে।");return;}
  data.opened.push(id);
  data.opened=[...new Set(data.opened)];
  saveData();
-
  if(tg?.openLink)tg.openLink(t.url);
  else window.open(t.url,"_blank");
 }
@@ -452,45 +391,28 @@ function openTikTok(id){
 function claimTikTok(id){
  const t=tasks.find(x=>x.id===id);
  if(!t)return;
-
- if(data.claimed.includes(id)){
-  alert("এই পুরস্কার আগেই নেওয়া হয়েছে।");
-  return;
- }
-
- if(!data.opened.includes(id)){
-  alert("প্রথমে টাস্কটি খুলুন।");
-  return;
- }
-
+ if(data.claimed.includes(id)){alert("এই পুরস্কার আগেই নেওয়া হয়েছে।");return;}
+ if(!data.opened.includes(id)){alert("প্রথমে টাস্কটি খুলুন।");return;}
  if(!confirm("আপনি কি "+t.username+"-এর কাজ সম্পন্ন করেছেন? ৳০.১০ নিতে নিশ্চিত করুন?"))return;
-
  data.claimed.push(id);
  addReward(0.10);
  registerReferralTask();
-
  alert("৳০.১০ আপনার ব্যালেন্সে যোগ হয়েছে!");
 }
 
 function renderTasks(){
  const container=document.getElementById("tiktokTasks");
  if(!container)return;
-
  container.innerHTML="";
-
  tasks.forEach(t=>{
   const item=document.createElement("div");
   item.className="tiktok";
-
   const name=document.createElement("b");
   name.textContent=t.name;
-
   const username=document.createElement("p");
   username.className="small";
   username.textContent=t.username+" • পুরস্কার ৳০.১০";
-
   item.append(name,username);
-
   if(data.claimed.includes(t.id)){
    const done=document.createElement("div");
    done.className="done";
@@ -498,22 +420,14 @@ function renderTasks(){
    item.appendChild(done);
   }else{
    const open=document.createElement("button");
-
-   open.textContent=
-   t.action==="video"?"ইউটিউব ভিডিও দেখুন":
-   t.action==="subscribe"?"ইউটিউবে সাবস্ক্রাইব করুন":
-   "টিকটক প্রোফাইল খুলুন";
-
+   open.textContent=t.action==="video"?"ইউটিউব ভিডিও দেখুন":t.action==="subscribe"?"ইউটিউবে সাবস্ক্রাইব করুন":"টিকটক প্রোফাইল খুলুন";
    open.onclick=()=>openTikTok(t.id);
-
    const claim=document.createElement("button");
    claim.className="claim";
    claim.textContent="৳০.১০ গ্রহণ করুন";
    claim.onclick=()=>claimTikTok(t.id);
-
    item.append(open,claim);
   }
-
   container.appendChild(item);
  });
 }
@@ -521,7 +435,6 @@ function renderTasks(){
 /* FIRST AD: REWARDED POPUP */
 
 document.getElementById("startAd").onclick=async function(){
-
  if(busy)return;
 
  const btn=this;
@@ -552,12 +465,11 @@ document.getElementById("startAd").onclick=async function(){
 
  busy=true;
  pendingReward=false;
+ secondAdFailed=false;
  btn.disabled=true;
-
  document.getElementById("adTick").style.display="none";
 
  try{
-
   btn.innerText="Rewarded Popup চলছে...";
   status.innerText="Rewarded Popup বিজ্ঞাপন শুরু হচ্ছে...";
 
@@ -572,14 +484,11 @@ document.getElementById("startAd").onclick=async function(){
   "✅ অভিনন্দন! দ্বিতীয় বিজ্ঞাপন দেখতে উপরের × চাপুন।";
 
   modal.style.display="flex";
-
   status.innerText="প্রথম বিজ্ঞাপন সফল হয়েছে।";
   btn.innerText="দ্বিতীয় বিজ্ঞাপনের অপেক্ষায়";
 
  }catch(error){
-
   console.error("Popup Error:",error);
-
   busy=false;
   pendingReward=false;
   btn.disabled=false;
@@ -588,127 +497,130 @@ document.getElementById("startAd").onclick=async function(){
  }
 };
 
-/* SECOND AD: 15 SECOND TIMER STARTS AFTER X CLICK */
+/* SECOND AD: REWARDED INTERSTITIAL WITH 15 SECOND CHECK */
+
+function failSecondAd(){
+ if(!busy||!secondAdStartedAt||secondAdFailed)return;
+
+ secondAdFailed=true;
+ const status=document.getElementById("adStatus");
+ const tick=document.getElementById("adTick");
+
+ status.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি।";
+ tick.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি। তাই ৳০.০৪ যোগ হয়নি।";
+ tick.style.display="block";
+}
 
 async function continueInterstitial(){
-
  if(!busy||!pendingReward)return;
 
  const btn=document.getElementById("startAd");
  const status=document.getElementById("adStatus");
  const modal=document.getElementById("adSuccessModal");
+ const tick=document.getElementById("adTick");
 
  modal.style.display="none";
+ pendingReward=false;
+ secondAdFailed=false;
+
+ /* ১৫ সেকেন্ডের সময় দ্বিতীয় বিজ্ঞাপন শুরু হওয়ার মুহূর্ত থেকে */
+ secondAdStartedAt=Date.now();
+
+ secondAdVisibilityHandler=function(){
+  if(document.hidden){
+   failSecondAd();
+  }
+ };
+
+ document.addEventListener("visibilitychange",secondAdVisibilityHandler);
 
  try{
-
   btn.innerText="Rewarded Interstitial চলছে...";
-  status.innerText="দ্বিতীয় বিজ্ঞাপন শুরু হচ্ছে...";
+  status.innerText="দ্বিতীয় বিজ্ঞাপন চলছে। কমপক্ষে ১৫ সেকেন্ড অপেক্ষা করুন...";
 
-  /* 15 SECOND TIMER STARTS ONLY AFTER X CLICK */
-
-  let seconds=15;
-
-  status.innerText="দ্বিতীয় বিজ্ঞাপন চলাকালীন "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন।";
-
-  const timerPromise=new Promise(resolve=>{
-
-   const timer=setInterval(()=>{
-
-    seconds--;
-
-    if(seconds>0){
-     status.innerText=
-     "দ্বিতীয় বিজ্ঞাপন চলাকালীন "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন।";
-    }else{
-     clearInterval(timer);
-     resolve();
-    }
-
-   },1000);
-
-  });
-
-  /* START MONETAG SECOND AD */
-
-  const adPromise=window.show_12544538({
+  await window.show_12544538({
    type:"end",
    requestVar:"ade_earn_reward"
   });
 
-  /* AD MUST COMPLETE AND 15 SECONDS MUST PASS */
+  const elapsed=(Date.now()-secondAdStartedAt)/1000;
 
-  await Promise.all([adPromise,timerPromise]);
+  if(elapsed<15){
+   secondAdFailed=true;
+  }
 
-  /* SUCCESSFUL AD REWARD */
+  if(secondAdFailed){
+   status.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি।";
+   tick.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি। তাই ৳০.০৪ যোগ হয়নি।";
+   tick.style.display="block";
+  }else{
+   data.adCount++;
+   addReward(REWARD);
+   registerReferralTask();
 
-  data.adCount++;
-  addReward(REWARD);
-  registerReferralTask();
-
-  status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
-
-  const tick=document.getElementById("adTick");
-
-  tick.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
-  tick.style.display="block";
+   status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৪ যোগ হয়েছে।";
+   tick.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৪ যোগ হয়েছে।";
+   tick.style.display="block";
+  }
 
  }catch(error){
-
   console.error("Interstitial Error:",error);
-
-  status.innerText=
-  "দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি। আবার চেষ্টা করুন।";
+  status.innerText="দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
+  tick.innerText="❌ বিজ্ঞাপন সম্পন্ন হয়নি। ৳০.০৪ যোগ হয়নি।";
+  tick.style.display="block";
 
  }finally{
 
+  if(secondAdVisibilityHandler){
+   document.removeEventListener("visibilitychange",secondAdVisibilityHandler);
+   secondAdVisibilityHandler=null;
+  }
+
+  secondAdStartedAt=0;
   pendingReward=false;
 
-  /* 7 SECOND COOLDOWN AFTER SECOND AD */
+  /* ৭ সেকেন্ড বিরতি */
 
   btn.disabled=true;
   btn.innerText="⏳ ৭ সেকেন্ড অপেক্ষা করুন";
-
-  status.innerText="পরবর্তী বিজ্ঞাপন দেখতে ৭ সেকেন্ড অপেক্ষা করুন।";
 
   let seconds=7;
 
   if(cooldownTimer)clearInterval(cooldownTimer);
 
   cooldownTimer=setInterval(()=>{
-
    seconds--;
 
    if(seconds>0){
-
     btn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
-
    }else{
-
     clearInterval(cooldownTimer);
     cooldownTimer=null;
-
     busy=false;
     btn.disabled=false;
     btn.innerText="▶ এড দেখে আয় করুন";
 
-    status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
-
+    if(!secondAdFailed){
+     status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
+    }
    }
-
   },1000);
-
  }
 }
+
+/* SECOND AD PAGE EXIT CHECK */
+
+window.addEventListener("pagehide",()=>{
+ if(busy&&secondAdStartedAt){
+  failSecondAd();
+ }
+});
 
 /* MONETAG IN-APP INTERSTITIAL */
 
 function startMonetagInApp(){
-
  if(typeof window.show_12544538!=="function")return;
-
  try{
-
   window.show_12544538({
    type:"inApp",
    inAppSettings:{
@@ -719,7 +631,6 @@ function startMonetagInApp(){
     everyPage:false
    }
   });
-
  }catch(e){
   console.error("Monetag InApp:",e);
  }
@@ -732,31 +643,15 @@ window.addEventListener("load",()=>{
 /* WITHDRAW */
 
 function requestWithdraw(){
-
  const method=document.getElementById("method").value;
  const name=document.getElementById("accountName").value.trim();
  const number=document.getElementById("number").value.trim();
  const amount=Number(document.getElementById("withdrawAmount").value);
 
- if(!name){
-  alert("আপনার নাম লিখুন।");
-  return;
- }
-
- if(!/^01[3-9]\d{8}$/.test(number)){
-  alert("সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।");
-  return;
- }
-
- if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
-  alert("সর্বনিম্ন উত্তোলন ৳৫০।");
-  return;
- }
-
- if(amount>data.balance){
-  alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
-  return;
- }
+ if(!name){alert("আপনার নাম লিখুন।");return;}
+ if(!/^01[3-9]\d{8}$/.test(number)){alert("সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।");return;}
+ if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){alert("সর্বনিম্ন উত্তোলন ৳৫০।");return;}
+ if(amount>data.balance){alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");return;}
 
  document.getElementById("withdrawStatus").innerText=
  "পেমেন্ট সার্ভার সংযুক্ত নেই। আবেদন জমা হয়নি এবং ব্যালেন্স অপরিবর্তিত রয়েছে.";
@@ -773,7 +668,6 @@ saveData();
 window.addEventListener("load",()=>{
  document.getElementById("welcomeNotice").style.display="flex";
 });
-
 </script>
 
 </body>
