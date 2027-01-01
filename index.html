@@ -7,9 +7,14 @@
 <title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<!-- Monetag SDK -->
 <script src="https://libtl.com/sdk.js"
 data-zone="12544538"
 data-sdk="show_12544538"></script>
+
+<!-- Adexium SDK -->
+<script src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -29,6 +34,7 @@ main{padding:15px;max-width:550px;margin:auto}
 button{border:0;padding:14px;border-radius:10px;width:100%;background:#2365B5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 .start{background:linear-gradient(135deg,#2365B5,#142943);padding:17px;font-size:18px}
+.adexium-btn{background:linear-gradient(135deg,#15966B,#08734F);margin-top:10px}
 .task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #E8ECF1}
 .task:last-child{border:0}
 .task button{width:auto;padding:10px 13px}
@@ -88,7 +94,13 @@ h3{margin-top:0}
 
 <div class="card" style="margin-top:14px">
  <h3>নিচে ক্লিক করে আয় করুন</h3>
- <button class="start" id="startAd">▶ আয় শুরু করুন</button>
+
+ <button class="start" id="startAd">▶ Monetag বিজ্ঞাপন দেখুন</button>
+
+ <button class="adexium-btn" id="adexiumRewardBtn">
+  ▶ Adexium Rewarded Popup দেখুন
+ </button>
+
  <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
  <div class="ad-tick" id="adTick">✓ বিজ্ঞাপন সম্পন্ন — টাকা যোগ হয়েছে</div>
 </div>
@@ -269,6 +281,7 @@ function loadData(){
 
 let data=loadData();
 let busy=false;
+let adexiumBusy=false;
 
 // প্রত্যেক ব্যবহারকারীর ব্যালেন্স একবার ৩ টাকা সেট
 const BALANCE_UPDATE_KEY=STORAGE_KEY+"_balance_set_3_v1";
@@ -458,7 +471,222 @@ function renderTikTokTasks(){
  });
 }
 
-// Monetag In-App Interstitial
+/* ==================================
+   ADEXIUM IN-APP INTERSTITIAL
+================================== */
+
+let adexiumInterstitial=null;
+
+function startAdexiumInterstitial(){
+ if(typeof window.AdexiumWidget!=="function"){
+  console.log("Adexium SDK লোড হয়নি");
+  return;
+ }
+
+ try{
+  adexiumInterstitial=new AdexiumWidget({
+   wid:"c17d869f-c77a-400a-a4cf-702a26712df0",
+   adFormat:"interstitial",
+   firstAdImpressionIntervalInSeconds:15,
+   adImpressionIntervalInSeconds:90,
+   debug:false
+  });
+
+  adexiumInterstitial.autoMode();
+
+  console.log("Adexium In-App Interstitial চালু হয়েছে");
+ }catch(error){
+  console.error("Adexium Interstitial Error:",error);
+ }
+}
+
+/* ==================================
+   ADEXIUM REWARDED POPUP
+================================== */
+
+let adexiumRewarded=null;
+let adexiumPlaybackCompleted=false;
+let adexiumRewardRequestActive=false;
+
+function initAdexiumRewarded(){
+ if(typeof window.AdexiumWidget!=="function"){
+  console.log("Adexium SDK পাওয়া যায়নি");
+  return;
+ }
+
+ try{
+  adexiumRewarded=new AdexiumWidget({
+   wid:"c17d869f-c77a-400a-a4cf-702a26712df0",
+   adFormat:"interstitial",
+   debug:false
+  });
+
+  // বিজ্ঞাপন পাওয়া গেলে দেখানো হবে
+  adexiumRewarded.on("adReceived",function(ads){
+   if(ads&&ads.length){
+    adexiumRewarded.displayAd(ads);
+   }
+  });
+
+  // বিজ্ঞাপন শেষ পর্যন্ত দেখা হয়েছে
+  adexiumRewarded.on("adPlaybackCompleted",function(){
+   if(adexiumRewardRequestActive){
+    adexiumPlaybackCompleted=true;
+    console.log("Adexium rewarded playback completed");
+   }
+  });
+
+  // বিজ্ঞাপন বন্ধ হলে এবং সম্পূর্ণ দেখা হলে পুরস্কার
+  adexiumRewarded.on("adClosed",function(){
+   if(adexiumRewardRequestActive&&adexiumPlaybackCompleted){
+
+    if(data.adDate!==today()){
+     data.adDate=today();
+     data.adCount=0;
+    }
+
+    if(data.adCount<DAILY_LIMIT){
+     data.adCount++;
+     addReward(AD_REWARD);
+     registerReferralTask();
+
+     document.getElementById("adStatus").innerText=
+      "Adexium বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
+
+     const tick=document.getElementById("adTick");
+     tick.innerText="✓ Adexium Rewarded সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
+     tick.style.display="block";
+    }else{
+     document.getElementById("adStatus").innerText=
+      "আজকের বিজ্ঞাপন সীমা শেষ।";
+    }
+
+   }else if(adexiumRewardRequestActive){
+    document.getElementById("adStatus").innerText=
+     "বিজ্ঞাপন সম্পূর্ণ হয়নি। টাকা যোগ হয়নি।";
+   }
+
+   adexiumRewardRequestActive=false;
+   adexiumPlaybackCompleted=false;
+
+   const btn=document.getElementById("adexiumRewardBtn");
+   btn.disabled=false;
+   btn.innerText="▶ Adexium Rewarded Popup দেখুন";
+  });
+
+  adexiumRewarded.on("noAdFound",function(){
+   if(adexiumRewardRequestActive){
+    document.getElementById("adStatus").innerText=
+     "Adexium-এ এই মুহূর্তে বিজ্ঞাপন পাওয়া যাচ্ছে না।";
+
+    adexiumRewardRequestActive=false;
+    adexiumPlaybackCompleted=false;
+
+    const btn=document.getElementById("adexiumRewardBtn");
+    btn.disabled=false;
+    btn.innerText="▶ Adexium Rewarded Popup দেখুন";
+   }
+  });
+
+  adexiumRewarded.on("requestAdError",function(error){
+   console.error("Adexium request error:",error);
+
+   adexiumRewardRequestActive=false;
+   adexiumPlaybackCompleted=false;
+
+   document.getElementById("adStatus").innerText=
+    "Adexium বিজ্ঞাপন লোড হয়নি। আবার চেষ্টা করুন।";
+
+   const btn=document.getElementById("adexiumRewardBtn");
+   btn.disabled=false;
+   btn.innerText="▶ Adexium Rewarded Popup দেখুন";
+  });
+
+  console.log("Adexium Rewarded প্রস্তুত");
+
+ }catch(error){
+  console.error("Adexium Rewarded Init Error:",error);
+ }
+}
+
+// Rewarded Popup button
+document.getElementById("adexiumRewardBtn").onclick=function(){
+
+ if(adexiumRewardRequestActive)return;
+
+ if(!telegramUserId){
+  document.getElementById("adStatus").innerText=
+   "Telegram থেকে অ্যাপটি খুলুন।";
+  return;
+ }
+
+ if(data.adDate!==today()){
+  data.adDate=today();
+  data.adCount=0;
+  saveData();
+  updateUI();
+ }
+
+ if(data.adCount>=DAILY_LIMIT){
+  document.getElementById("adStatus").innerText=
+   "আজকের বিজ্ঞাপন সীমা শেষ হয়েছে।";
+  return;
+ }
+
+ if(!adexiumRewarded){
+  document.getElementById("adStatus").innerText=
+   "Adexium SDK প্রস্তুত নয়। আবার চেষ্টা করুন।";
+  return;
+ }
+
+ adexiumRewardRequestActive=true;
+ adexiumPlaybackCompleted=false;
+
+ this.disabled=true;
+ this.innerText="Adexium বিজ্ঞাপন লোড হচ্ছে...";
+
+ document.getElementById("adTick").style.display="none";
+ document.getElementById("adStatus").innerText=
+  "Adexium Rewarded বিজ্ঞাপন লোড হচ্ছে...";
+
+ try{
+  const request=adexiumRewarded.requestRewardedAd("interstitial");
+
+  if(request&&typeof request.catch==="function"){
+   request.catch(function(error){
+    console.error("Rewarded request failed:",error);
+
+    if(adexiumRewardRequestActive){
+     adexiumRewardRequestActive=false;
+     adexiumPlaybackCompleted=false;
+
+     document.getElementById("adStatus").innerText=
+      "বিজ্ঞাপন পাওয়া যায়নি। আবার চেষ্টা করুন।";
+
+     const btn=document.getElementById("adexiumRewardBtn");
+     btn.disabled=false;
+     btn.innerText="▶ Adexium Rewarded Popup দেখুন";
+    }
+   });
+  }
+
+ }catch(error){
+  console.error("Adexium Rewarded Error:",error);
+
+  adexiumRewardRequestActive=false;
+  adexiumPlaybackCompleted=false;
+
+  this.disabled=false;
+  this.innerText="▶ Adexium Rewarded Popup দেখুন";
+
+  document.getElementById("adStatus").innerText=
+   "বিজ্ঞাপন চালু করা যায়নি।";
+ }
+};
+
+/* ==================================
+   MONETAG IN-APP INTERSTITIAL
+================================== */
 
 function startInAppAds(){
  if(typeof window.show_12544538!=="function"){
@@ -478,17 +706,13 @@ function startInAppAds(){
    }
   });
  }catch(error){
-  console.error("In-App Interstitial error:",error);
+  console.error("Monetag In-App Interstitial error:",error);
  }
 }
 
-if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",startInAppAds);
-}else{
- startInAppAds();
-}
-
-// Monetag Rewarded Ad
+/* ==================================
+   MONETAG REWARDED AD
+================================== */
 
 document.getElementById("startAd").onclick=async function(){
  if(busy)return;
@@ -522,7 +746,7 @@ document.getElementById("startAd").onclick=async function(){
  const startedAt=Date.now();
 
  btn.disabled=true;
- btn.innerText="বিজ্ঞাপন চলছে...";
+ btn.innerText="Monetag বিজ্ঞাপন চলছে...";
  tick.style.display="none";
  status.innerText="Monetag বিজ্ঞাপন লোড হচ্ছে...";
 
@@ -543,7 +767,7 @@ document.getElementById("startAd").onclick=async function(){
     addReward(AD_REWARD);
     registerReferralTask();
     status.innerText="বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!";
-    tick.innerText="✓ বিজ্ঞাপন সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
+    tick.innerText="✓ Monetag বিজ্ঞাপন সম্পন্ন — ৳০.০৪ যোগ হয়েছে";
     tick.style.display="block";
    }
   }else{
@@ -555,7 +779,7 @@ document.getElementById("startAd").onclick=async function(){
  }finally{
   busy=false;
   btn.disabled=false;
-  btn.innerText="▶ আয় শুরু করুন";
+  btn.innerText="▶ Monetag বিজ্ঞাপন দেখুন";
  }
 };
 
@@ -587,7 +811,18 @@ updateUI();
 saveData();
 
 window.addEventListener("load",()=>{
+
  document.getElementById("welcomeNotice").style.display="flex";
+
+ // Adexium Interstitial
+ startAdexiumInterstitial();
+
+ // Adexium Rewarded
+ initAdexiumRewarded();
+
+ // Monetag In-App Interstitial
+ startInAppAds();
+
 });
 
 </script>
