@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#142943">
 <title>ADE EARN</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://libtl.com/sdk.js" data-zone="12544538" data-sdk="show_12544538"></script>
-
+<script src="https://libtl.com/sdk.js"
+data-zone="12544538"
+data-sdk="show_12544538"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#E9EDF4;color:#15243B;font-family:Arial,sans-serif}
@@ -45,155 +45,167 @@ footer{height:75px}
 .ad-tick{display:none;background:#DCEFE7;color:#147A54;border-radius:9px;padding:12px;margin-top:12px;text-align:center;font-weight:bold;font-size:14px}
 .payment-note{background:#EEF4FC;border-radius:10px;padding:12px;font-size:12px;color:#52647A;line-height:1.6}
 .ref-link{background:#EEF4FC;border:1px dashed #2365B5;padding:13px;border-radius:10px;overflow-wrap:anywhere;font-size:13px;margin:12px 0}
+
 .welcome-overlay{display:none;position:fixed;inset:0;background:#081220c7;z-index:100;align-items:center;justify-content:center;padding:22px}
 .welcome-box{width:100%;max-width:340px;background:linear-gradient(145deg,#fffdf5,#f8edce);border:2px solid #D6AC45;border-radius:20px;padding:22px 19px;text-align:center}
 .gold-icon{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#F5D77D,#B88620);color:white;display:flex;align-items:center;justify-content:center;font-size:27px}
 .welcome-box h3{color:#795414;margin:5px 0 8px}
 .welcome-box p{color:#66532C;font-size:13px;line-height:1.6}
 .welcome-box button{background:linear-gradient(135deg,#D9AD45,#A87516);margin-top:12px}
+
 .success-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:9999;align-items:center;justify-content:center;padding:20px}
 .success-box{background:white;width:100%;max-width:380px;border-radius:25px;padding:25px;position:relative;box-shadow:0 10px 35px #0003}
 .success-box h2{font-size:23px;margin:12px 0 20px;color:#222}
 .success-box p{font-size:19px;line-height:1.6;color:#222}
 .close-ad{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;border-radius:50%;background:#E8EDF3;color:#333;font-size:26px;font-weight:normal}
 .success-note{font-size:13px!important;color:#718096!important;margin-top:20px}
+
+.vpn-gate{position:fixed;inset:0;background:#ffffff;z-index:100000;display:none;align-items:center;justify-content:center;padding:22px;text-align:center}
+.vpn-card{width:100%;max-width:380px}
+.vpn-shield{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#EEF4FB;color:#1D63B8;display:flex;align-items:center;justify-content:center;font-size:34px}
+.vpn-badge{display:inline-block;background:#FCE8EC;color:#D44B63;font-size:11px;font-weight:bold;letter-spacing:.6px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.vpn-title{margin:0 0 10px;font-size:28px;color:#15243B;font-weight:bold}
+.vpn-desc{margin:0 0 22px;font-size:14px;color:#64748B;line-height:1.6}
+.vpn-box{border:1.5px dashed #CBD5E1;border-radius:20px;padding:22px 16px;margin-bottom:22px;background:#FAFBFD}
+.vpn-label{font-size:13px;color:#64748B;margin-bottom:8px}
+.vpn-country{font-size:24px;font-weight:bold;color:#1565C0;margin-bottom:12px}
+.vpn-loc{display:inline-block;background:#FCE8EC;color:#D44B63;font-size:12px;font-weight:bold;padding:6px 14px;border-radius:999px}
+.vpn-btn{background:#0F9D68;color:#fff;border-radius:14px;padding:16px;font-size:16px;font-weight:bold}
 </style>
 </head>
-
 <body>
+<div class="vpn-gate" id="vpnGate">
+ <div class="vpn-card">
+  <div class="vpn-shield">🛡</div>
+  <div class="vpn-badge">RESTRICTED LOCATION</div>
+  <h2 class="vpn-title">VPN কানেক্ট করুন</h2>
+  <p class="vpn-desc">কাজ করতে যেকোনো ভিপিএন দিয়ে নিচের অনুমোদিত দেশের আইপি কানেক্ট করুন:</p>
+  <div class="vpn-box">
+   <div class="vpn-label">অনুমোদিত দেশসমূহ</div>
+   <div class="vpn-country">US</div>
+   <div class="vpn-loc" id="vpnLocationText">বর্তমান লোকেশন: BD</div>
+  </div>
+  <button class="vpn-btn" onclick="retryVpnCheck()">↻ পুনরায় চেষ্টা করুন</button>
+ </div>
+</div>
 
 <header>
  ADE EARN
  <span class="status">● ONLINE</span>
 </header>
-
 <main>
-
 <section id="home" class="page active">
-
-<div class="wallet">
- <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
- <div class="amount" id="balance">৳০.০০</div>
- <div class="small" style="color:#C8D6E5">আপনার আয়ের ওয়ালেট</div>
-</div>
-
-<div class="stats">
- <div class="stat">
-  <strong>৳০.০৪</strong>
-  <span class="small">প্রতি সফল বিজ্ঞাপন প্যাকেজ</span>
+ <div class="wallet">
+  <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
+  <div class="amount" id="balance">৳০.০০</div>
+  <div class="small" style="color:#C8D6E5">আপনার আয়ের ওয়ালেট</div>
  </div>
- <div class="stat">
-  <strong id="count">০/১০০</strong>
-  <span class="small">আজকের মোট বিজ্ঞাপন</span>
+ <div class="stats">
+  <div class="stat">
+   <strong>৳০.০৬</strong>
+   <span class="small">প্রতি সফল বিজ্ঞাপন প্যাকেজ</span>
+  </div>
+  <div class="stat">
+   <strong id="count">০/১০০</strong>
+   <span class="small">আজকের মোট বিজ্ঞাপন</span>
+  </div>
  </div>
-</div>
-
-<div class="card" style="margin-top:14px">
- <button class="start" id="startAd">▶ এড দেখে আয় করুন</button>
- <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
- <div class="ad-tick" id="adTick"></div>
-</div>
-
-<div class="card">
- <h3>আয়ের কাজ</h3>
- <div class="task">
-  <div><div class="taskinfo">ইউটিউব সাবস্ক্রাইব</div><span class="small">পুরস্কার ৳১.০০</span></div>
-  <button onclick="openTask('youtube')">খুলুন</button>
+ <div class="card" style="margin-top:14px">
+  <button class="start" id="startAd">▶ এড দেখে আয় করুন</button>
+  <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
+  <div class="ad-tick" id="adTick"></div>
  </div>
- <div class="task">
-  <div><div class="taskinfo">ফেসবুক ফলো</div><span class="small">পুরস্কার ৳১.০০</span></div>
-  <button onclick="openTask('facebook')">খুলুন</button>
+ <div class="card">
+  <h3>আয়ের কাজ</h3>
+  <div class="task">
+   <div><div class="taskinfo">ইউটিউব সাবস্ক্রাইব</div><span class="small">পুরস্কার ৳১.০০</span></div>
+   <button onclick="openTask('youtube')">খুলুন</button>
+  </div>
+  <div class="task">
+   <div><div class="taskinfo">ফেসবুক ফলো</div><span class="small">পুরস্কার ৳১.০০</span></div>
+   <button onclick="openTask('facebook')">খুলুন</button>
+  </div>
+  <div class="task">
+   <div><div class="taskinfo">টিকটক ফলো টাস্ক</div><span class="small">ভিডিও বিভাগে দেখুন</span></div>
+   <button onclick="showPage('video')">খুলুন</button>
+  </div>
  </div>
- <div class="task">
-  <div><div class="taskinfo">টিকটক ফলো টাস্ক</div><span class="small">ভিডিও বিভাগে দেখুন</span></div>
-  <button onclick="showPage('video')">খুলুন</button>
+ <div class="card">
+  <h3>অফিশিয়াল চ্যানেল</h3>
+  <p><a href="https://t.me/Abdullahvai1" target="_blank">অফিশিয়াল টেলিগ্রাম চ্যানেল</a></p>
+  <p class="notice">সকল ঘোষণা ও আপডেট এখানে পাবেন।</p>
  </div>
-</div>
-
-<div class="card">
- <h3>অফিশিয়াল চ্যানেল</h3>
- <p><a href="https://t.me/Abdullahvai1" target="_blank">অফিশিয়াল টেলিগ্রাম চ্যানেল</a></p>
- <p class="notice">সকল ঘোষণা ও আপডেট এখানে পাবেন।</p>
-</div>
-
 </section>
-
 <section id="withdraw" class="page">
-<div class="wallet">
- <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
- <div class="amount" id="withdrawBalance">৳০.০০</div>
- <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৫০</div>
-</div>
-<div class="card">
- <h3>টাকা উত্তোলন</h3>
- <label>পেমেন্ট মাধ্যম নির্বাচন করুন</label>
- <select id="method">
-  <option value="বিকাশ">বিকাশ</option>
-  <option value="নগদ">নগদ</option>
-  <option value="মোবাইল রিচার্জ">মোবাইল রিচার্জ</option>
- </select>
- <label>অ্যাকাউন্টের নাম</label>
- <input id="accountName" placeholder="আপনার নাম লিখুন">
- <label>মোবাইল নম্বর</label>
- <input id="number" type="tel" placeholder="01XXXXXXXXX">
- <label>উত্তোলনের পরিমাণ</label>
- <input id="withdrawAmount" type="number" min="50" placeholder="সর্বনিম্ন ৫০ টাকা">
- <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
- <p class="notice" id="withdrawStatus">সর্বনিম্ন উত্তোলন ৳৫০।</p>
- <div class="payment-note">সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।</div>
-</div>
+ <div class="wallet">
+  <div class="small" style="color:#C8D6E5">বর্তমান ব্যালেন্স</div>
+  <div class="amount" id="withdrawBalance">৳০.০০</div>
+  <div class="small" style="color:#C8D6E5">সর্বনিম্ন উত্তোলন: ৳৫০</div>
+ </div>
+ <div class="card">
+  <h3>টাকা উত্তোলন</h3>
+  <label>পেমেন্ট মাধ্যম নির্বাচন করুন</label>
+  <select id="method">
+   <option value="বিকাশ">বিকাশ</option>
+   <option value="নগদ">নগদ</option>
+   <option value="মোবাইল রিচার্জ">মোবাইল রিচার্জ</option>
+  </select>
+  <label>অ্যাকাউন্টের নাম</label>
+  <input id="accountName" placeholder="আপনার নাম লিখুন">
+  <label>মোবাইল নম্বর</label>
+  <input id="number" type="tel" placeholder="01XXXXXXXXX">
+  <label>উত্তোলনের পরিমাণ</label>
+  <input id="withdrawAmount" type="number" min="50" placeholder="সর্বনিম্ন ৫০ টাকা">
+  <button onclick="requestWithdraw()">উত্তোলনের আবেদন করুন</button>
+  <p class="notice" id="withdrawStatus">সর্বনিম্ন উত্তোলন ৳৫০।</p>
+  <div class="payment-note">সঠিক বিকাশ অথবা নগদ নম্বর প্রদান করুন।</div>
+ </div>
 </section>
-
 <section id="video" class="page">
-<div class="card">
- <h3>টিকটক ও ইউটিউব ভিডিও টাস্ক</h3>
- <p class="notice">টাস্ক খুলুন, কাজ সম্পন্ন করে ফিরে এসে পুরস্কার গ্রহণ করুন।</p>
- <div id="tiktokTasks"></div>
-</div>
+ <div class="card">
+  <h3>টিকটক ও ইউটিউব ভিডিও টাস্ক</h3>
+  <p class="notice">টাস্ক খুলুন, কাজ সম্পন্ন করে ফিরে এসে পুরস্কার গ্রহণ করুন।</p>
+  <div id="tiktokTasks"></div>
+ </div>
 </section>
-
 <section id="referral" class="page">
-<div class="wallet">
- <div class="small" style="color:#C8D6E5">রেফারেল আয়</div>
- <div class="amount">৳১.০০</div>
- <div class="small" style="color:#C8D6E5">প্রতি সফল রেফারেলে</div>
-</div>
-<div class="card">
- <h3>বন্ধুদের রেফার করুন</h3>
- <p class="notice">আপনার রেফারেল লিংক দিয়ে বন্ধুদের ADE EARN-এ যুক্ত করুন।</p>
- <label>আপনার রেফারেল লিংক</label>
- <div class="ref-link" id="refLink"></div>
- <button onclick="copyReferral()">রেফারেল লিংক কপি করুন</button>
- <div class="task"><span class="small">সফল রেফারেল</span><b id="refCount">০</b></div>
- <div class="task"><span class="small">রেফারেল আয়</span><b id="refBalance">৳০.০০</b></div>
- <div class="task"><span class="small">রেফারেল কোড</span><b id="myRefCode">---</b></div>
-</div>
+ <div class="wallet">
+  <div class="small" style="color:#C8D6E5">রেফারেল আয়</div>
+  <div class="amount">৳১.০০</div>
+  <div class="small" style="color:#C8D6E5">প্রতি সফল রেফারেলে</div>
+ </div>
+ <div class="card">
+  <h3>বন্ধুদের রেফার করুন</h3>
+  <p class="notice">আপনার রেফারেল লিংক দিয়ে বন্ধুদের ADE EARN-এ যুক্ত করুন।</p>
+  <label>আপনার রেফারেল লিংক</label>
+  <div class="ref-link" id="refLink"></div>
+  <button onclick="copyReferral()">রেফারেল লিংক কপি করুন</button>
+  <div class="task"><span class="small">সফল রেফারেল</span><b id="refCount">০</b></div>
+  <div class="task"><span class="small">রেফারেল আয়</span><b id="refBalance">৳০.০০</b></div>
+  <div class="task"><span class="small">রেফারেল কোড</span><b id="myRefCode">---</b></div>
+ </div>
 </section>
-
 <section id="profile" class="page">
-<div class="wallet">
- <div class="small" style="color:#C8D6E5">আপনার প্রোফাইল</div>
- <div class="amount" style="font-size:24px" id="profileName">ADE EARN USER</div>
- <div class="small" style="color:#C8D6E5">সদস্য অ্যাকাউন্ট</div>
-</div>
-<div class="card">
- <h3>প্রোফাইল তথ্য</h3>
- <div class="task"><span class="small">নাম</span><b id="profileFullName">User</b></div>
- <div class="task"><span class="small">Telegram ID</span><b id="profileId">Guest</b></div>
- <div class="task"><span class="small">বর্তমান ব্যালেন্স</span><b id="profileBalance">৳০.০০</b></div>
- <div class="task"><span class="small">আজকের বিজ্ঞাপন</span><b id="profileAds">০</b></div>
- <div class="task"><span class="small">সম্পন্ন টাস্ক</span><b id="profileTasks">০</b></div>
-</div>
-<div class="card">
- <h3>অ্যাকাউন্ট</h3>
- <p class="notice">আপনার অ্যাকাউন্টের তথ্য এই ডিভাইসে সংরক্ষিত থাকে।</p>
-</div>
+ <div class="wallet">
+  <div class="small" style="color:#C8D6E5">আপনার প্রোফাইল</div>
+  <div class="amount" style="font-size:24px" id="profileName">ADE EARN USER</div>
+  <div class="small" style="color:#C8D6E5">সদস্য অ্যাকাউন্ট</div>
+ </div>
+ <div class="card">
+  <h3>প্রোফাইল তথ্য</h3>
+  <div class="task"><span class="small">নাম</span><b id="profileFullName">User</b></div>
+  <div class="task"><span class="small">Telegram ID</span><b id="profileId">Guest</b></div>
+  <div class="task"><span class="small">বর্তমান ব্যালেন্স</span><b id="profileBalance">৳০.০০</b></div>
+  <div class="task"><span class="small">আজকের বিজ্ঞাপন</span><b id="profileAds">০</b></div>
+  <div class="task"><span class="small">সম্পন্ন টাস্ক</span><b id="profileTasks">০</b></div>
+ </div>
+ <div class="card">
+  <h3>অ্যাকাউন্ট</h3>
+  <p class="notice">আপনার অ্যাকাউন্টের তথ্য এই ডিভাইসে সংরক্ষিত থাকে।</p>
+ </div>
 </section>
-
 </main>
-
 <footer></footer>
-
 <nav class="nav">
  <button class="active" onclick="showPage('home',this)">🏠<br>হোম</button>
  <button onclick="showPage('withdraw',this)">💳<br>উত্তোলন</button>
@@ -201,20 +213,18 @@ footer{height:75px}
  <button onclick="showPage('referral',this)">👥<br>রেফার</button>
  <button onclick="showPage('profile',this)">👤<br>প্রোফাইল</button>
 </nav>
-
 <div class="welcome-overlay" id="welcomeNotice">
  <div class="welcome-box">
   <div class="gold-icon">★</div>
   <h3>🎉 ADE EARN-এ স্বাগতম!</h3>
   <p>আপনার অনলাইন আয়ের যাত্রা শুরু হোক আজ থেকেই!</p>
-  <p>💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৪</p>
+  <p>💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৬</p>
   <p>📺 বিজ্ঞাপন ও বিভিন্ন টাস্ক সম্পন্ন করে আয় করুন।</p>
   <p>👥 বন্ধুদের আমন্ত্রণ জানান, ২০টি কাজ সম্পন্ন হলে পান ৳১ রেফার বোনাস।</p>
   <p>💳 সর্বনিম্ন উত্তোলন ৳৫০</p>
   <button onclick="closeWelcome()">🚀 আয় শুরু করুন</button>
  </div>
 </div>
-
 <div class="success-overlay" id="adSuccessModal">
  <div class="success-box">
   <button class="close-ad" onclick="continueInterstitial()">×</button>
@@ -223,7 +233,6 @@ footer{height:75px}
   <p class="success-note">দ্বিতীয় বিজ্ঞাপন দেখতে উপরের × বাটনে ক্লিক করুন।</p>
  </div>
 </div>
-
 <script>
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -232,12 +241,63 @@ const user=tg?.initDataUnsafe?.user||{};
 const userId=String(user.id||"");
 const KEY=userId?"ade_earn_user_"+userId:"ade_earn_guest";
 
-const REWARD=0.04;
+const REWARD=0.06;
 const DAILY_LIMIT=100;
 const MIN_WITHDRAW=50;
 const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
+const VPN_APP_URL="https://t.me/Ade_Earn_bot";
 const today=()=>new Date().toLocaleDateString("en-CA");
+
+let vpnConnected=false;
+
+function showVpnGate(countryCode){
+ const gate=document.getElementById("vpnGate");
+ const loc=document.getElementById("vpnLocationText");
+ if(loc)loc.innerText="বর্তমান লোকেশন: "+(countryCode||"BD");
+ if(gate)gate.style.display="flex";
+}
+
+function hideVpnGate(){
+ const gate=document.getElementById("vpnGate");
+ if(gate)gate.style.display="none";
+}
+
+async function checkVpnLocation(){
+ const apis=[
+  "https://ipapi.co/json/",
+  "https://api.country.is/"
+ ];
+ for(const url of apis){
+  try{
+   const res=await fetch(url,{cache:"no-store"});
+   if(!res.ok)continue;
+   const data=await res.json();
+   const code=String(data.country_code||data.country||"").toUpperCase();
+   if(!code)continue;
+   if(code==="BD"){
+    vpnConnected=false;
+    showVpnGate("BD");
+    return false;
+   }
+   vpnConnected=true;
+   hideVpnGate();
+   return true;
+  }catch(e){}
+ }
+ vpnConnected=false;
+ showVpnGate("BD");
+ return false;
+}
+
+function retryVpnCheck(){
+ if(vpnConnected){
+  hideVpnGate();
+  return;
+ }
+ if(tg?.openLink)tg.openLink(VPN_APP_URL);
+ else window.open(VPN_APP_URL,"_blank");
+}
 
 function loadData(){
  try{
@@ -268,9 +328,6 @@ let data=loadData();
 let busy=false;
 let pendingReward=false;
 let cooldownTimer=null;
-let secondAdStartedAt=0;
-let secondAdFailed=false;
-let secondAdVisibilityHandler=null;
 
 function saveData(){
  localStorage.setItem(KEY,JSON.stringify(data));
@@ -465,7 +522,6 @@ document.getElementById("startAd").onclick=async function(){
 
  busy=true;
  pendingReward=false;
- secondAdFailed=false;
  btn.disabled=true;
  document.getElementById("adTick").style.display="none";
 
@@ -497,19 +553,7 @@ document.getElementById("startAd").onclick=async function(){
  }
 };
 
-/* SECOND AD: REWARDED INTERSTITIAL WITH 15 SECOND CHECK */
-
-function failSecondAd(){
- if(!busy||!secondAdStartedAt||secondAdFailed)return;
-
- secondAdFailed=true;
- const status=document.getElementById("adStatus");
- const tick=document.getElementById("adTick");
-
- status.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি।";
- tick.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি। তাই ৳০.০৪ যোগ হয়নি।";
- tick.style.display="block";
-}
+/* SECOND AD: REWARDED INTERSTITIAL */
 
 async function continueInterstitial(){
  if(!busy||!pendingReward)return;
@@ -517,72 +561,41 @@ async function continueInterstitial(){
  const btn=document.getElementById("startAd");
  const status=document.getElementById("adStatus");
  const modal=document.getElementById("adSuccessModal");
- const tick=document.getElementById("adTick");
 
  modal.style.display="none";
- pendingReward=false;
- secondAdFailed=false;
-
- /* ১৫ সেকেন্ডের সময় দ্বিতীয় বিজ্ঞাপন শুরু হওয়ার মুহূর্ত থেকে */
- secondAdStartedAt=Date.now();
-
- secondAdVisibilityHandler=function(){
-  if(document.hidden){
-   failSecondAd();
-  }
- };
-
- document.addEventListener("visibilitychange",secondAdVisibilityHandler);
 
  try{
   btn.innerText="Rewarded Interstitial চলছে...";
-  status.innerText="দ্বিতীয় বিজ্ঞাপন চলছে। কমপক্ষে ১৫ সেকেন্ড অপেক্ষা করুন...";
+  status.innerText="Monetag Rewarded Interstitial শুরু হচ্ছে...";
 
   await window.show_12544538({
    type:"end",
    requestVar:"ade_earn_reward"
   });
 
-  const elapsed=(Date.now()-secondAdStartedAt)/1000;
+  data.adCount++;
+  addReward(REWARD);
+  registerReferralTask();
 
-  if(elapsed<15){
-   secondAdFailed=true;
-  }
+  status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
 
-  if(secondAdFailed){
-   status.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি।";
-   tick.innerText="❌ আপনি ১৫ সেকেন্ড সম্পূর্ণ বিজ্ঞাপন দেখেননি। তাই ৳০.০৪ যোগ হয়নি।";
-   tick.style.display="block";
-  }else{
-   data.adCount++;
-   addReward(REWARD);
-   registerReferralTask();
-
-   status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৪ যোগ হয়েছে।";
-   tick.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৪ যোগ হয়েছে।";
-   tick.style.display="block";
-  }
+  const tick=document.getElementById("adTick");
+  tick.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
+  tick.style.display="block";
 
  }catch(error){
   console.error("Interstitial Error:",error);
-  status.innerText="দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
-  tick.innerText="❌ বিজ্ঞাপন সম্পন্ন হয়নি। ৳০.০৪ যোগ হয়নি।";
-  tick.style.display="block";
+  status.innerText="দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি। আবার চেষ্টা করুন।";
 
  }finally{
-
-  if(secondAdVisibilityHandler){
-   document.removeEventListener("visibilitychange",secondAdVisibilityHandler);
-   secondAdVisibilityHandler=null;
-  }
-
-  secondAdStartedAt=0;
   pendingReward=false;
 
-  /* ৭ সেকেন্ড বিরতি */
+  /* 7 SECOND COOLDOWN */
 
   btn.disabled=true;
   btn.innerText="⏳ ৭ সেকেন্ড অপেক্ষা করুন";
+
+  status.innerText="পরবর্তী বিজ্ঞাপন দেখতে ৭ সেকেন্ড অপেক্ষা করুন।";
 
   let seconds=7;
 
@@ -596,25 +609,17 @@ async function continueInterstitial(){
    }else{
     clearInterval(cooldownTimer);
     cooldownTimer=null;
+
     busy=false;
     btn.disabled=false;
     btn.innerText="▶ এড দেখে আয় করুন";
 
-    if(!secondAdFailed){
-     status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
-    }
+    status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
    }
+
   },1000);
  }
 }
-
-/* SECOND AD PAGE EXIT CHECK */
-
-window.addEventListener("pagehide",()=>{
- if(busy&&secondAdStartedAt){
-  failSecondAd();
- }
-});
 
 /* MONETAG IN-APP INTERSTITIAL */
 
@@ -666,9 +671,9 @@ updateUI();
 saveData();
 
 window.addEventListener("load",()=>{
+ checkVpnLocation();
  document.getElementById("welcomeNotice").style.display="flex";
 });
 </script>
-
 </body>
 </html>
