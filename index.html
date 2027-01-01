@@ -457,6 +457,28 @@ function renderTasks(){
 
 let cooldownTimer = null;
 
+function waitCooldown(seconds){
+ return new Promise(resolve=>{
+  const btn=document.getElementById("startAd");
+  const status=document.getElementById("adStatus");
+  let left=seconds;
+  btn.disabled=true;
+  status.innerText="৫টি এড সম্পন্ন হয়েছে। "+bn(left)+" সেকেন্ড অপেক্ষা করুন...";
+  btn.innerText="⏳ "+bn(left)+" সেকেন্ড অপেক্ষা করুন";
+  cooldownTimer=setInterval(()=>{
+   left--;
+   if(left>0){
+    status.innerText="৫টি এড সম্পন্ন হয়েছে। "+bn(left)+" সেকেন্ড অপেক্ষা করুন...";
+    btn.innerText="⏳ "+bn(left)+" সেকেন্ড অপেক্ষা করুন";
+   }else{
+    clearInterval(cooldownTimer);
+    cooldownTimer=null;
+    resolve();
+   }
+  },1000);
+ });
+}
+
 document.getElementById("startAd").onclick = async function() {
     checkDate();
     if(adRunning) return;
@@ -523,6 +545,10 @@ document.getElementById("startAd").onclick = async function() {
         tick.style.display = "block";
         alert("অভিনন্দন! " + money(REWARD) + " যোগ হয়েছে।");
 
+        if(data.adCount % 5 === 0 && data.adCount < DAILY_LIMIT) {
+            await waitCooldown(15);
+        }
+
     } catch(error) {
         console.error("Ad Error:", error);
         status.innerText = "বিজ্ঞাপন সম্পন্ন হয়নি অথবা ১৫ সেকেন্ডের আগে বন্ধ হয়েছে।";
@@ -530,6 +556,7 @@ document.getElementById("startAd").onclick = async function() {
 
     } finally {
         clearInterval(timer);
+        if(cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=null;}
         adRunning = false;
         btn.disabled = false;
         btn.innerText = "▶ এড দেখে আয় করুন";
