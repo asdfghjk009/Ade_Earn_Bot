@@ -29,7 +29,8 @@ main{padding:15px;max-width:550px;margin:auto}
 .stat strong{display:block;font-size:23px;margin-bottom:5px}
 button{border:0;padding:14px;border-radius:10px;width:100%;background:#2365B5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
-.start{background:linear-gradient(135deg,#2365B5,#142943);padding:17px;font-size:18px}
+.start{background:linear-gradient(135deg,#2365B5,#142943);padding:17px;font-size:17px}
+.start-adsgram{background:linear-gradient(135deg,#0F9D68,#0B6E4F);padding:17px;font-size:17px;margin-top:10px}
 .task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #E8ECF1}
 .task:last-child{border:0}
 .task button{width:auto;padding:10px 13px}
@@ -114,8 +115,9 @@ footer{height:75px}
   </div>
  </div>
  <div class="card" style="margin-top:14px">
-  <button class="start" id="startAd">▶ এড দেখে আয় করুন</button>
-  <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত (Monetag + Adsgram)</p>
+  <button class="start" id="startMonetagAd">▶ Monetag এড দেখে আয় করুন</button>
+  <button class="start-adsgram" id="startAdsgramAd">▶ Adsgram এড দেখে আয় করুন</button>
+  <p class="notice" id="adStatus" style="text-align:center">যেকোনো একটি অপশন বেছে বিজ্ঞাপন দেখুন</p>
   <div class="ad-tick" id="adTick"></div>
  </div>
  <div class="card">
@@ -222,7 +224,7 @@ footer{height:75px}
   <h3>🎉 ADE EARN-এ স্বাগতম!</h3>
   <p>আপনার অনলাইন আয়ের যাত্রা শুরু হোক আজ থেকেই!</p>
   <p>💰 প্রতি সফল বিজ্ঞাপনে আয় ৳০.০৬</p>
-  <p>📺 বিজ্ঞাপন ও বিভিন্ন টাস্ক সম্পন্ন করে আয় করুন।</p>
+  <p>📺 Monetag ও Adsgram বিজ্ঞাপন দেখে আয় করুন।</p>
   <p>👥 বন্ধুদের আমন্ত্রণ জানান, ২০টি কাজ সম্পন্ন হলে পান ৳১ রেফার বোনাস।</p>
   <p>💳 সর্বনিম্ন উত্তোলন ৳৫০</p>
   <button onclick="closeWelcome()">🚀 আয় শুরু করুন</button>
@@ -504,150 +506,190 @@ function renderTasks(){
  });
 }
 
-/* ADSGRAM HELPER */
+/* COMMON COOLDOWN HELPER */
 
-async function showAdsgramAd(){
- if(!adsgramController)initAdsgram();
- if(!adsgramController)throw new Error("Adsgram SDK ready নয়");
- return await adsgramController.show();
+function setAdButtonsDisabled(disabled){
+ document.getElementById("startMonetagAd").disabled=disabled;
+ document.getElementById("startAdsgramAd").disabled=disabled;
 }
 
-/* FIRST AD: MONETAG REWARDED POPUP (FALLBACK: ADSGRAM) */
+function resetAdButtons(){
+ busy=false;
+ pendingReward=false;
+ setAdButtonsDisabled(false);
+ document.getElementById("startMonetagAd").innerText="▶ Monetag এড দেখে আয় করুন";
+ document.getElementById("startAdsgramAd").innerText="▶ Adsgram এড দেখে আয় করুন";
+}
 
-document.getElementById("startAd").onclick=async function(){
- if(busy)return;
-
- const btn=this;
+function startCooldown(){
+ setAdButtonsDisabled(true);
  const status=document.getElementById("adStatus");
- const modal=document.getElementById("adSuccessModal");
+ const mBtn=document.getElementById("startMonetagAd");
+ const aBtn=document.getElementById("startAdsgramAd");
 
+ status.innerText="পরবর্তী বিজ্ঞাপন দেখতে ৭ সেকেন্ড অপেক্ষা করুন।";
+ let seconds=7;
+ mBtn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
+ aBtn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
+
+ if(cooldownTimer)clearInterval(cooldownTimer);
+
+ cooldownTimer=setInterval(()=>{
+  seconds--;
+  if(seconds>0){
+   mBtn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
+   aBtn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
+  }else{
+   clearInterval(cooldownTimer);
+   cooldownTimer=null;
+   resetAdButtons();
+   status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
+  }
+ },1000);
+}
+
+function canStartAd(){
+ const status=document.getElementById("adStatus");
  if(!userId){
   status.innerText="Telegram থেকে অ্যাপ খুলুন।";
-  return;
+  return false;
  }
-
  if(data.adDate!==today()){
   data.adDate=today();
   data.adCount=0;
   saveData();
   updateUI();
  }
-
  if(data.adCount>=DAILY_LIMIT){
   status.innerText="আজকের ১০০টি বিজ্ঞাপনের সীমা শেষ হয়েছে।";
+  return false;
+ }
+ return true;
+}
+
+/* OPTION 1: MONETAG (POPUP -> INTERSTITIAL) */
+
+document.getElementById("startMonetagAd").onclick=async function(){
+ if(busy)return;
+ if(!canStartAd())return;
+
+ const btn=this;
+ const status=document.getElementById("adStatus");
+ const modal=document.getElementById("adSuccessModal");
+
+ if(typeof window.show_12544538!=="function"){
+  status.innerText="Monetag SDK লোড হয়নি। আবার চেষ্টা করুন।";
   return;
  }
 
  busy=true;
  pendingReward=false;
- btn.disabled=true;
+ setAdButtonsDisabled(true);
  document.getElementById("adTick").style.display="none";
 
  try{
-  btn.innerText="প্রথম বিজ্ঞাপন চলছে...";
+  btn.innerText="Rewarded Popup চলছে...";
   status.innerText="Monetag Rewarded Popup শুরু হচ্ছে...";
 
-  if(typeof window.show_12544538==="function"){
-   await window.show_12544538({
-    type:"pop",
-    requestVar:"ade_earn_popup"
-   });
-  }else{
-   status.innerText="Monetag লোড হয়নি, Adsgram চলছে...";
-   await showAdsgramAd();
-  }
+  await window.show_12544538({
+   type:"pop",
+   requestVar:"ade_earn_popup"
+  });
 
   pendingReward=true;
-
   document.getElementById("successMessage").innerText=
-  "✅ অভিনন্দন! প্রথম বিজ্ঞাপন সফল হয়েছে।";
+  "✅ অভিনন্দন! দ্বিতীয় বিজ্ঞাপন দেখতে উপরের × চাপুন।";
 
   modal.style.display="flex";
   status.innerText="প্রথম বিজ্ঞাপন সফল হয়েছে।";
   btn.innerText="দ্বিতীয় বিজ্ঞাপনের অপেক্ষায়";
 
  }catch(error){
-  console.error("First Ad Error:",error);
-  busy=false;
-  pendingReward=false;
-  btn.disabled=false;
-  btn.innerText="▶ এড দেখে আয় করুন";
-  status.innerText="প্রথম বিজ্ঞাপন সম্পন্ন হয়নি। আবার চেষ্টা করুন।";
+  console.error("Monetag Popup Error:",error);
+  resetAdButtons();
+  status.innerText="Monetag বিজ্ঞাপন সম্পন্ন হয়নি। আবার চেষ্টা করুন।";
  }
 };
-
-/* SECOND AD: MONETAG INTERSTITIAL (FALLBACK: ADSGRAM) */
 
 async function continueInterstitial(){
  if(!busy||!pendingReward)return;
 
- const btn=document.getElementById("startAd");
+ const btn=document.getElementById("startMonetagAd");
  const status=document.getElementById("adStatus");
  const modal=document.getElementById("adSuccessModal");
 
  modal.style.display="none";
 
  try{
-  btn.innerText="দ্বিতীয় বিজ্ঞাপন চলছে...";
+  btn.innerText="Rewarded Interstitial চলছে...";
   status.innerText="Monetag Rewarded Interstitial শুরু হচ্ছে...";
 
-  if(typeof window.show_12544538==="function"){
-   await window.show_12544538({
-    type:"end",
-    requestVar:"ade_earn_reward"
-   });
-  }else{
-   status.innerText="Monetag অনুপলব্ধ, Adsgram অ্যাড চলছে...";
-   await showAdsgramAd();
-  }
+  await window.show_12544538({
+   type:"end",
+   requestVar:"ade_earn_reward"
+  });
 
   data.adCount++;
   addReward(REWARD);
   registerReferralTask();
 
   status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
-
   const tick=document.getElementById("adTick");
-  tick.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
+  tick.innerText="✓ অভিনন্দন! (Monetag) আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
   tick.style.display="block";
 
  }catch(error){
-  console.error("Second Ad Error:",error);
-  status.innerText="দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি। আবার চেষ্টা করুন।";
-
+  console.error("Monetag Interstitial Error:",error);
+  status.innerText="দ্বিতীয় বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।";
  }finally{
   pendingReward=false;
-
-  /* 7 SECOND COOLDOWN */
-
-  btn.disabled=true;
-  btn.innerText="⏳ ৭ সেকেন্ড অপেক্ষা করুন";
-
-  status.innerText="পরবর্তী বিজ্ঞাপন দেখতে ৭ সেকেন্ড অপেক্ষা করুন।";
-
-  let seconds=7;
-
-  if(cooldownTimer)clearInterval(cooldownTimer);
-
-  cooldownTimer=setInterval(()=>{
-   seconds--;
-
-   if(seconds>0){
-    btn.innerText="⏳ "+bn(seconds)+" সেকেন্ড অপেক্ষা করুন";
-   }else{
-    clearInterval(cooldownTimer);
-    cooldownTimer=null;
-
-    busy=false;
-    btn.disabled=false;
-    btn.innerText="▶ এড দেখে আয় করুন";
-
-    status.innerText="পরবর্তী বিজ্ঞাপন দেখার জন্য প্রস্তুত।";
-   }
-
-  },1000);
+  startCooldown();
  }
 }
+
+/* OPTION 2: ADSGRAM (BLOCK ID: 69504) */
+
+document.getElementById("startAdsgramAd").onclick=async function(){
+ if(busy)return;
+ if(!canStartAd())return;
+
+ const btn=this;
+ const status=document.getElementById("adStatus");
+
+ if(!adsgramController)initAdsgram();
+ if(!adsgramController){
+  status.innerText="Adsgram SDK লোড হয়নি। আবার চেষ্টা করুন।";
+  return;
+ }
+
+ busy=true;
+ pendingReward=false;
+ setAdButtonsDisabled(true);
+ document.getElementById("adTick").style.display="none";
+
+ try{
+  btn.innerText="Adsgram এড চলছে...";
+  status.innerText="Adsgram বিজ্ঞাপন শুরু হচ্ছে...";
+
+  await adsgramController.show();
+
+  data.adCount++;
+  addReward(REWARD);
+  registerReferralTask();
+
+  status.innerText="✓ অভিনন্দন! আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
+  const tick=document.getElementById("adTick");
+  tick.innerText="✓ অভিনন্দন! (Adsgram) আপনার ব্যালেন্সে ৳০.০৬ যোগ হয়েছে।";
+  tick.style.display="block";
+
+  startCooldown();
+
+ }catch(error){
+  console.error("Adsgram Error:",error);
+  resetAdButtons();
+  status.innerText="Adsgram বিজ্ঞাপন সম্পন্ন হয়নি। আবার চেষ্টা করুন।";
+ }
+};
 
 /* MONETAG IN-APP INTERSTITIAL */
 
