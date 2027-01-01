@@ -7,7 +7,6 @@
 <title>ADE EARN</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <script src="https://libtl.com/sdk.js"
 data-zone="12544538"
 data-sdk="show_12544538"></script>
@@ -455,9 +454,31 @@ function renderTasks(){
  });
 }
 
+/* 15 SECOND AD RUNNING PERIOD */
+
+function waitSeconds(seconds,btn,status,message){
+ return new Promise(resolve=>{
+  let remaining=seconds;
+  btn.disabled=true;
+  status.innerText=message;
+  btn.innerText="⏳ "+bn(remaining)+" সেকেন্ড অপেক্ষা করুন";
+
+  const timer=setInterval(()=>{
+   remaining--;
+   if(remaining>0){
+    btn.innerText="⏳ "+bn(remaining)+" সেকেন্ড অপেক্ষা করুন";
+   }else{
+    clearInterval(timer);
+    resolve();
+   }
+  },1000);
+ });
+}
+
 /* FIRST AD: REWARDED POPUP */
 
 document.getElementById("startAd").onclick=async function(){
+
  if(busy)return;
 
  const btn=this;
@@ -493,17 +514,22 @@ document.getElementById("startAd").onclick=async function(){
 
  try{
   btn.innerText="Rewarded Popup চলছে...";
-  status.innerText="Rewarded Popup বিজ্ঞাপন শুরু হচ্ছে...";
+  status.innerText="প্রথম বিজ্ঞাপন চলছে। অনুগ্রহ করে অপেক্ষা করুন।";
 
-  await window.show_12544538({
+  const popupPromise=window.show_12544538({
    type:"pop",
    requestVar:"ade_earn_popup"
   });
 
+  await Promise.all([
+   popupPromise,
+   waitSeconds(15,btn,status,"প্রথম বিজ্ঞাপন চলাকালীন ১৫ সেকেন্ড অপেক্ষা করুন।")
+  ]);
+
   pendingReward=true;
 
   document.getElementById("successMessage").innerText=
-  "✅ অভিনন্দন! দ্বিতীয় বিজ্ঞাপন দেখতে উপরের × চাপুন।";
+  "✅ প্রথম বিজ্ঞাপন সফল হয়েছে! দ্বিতীয় বিজ্ঞাপন দেখতে উপরের × চাপুন।";
 
   modal.style.display="flex";
   status.innerText="প্রথম বিজ্ঞাপন সফল হয়েছে।";
@@ -522,6 +548,7 @@ document.getElementById("startAd").onclick=async function(){
 /* SECOND AD: REWARDED INTERSTITIAL */
 
 async function continueInterstitial(){
+
  if(!busy||!pendingReward)return;
 
  const btn=document.getElementById("startAd");
@@ -532,12 +559,17 @@ async function continueInterstitial(){
 
  try{
   btn.innerText="Rewarded Interstitial চলছে...";
-  status.innerText="Monetag Rewarded Interstitial শুরু হচ্ছে...";
+  status.innerText="দ্বিতীয় বিজ্ঞাপন চলাকালীন ১৫ সেকেন্ড অপেক্ষা করুন।";
 
-  await window.show_12544538({
+  const interstitialPromise=window.show_12544538({
    type:"end",
    requestVar:"ade_earn_reward"
   });
+
+  await Promise.all([
+   interstitialPromise,
+   waitSeconds(15,btn,status,"দ্বিতীয় বিজ্ঞাপন চলাকালীন ১৫ সেকেন্ড অপেক্ষা করুন।")
+  ]);
 
   data.adCount++;
   addReward(REWARD);
@@ -557,12 +589,12 @@ async function continueInterstitial(){
 
   pendingReward=false;
 
-  /* 7 SECOND COOLDOWN */
+  /* 7 SECOND AFTER BOTH ADS */
 
   btn.disabled=true;
   btn.innerText="⏳ ৭ সেকেন্ড অপেক্ষা করুন";
 
-  status.innerText="পরবর্তী বিজ্ঞাপন দেখতে ৭ সেকেন্ড অপেক্ষা করুন।";
+  status.innerText="দুটি বিজ্ঞাপন শেষ। পরবর্তী বিজ্ঞাপনের জন্য ৭ সেকেন্ড অপেক্ষা করুন।";
 
   let seconds=7;
 
