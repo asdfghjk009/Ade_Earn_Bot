@@ -256,6 +256,12 @@ const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
 const today=()=>new Date().toLocaleDateString("en-CA");
 
+const EXTRA_PLACEMENTS={
+ telegram:"15925",
+ tmaInterstitialPrimary:"15927",
+ tmaInterstitialSecondary:"15928"
+};
+
 function loadData(){
  try{
   const s=JSON.parse(localStorage.getItem(KEY));
@@ -479,6 +485,30 @@ function waitCooldown(seconds){
  });
 }
 
+async function runExtraPlacementsAfterMonetag(){
+ const placements=[
+  {id:EXTRA_PLACEMENTS.telegram,type:"telegram",label:"Telegram #15925"},
+  {id:EXTRA_PLACEMENTS.tmaInterstitialPrimary,type:"tma_interstitial",label:"TMA Interstitial #15927"},
+  {id:EXTRA_PLACEMENTS.tmaInterstitialSecondary,type:"tma_interstitial",label:"TMA Interstitial #15928"}
+ ];
+
+ for(const p of placements){
+  const handlerName="show_"+p.id;
+  const handler=window[handlerName];
+  if(typeof handler==="function"){
+   try{
+    await handler({
+     type:p.type,
+     placementId:p.id,
+     requestVar:"ade_earn_"+p.id
+    });
+   }catch(err){
+    console.warn("Extra placement skipped/failed ("+p.label+"):",err);
+   }
+  }
+ }
+}
+
 document.getElementById("startAd").onclick = async function() {
     checkDate();
     if(adRunning) return;
@@ -531,6 +561,10 @@ document.getElementById("startAd").onclick = async function() {
             requestVar: "ade_earn_reward"
         });
 
+        // MONETAG-এর নিচে অতিরিক্ত প্লেসমেন্ট অপশন (15925, 15927, 15928)
+        status.innerText = "অতিরিক্ত প্লেসমেন্ট যাচাই হচ্ছে...";
+        await runExtraPlacementsAfterMonetag();
+
         if(!timerFinished) {
             throw new Error("15 second not completed");
         }
@@ -563,24 +597,56 @@ document.getElementById("startAd").onclick = async function() {
     }
 };
 
-/* MONETAG IN-APP INTERSTITIAL */
+/* MONETAG IN-APP INTERSTITIAL + EXTRA PLACEMENTS IN-APP */
 
 function startMonetagInApp(){
- if(typeof window.show_12544538!=="function")return;
- try{
-  window.show_12544538({
-   type:"inApp",
-   inAppSettings:{
-    frequency:2,
-    capping:0.1,
-    interval:30,
-    timeout:10,
-    everyPage:false
-   }
-  });
- }catch(e){
-  console.error("Monetag InApp:",e);
+ if(typeof window.show_12544538==="function"){
+  try{
+   window.show_12544538({
+    type:"inApp",
+    inAppSettings:{
+     frequency:2,
+     capping:0.1,
+     interval:30,
+     timeout:10,
+     everyPage:false
+    }
+   });
+  }catch(e){
+   console.error("Monetag InApp:",e);
+  }
  }
+
+ startExtraPlacementsInApp();
+}
+
+function startExtraPlacementsInApp(){
+ const inAppConfig=[
+  {id:EXTRA_PLACEMENTS.telegram,mode:"telegram"},
+  {id:EXTRA_PLACEMENTS.tmaInterstitialPrimary,mode:"inApp"},
+  {id:EXTRA_PLACEMENTS.tmaInterstitialSecondary,mode:"inApp"}
+ ];
+
+ inAppConfig.forEach(item=>{
+  const fn=window["show_"+item.id];
+  if(typeof fn==="function"){
+   try{
+    fn({
+     type:item.mode,
+     placementId:item.id,
+     inAppSettings:{
+      frequency:2,
+      capping:0.1,
+      interval:30,
+      timeout:10,
+      everyPage:false
+     }
+    });
+   }catch(e){
+    console.warn("Extra InApp skipped ("+item.id+"):",e);
+   }
+  }
+ });
 }
 
 window.addEventListener("load",()=>{
