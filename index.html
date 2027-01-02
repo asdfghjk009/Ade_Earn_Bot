@@ -8,9 +8,10 @@
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
+<!-- Placement IDs: #15925 (Telegram), #15927 (TMA Interstitial), #15928 (TMA Interstitial) -->
 <script src="https://libtl.com/sdk.js"
-data-zone="12544538"
-data-sdk="show_12544538"></script>
+data-zone="15925"
+data-sdk="show_15925"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -30,6 +31,7 @@ main{padding:15px;max-width:550px;margin:auto}
 button{border:0;padding:14px;border-radius:10px;width:100%;background:#2365B5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 .start{background:linear-gradient(135deg,#2365B5,#142943);padding:17px;font-size:18px}
+.inapp-btn{background:linear-gradient(135deg,#15966B,#0E6B4C);padding:14px;font-size:15px;margin-top:10px}
 .task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #E8ECF1}
 .task:last-child{border:0}
 .task button{width:auto;padding:10px 13px}
@@ -95,6 +97,7 @@ footer{height:75px}
 
 <div class="card" style="margin-top:14px">
  <button class="start" id="startAd">▶ এড দেখে আয় করুন</button>
+ <button class="inapp-btn" id="inAppAdBtn" type="button" onclick="triggerInAppAd(true)">📲 In-App এড দেখুন</button>
  <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
  <div class="ad-tick" id="adTick"></div>
 </div>
@@ -249,18 +252,18 @@ const user=tg?.initDataUnsafe?.user||{};
 const userId=String(user.id||"");
 const KEY=userId?"ade_earn_user_"+userId:"ade_earn_guest";
 
+const ADS_CONFIG={
+ telegramZone:"15925",
+ interstitialPrimary:"15927",
+ interstitialSecondary:"15928"
+};
+
 const REWARD=0.04;
 const DAILY_LIMIT=100;
 const MIN_WITHDRAW=50;
 const REF_REWARD=1;
 const REF_REQUIRED_TASKS=20;
 const today=()=>new Date().toLocaleDateString("en-CA");
-
-const EXTRA_PLACEMENTS={
- telegram:"15925",
- tmaInterstitialPrimary:"15927",
- tmaInterstitialSecondary:"15928"
-};
 
 function loadData(){
  try{
@@ -459,7 +462,11 @@ function renderTasks(){
  });
 }
 
-/* MODIFIED AD SYSTEM BASED ON DAILY FREE COMPLIANCE */
+/* AD SDK RESOLVER (#15925 / #15927 / #15928) */
+
+function getAdRunner(placementId){
+ return window["show_"+placementId] || window.show_15925 || null;
+}
 
 let cooldownTimer = null;
 
@@ -485,30 +492,6 @@ function waitCooldown(seconds){
  });
 }
 
-async function runExtraPlacementsAfterMonetag(){
- const placements=[
-  {id:EXTRA_PLACEMENTS.telegram,type:"telegram",label:"Telegram #15925"},
-  {id:EXTRA_PLACEMENTS.tmaInterstitialPrimary,type:"tma_interstitial",label:"TMA Interstitial #15927"},
-  {id:EXTRA_PLACEMENTS.tmaInterstitialSecondary,type:"tma_interstitial",label:"TMA Interstitial #15928"}
- ];
-
- for(const p of placements){
-  const handlerName="show_"+p.id;
-  const handler=window[handlerName];
-  if(typeof handler==="function"){
-   try{
-    await handler({
-     type:p.type,
-     placementId:p.id,
-     requestVar:"ade_earn_"+p.id
-    });
-   }catch(err){
-    console.warn("Extra placement skipped/failed ("+p.label+"):",err);
-   }
-  }
- }
-}
-
 document.getElementById("startAd").onclick = async function() {
     checkDate();
     if(adRunning) return;
@@ -518,8 +501,9 @@ document.getElementById("startAd").onclick = async function() {
         return;
     }
 
-    if(typeof window.show_12544538 !== "function") {
-        alert("Monetag বিজ্ঞাপন লোড হয়নি। কিছুক্ষণ পর চেষ্টা করুন।");
+    const runner = getAdRunner(ADS_CONFIG.telegramZone);
+    if(typeof runner !== "function") {
+        alert("বিজ্ঞাপন SDK (#15925) লোড হয়নি। কিছুক্ষণ পর চেষ্টা করুন।");
         return;
     }
 
@@ -547,23 +531,21 @@ document.getElementById("startAd").onclick = async function() {
     }, 1000);
 
     try {
-        // FIRST AD: REWARDED POPUP
-        status.innerText = "Rewarded Popup বিজ্ঞাপন শুরু হচ্ছে...";
-        await window.show_12544538({
+        // FIRST AD: #15925 Telegram Placement
+        status.innerText = "Telegram বিজ্ঞাপন (#15925) শুরু হচ্ছে...";
+        await runner({
             type: "pop",
-            requestVar: "ade_earn_popup"
+            placementId: ADS_CONFIG.telegramZone,
+            requestVar: "ade_earn_15925"
         });
 
-        // SECOND AD: REWARDED INTERSTITIAL
-        status.innerText = "Rewarded Interstitial বিজ্ঞাপন শুরু হচ্ছে...";
-        await window.show_12544538({
+        // SECOND AD: #15927 TMA Interstitial
+        status.innerText = "TMA Interstitial বিজ্ঞাপন (#15927) শুরু হচ্ছে...";
+        await runner({
             type: "end",
-            requestVar: "ade_earn_reward"
+            placementId: ADS_CONFIG.interstitialPrimary,
+            requestVar: "ade_earn_15927"
         });
-
-        // MONETAG-এর নিচে অতিরিক্ত প্লেসমেন্ট অপশন (15925, 15927, 15928)
-        status.innerText = "অতিরিক্ত প্লেসমেন্ট যাচাই হচ্ছে...";
-        await runExtraPlacementsAfterMonetag();
 
         if(!timerFinished) {
             throw new Error("15 second not completed");
@@ -597,60 +579,40 @@ document.getElementById("startAd").onclick = async function() {
     }
 };
 
-/* MONETAG IN-APP INTERSTITIAL + EXTRA PLACEMENTS IN-APP */
+/* IN-APP INTERSTITIAL (#15928) */
 
-function startMonetagInApp(){
- if(typeof window.show_12544538==="function"){
-  try{
-   window.show_12544538({
-    type:"inApp",
-    inAppSettings:{
-     frequency:2,
-     capping:0.1,
-     interval:30,
-     timeout:10,
-     everyPage:false
-    }
-   });
-  }catch(e){
-   console.error("Monetag InApp:",e);
-  }
+function triggerInAppAd(manual){
+ const runner = getAdRunner(ADS_CONFIG.interstitialSecondary);
+ if(typeof runner !== "function"){
+  if(manual) alert("In-App বিজ্ঞাপন SDK (#15928) এখনো লোড হয়নি।");
+  return;
  }
-
- startExtraPlacementsInApp();
-}
-
-function startExtraPlacementsInApp(){
- const inAppConfig=[
-  {id:EXTRA_PLACEMENTS.telegram,mode:"telegram"},
-  {id:EXTRA_PLACEMENTS.tmaInterstitialPrimary,mode:"inApp"},
-  {id:EXTRA_PLACEMENTS.tmaInterstitialSecondary,mode:"inApp"}
- ];
-
- inAppConfig.forEach(item=>{
-  const fn=window["show_"+item.id];
-  if(typeof fn==="function"){
-   try{
-    fn({
-     type:item.mode,
-     placementId:item.id,
-     inAppSettings:{
-      frequency:2,
-      capping:0.1,
-      interval:30,
-      timeout:10,
-      everyPage:false
-     }
-    });
-   }catch(e){
-    console.warn("Extra InApp skipped ("+item.id+"):",e);
+ try{
+  const result = runner({
+   type:"inApp",
+   placementId:ADS_CONFIG.interstitialSecondary,
+   inAppSettings:{
+    frequency:2,
+    capping:0.1,
+    interval:30,
+    timeout:10,
+    everyPage:false
    }
+  });
+  if(result && typeof result.catch === "function"){
+   result.catch(e=>console.error("InApp promise error:",e));
   }
- });
+  if(manual){
+   document.getElementById("adStatus").innerText="In-App বিজ্ঞাপন (#15928) অনুরোধ পাঠানো হয়েছে।";
+  }
+ }catch(e){
+  console.error("InApp Error:",e);
+  if(manual) alert("In-App এড দেখানো যায়নি।");
+ }
 }
 
 window.addEventListener("load",()=>{
- setTimeout(startMonetagInApp,5000);
+ setTimeout(()=>triggerInAppAd(false),5000);
 });
 
 /* WITHDRAW */
