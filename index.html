@@ -8,9 +8,13 @@
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
+<!-- MONETAG SDK -->
 <script src="https://libtl.com/sdk.js"
 data-zone="12544538"
 data-sdk="show_12544538"></script>
+
+<!-- ADSGRAM SDK -->
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -30,6 +34,7 @@ main{padding:15px;max-width:550px;margin:auto}
 button{border:0;padding:14px;border-radius:10px;width:100%;background:#2365B5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 .start{background:linear-gradient(135deg,#2365B5,#142943);padding:17px;font-size:18px}
+.adsgram-btn{background:linear-gradient(135deg,#19A974,#087A55);margin-top:12px}
 .task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #E8ECF1}
 .task:last-child{border:0}
 .task button{width:auto;padding:10px 13px}
@@ -94,9 +99,25 @@ footer{height:75px}
 </div>
 
 <div class="card" style="margin-top:14px">
+
  <button class="start" id="startAd">▶ এড দেখে আয় করুন</button>
  <p class="notice" id="adStatus" style="text-align:center">বিজ্ঞাপন দেখার জন্য প্রস্তুত</p>
+
  <div class="ad-tick" id="adTick"></div>
+
+ <div style="border-top:1px solid #E8ECF1;margin-top:15px;padding-top:15px">
+  <h3 style="margin-top:0">Adsgram Reward Test</h3>
+  <p class="notice">Adsgram বিজ্ঞাপন পরীক্ষা করতে নিচের বাটনে ক্লিক করুন।</p>
+
+  <button class="adsgram-btn" id="adsgramTest">
+   ▶ Adsgram বিজ্ঞাপন পরীক্ষা করুন
+  </button>
+
+  <p class="notice" id="adsgramStatus" style="text-align:center">
+   Adsgram পরীক্ষার জন্য প্রস্তুত।
+  </p>
+ </div>
+
 </div>
 
 <div class="card">
@@ -453,7 +474,7 @@ function renderTasks(){
  });
 }
 
-/* MODIFIED AD SYSTEM BASED ON DAILY FREE COMPLIANCE */
+/* MONETAG AD SYSTEM */
 
 let cooldownTimer = null;
 
@@ -517,14 +538,12 @@ document.getElementById("startAd").onclick = async function() {
     }, 1000);
 
     try {
-        // FIRST AD: REWARDED POPUP
         status.innerText = "Rewarded Popup বিজ্ঞাপন শুরু হচ্ছে...";
         await window.show_12544538({
             type: "pop",
             requestVar: "ade_earn_popup"
         });
 
-        // SECOND AD: REWARDED INTERSTITIAL
         status.innerText = "Rewarded Interstitial বিজ্ঞাপন শুরু হচ্ছে...";
         await window.show_12544538({
             type: "end",
@@ -562,6 +581,100 @@ document.getElementById("startAd").onclick = async function() {
         btn.innerText = "▶ এড দেখে আয় করুন";
     }
 };
+
+/* ADSGRAM REWARD TEST SYSTEM */
+
+const ADSGRAM_BLOCK_ID = "69411";
+let adsgramController = null;
+let adsgramRunning = false;
+
+function getAdsgramController(){
+
+ if(!window.Adsgram){
+  throw new Error("Adsgram SDK এখনো লোড হয়নি।");
+ }
+
+ if(!adsgramController){
+  adsgramController = window.Adsgram.init({
+   blockId: ADSGRAM_BLOCK_ID,
+   debug: true,
+   debugConsole: true,
+   debugBannerType: "RewardedVideo"
+  });
+ }
+
+ return adsgramController;
+}
+
+document.getElementById("adsgramTest").addEventListener("click",async function(){
+
+ const btn=this;
+ const status=document.getElementById("adsgramStatus");
+
+ if(adsgramRunning)return;
+
+ if(!tg){
+  status.innerText="Telegram Mini App থেকে পরীক্ষা করুন।";
+  alert("Adsgram পরীক্ষা করার জন্য Telegram Mini App খুলুন।");
+  return;
+ }
+
+ adsgramRunning=true;
+ btn.disabled=true;
+ btn.innerText="⏳ Adsgram লোড হচ্ছে...";
+ status.innerText="Adsgram SDK এবং বিজ্ঞাপন প্রস্তুত হচ্ছে...";
+
+ try{
+
+  const controller=getAdsgramController();
+
+  status.innerText="Adsgram Reward বিজ্ঞাপন চালু হচ্ছে...";
+
+  const result=await controller.show();
+
+  if(result && result.done===false){
+   throw new Error("বিজ্ঞাপন সম্পূর্ণ হয়নি।");
+  }
+
+  status.innerText="✓ Adsgram Reward Test সফল হয়েছে!";
+
+  alert(
+   "Adsgram বিজ্ঞাপন সফলভাবে সম্পন্ন হয়েছে!\n\n"+
+   "Block ID: "+ADSGRAM_BLOCK_ID+
+   "\n\nএটি Test Ad। কোনো টাকা ব্যালেন্সে যোগ হয়নি।"
+  );
+
+ }catch(error){
+
+  console.error("Adsgram Test Error:",error);
+
+  let message="Adsgram বিজ্ঞাপন চালু হয়নি।";
+
+  if(error && error.message){
+   message=error.message;
+  }else{
+   try{
+    message=JSON.stringify(error);
+   }catch(e){}
+  }
+
+  status.innerText="Adsgram Error: "+message;
+
+  alert(
+   "Adsgram বিজ্ঞাপন পাওয়া যায়নি অথবা সম্পন্ন হয়নি।\n\n"+
+   message+
+   "\n\nSDK, Block ID এবং Moderation পরীক্ষা করুন।"
+  );
+
+ }finally{
+
+  adsgramRunning=false;
+  btn.disabled=false;
+  btn.innerText="▶ Adsgram বিজ্ঞাপন পরীক্ষা করুন";
+
+ }
+
+});
 
 /* MONETAG IN-APP INTERSTITIAL */
 
